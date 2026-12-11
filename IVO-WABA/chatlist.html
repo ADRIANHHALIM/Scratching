@@ -892,215 +892,69 @@
                 }, wait);
             }
 
+            function updateTabBadges() {
+                [
+                    { id: 'TabNotif1', selector: '.chatMainBoxNewChat', baseClass: 'Tab1Notif1' },
+                    { id: 'TabNotif2', selector: '.chatMainBoxQueueChat', baseClass: 'Tab1Notif2' },
+                    { id: 'TabNotif3', selector: '.chatMainBoxPendingChat', baseClass: 'Tab1Notif3' }
+                ].forEach(function (item) {
+                    var badge = document.getElementById(item.id);
+                    if (!badge) return;
+                    var count = document.querySelectorAll(item.selector).length;
+                    badge.textContent = count > 99 ? '99+' : String(count);
+                    badge.className = count > 99 ? item.baseClass + '_Plus' : item.baseClass;
+                });
+            }
+
             function GetMessageFromServer(data) {
-                //alert(agentstatevalue);
-                if (agentstatevalue == "Ready") {
-
-
-                    var jsonvalue = data;
-
-
-                    var myObj = JSON.parse(jsonvalue);
-                    var datatype = String(Object.keys(myObj));
-                    // A Phone* event can precede DataNewChat/DataQueueChat.
-                    // Refresh the existing server-owned panel state without changing assignment rules.
-                    if (Object.keys(myObj).some(function (key) { return /^Phone\d+$/.test(key); })) {
-                        schedulePanelRefresh();
-                    }
-
-                    CreateNotificationAlarm(jsonvalue);
-
-                    CreateListAlarmData(jsonvalue);
-
-                    createListTranscriptChat(jsonvalue);
-
-                    if (selectStatus !== 'Yes') {
-
-                        if (myObj.DataNewChat !== undefined) {
-                            createListNewChat(jsonvalue);
-                            sort_div_newChat();
-                        }
-
-                        if (myObj.DataQueueChat !== undefined) {
-                            createListQueueChat(jsonvalue);
-                            sort_div_queueChat();
-                            // Queue is authoritative: remove the same conversation from Pending.
-                            removePendingAlreadyInQueue(myObj.DataQueueChat);
-                        }
-
-                        if (myObj.DataPendingChat !== undefined) {
-                            createListPendingChat(jsonvalue);
-                            sort_div_pendingChat();
-                        }
-
-
-
-
-
-                        var myClasses_c = document.querySelectorAll('.SubRowAgentCheckYes'),
-                            i = 0,
-                            l = myClasses_c.length;
-
-                        for (i; i < l; i++) {
-                            myClasses_c[i].style.display = 'none';
-                        }
-
-
-                        var myClasses_d = document.querySelectorAll('.SubRowAgentCheckNo'),
-                            i = 0,
-                            l = myClasses_d.length;
-
-                        for (i; i < l; i++) {
-                            myClasses_d[i].style.display = 'none';
-                        }
-                    } else {
-
-
-                    }
-
-                    //if (alarmdrpbtn == true) {
-                    //    alert('Create alarm list to app');
-                    //    CreateListAlarmData(jsonvalue);
-                    //}
-
-
-
-                    //var strRequestPhoneActive = "{\"RequestPhoneActive\": [{\"phoneNumber\": \"" + activePhone + "\",\"agentId\": \"" + userid.trim() + "\"}]}";
-                    //RsendMessage(strRequestPhoneActive);
-
-
-                    if (TabActive == "New") {
-
-                        var tmpN = $(".chatMainBoxNewChat:visible").length;
-                        if (tmpN > 99) {
-                            tmpN = "99+";
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1_Plus';
-                        } else {
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1';
-                        }
-
-                        var tmpQ = $(".chatMainBoxQueueChat").length;
-                        if (tmpQ > 99) {
-                            tmpQ = "99+";
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2_Plus';
-                        } else {
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2';
-                        }
-
-                        var tmpP = $(".chatMainBoxPendingChat").length;
-                        if (tmpP > 99) {
-                            tmpP = "99+";
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3_Plus';
-                        } else {
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3';
-                        }
-
-                    } else if (TabActive == "Queue") {
-
-                        var tmpN = $(".chatMainBoxNewChat").length;
-                        if (tmpN > 99) {
-                            tmpN = "99+";
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1_Plus';
-                        } else {
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1';
-                        }
-
-                        var tmpQ = $(".chatMainBoxQueueChat:visible").length;
-                        if (tmpQ > 99) {
-                            tmpQ = "99+";
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2_Plus';
-                        } else {
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2';
-                        }
-
-                        var tmpP = $(".chatMainBoxPendingChat").length;
-                        if (tmpP > 99) {
-                            tmpP = "99+";
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3_Plus';
-                        } else {
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3';
-                        }
-
-                    } else if (TabActive == "Pending") {
-
-                        var tmpN = $(".chatMainBoxNewChat").length;
-                        if (tmpN > 99) {
-                            tmpN = "99+";
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1_Plus';
-                        } else {
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1';
-                        }
-
-                        var tmpQ = $(".chatMainBoxQueueChat").length;
-                        if (tmpQ > 99) {
-                            tmpQ = "99+";
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2_Plus';
-                        } else {
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2';
-                        }
-
-                        var tmpP = $(".chatMainBoxPendingChat:visible").length;
-                        if (tmpP > 99) {
-                            tmpP = "99+";
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3_Plus';
-                        } else {
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3';
-                        }
-
-                    } else if (TabActive == "All") {
-
-                        var tmpN = $(".chatMainBoxNewChat").length;
-                        if (tmpN > 99) {
-                            tmpN = "99+";
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1_Plus';
-                        } else {
-                            document.getElementById('TabNotif1').innerHTML = tmpN;
-                            document.getElementById('TabNotif1').className = 'Tab1Notif1';
-                        }
-
-                        var tmpQ = $(".chatMainBoxQueueChat").length;
-                        if (tmpQ > 99) {
-                            tmpQ = "99+";
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2_Plus';
-                        } else {
-                            document.getElementById('TabNotif2').innerHTML = tmpQ;
-                            document.getElementById('TabNotif2').className = 'Tab1Notif2';
-                        }
-
-                        var tmpP = $(".chatMainBoxPendingChat").length;
-                        if (tmpP > 99) {
-                            tmpP = "99+";
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3_Plus';
-                        } else {
-                            document.getElementById('TabNotif3').innerHTML = tmpP;
-                            document.getElementById('TabNotif3').className = 'Tab1Notif3';
-                        }
-                    }
-
-                } else {
+                if (agentstatevalue !== "Ready") {
                     GetAgentState2(userid);
+                    return;
                 }
+
+                var jsonvalue = data;
+                var myObj;
+                try {
+                    myObj = JSON.parse(jsonvalue);
+                } catch (e) {
+                    console.error('[SignalR] Invalid JSON payload:', e);
+                    return;
+                }
+
+                // A Phone* event can precede DataNewChat/DataQueueChat.
+                // Refresh the existing server-owned panel state without changing assignment rules.
+                if (Object.keys(myObj).some(function (key) { return /^Phone\d+$/.test(key); })) {
+                    schedulePanelRefresh();
+                }
+
+                CreateNotificationAlarm(jsonvalue);
+                CreateListAlarmData(jsonvalue);
+                createListTranscriptChat(jsonvalue);
+
+                if (selectStatus !== 'Yes') {
+                    if (myObj.DataNewChat !== undefined) {
+                        createListNewChat(jsonvalue);
+                        sort_div_newChat();
+                    }
+
+                    if (myObj.DataQueueChat !== undefined) {
+                        createListQueueChat(jsonvalue);
+                        sort_div_queueChat();
+                        // Queue is authoritative: remove the same conversation from Pending.
+                        removePendingAlreadyInQueue(myObj.DataQueueChat);
+                    }
+
+                    if (myObj.DataPendingChat !== undefined) {
+                        createListPendingChat(jsonvalue);
+                        sort_div_pendingChat();
+                    }
+
+                    document.querySelectorAll('.SubRowAgentCheckYes, .SubRowAgentCheckNo').forEach(function (el) {
+                        el.style.display = 'none';
+                    });
+                }
+
+                updateTabBadges();
             }
 
 
@@ -1423,14 +1277,7 @@
                 return value === true || String(value).trim().toLowerCase() === 'true';
             }
             function updatePendingBadges() {
-                [['TabNotif1', '.chatMainBoxNewChat'], ['TabNotif2', '.chatMainBoxQueueChat'],
-                ['TabNotif3', '.chatMainBoxPendingChat']].forEach(function (entry) {
-                    var badge = document.getElementById(entry[0]);
-                    if (badge) {
-                        var count = document.querySelectorAll(entry[1]).length;
-                        badge.textContent = count > 99 ? '99+' : String(count);
-                    }
-                });
+                updateTabBadges();
             }
             RetrievedPendingA = function (id) {
                 //alert('xxAA');
@@ -1714,18 +1561,7 @@
                         }
                     });
                 });
-                var counts = [
-                    ['TabNotif1', '.chatMainBoxNewChat'],
-                    ['TabNotif2', '.chatMainBoxQueueChat'],
-                    ['TabNotif3', '.chatMainBoxPendingChat']
-                ];
-                counts.forEach(function (item) {
-                    var badge = document.getElementById(item[0]);
-                    if (badge) {
-                        var count = document.querySelectorAll(item[1]).length;
-                        badge.textContent = count > 99 ? '99+' : String(count);
-                    }
-                });
+                updateTabBadges();
             }
 
             goEndChat = function () {
