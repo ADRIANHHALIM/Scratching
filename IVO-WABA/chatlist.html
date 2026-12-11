@@ -3032,6 +3032,11 @@
         .ticketBtnSubmit:hover { background-color: #27272A; border-color: #27272A; }
         .ticketBtnSubmit:disabled { opacity: 0.6; cursor: wait; }
         @media (max-width: 640px) { .ticketFormGrid { grid-template-columns: 1fr; } }
+        /* Step 6: Global UX Polish (Toast & Loader) */
+        #snackbar { visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease; min-width: 220px; max-width: min(360px, calc(100vw - 32px)); margin: 0; padding: 10px 14px; position: fixed; left: auto; right: 16px; bottom: 20px; z-index: 500; background-color: var(--text); color: var(--surface); border: 1px solid #27272A; border-radius: var(--radius-sm); box-shadow: var(--shadow-popover); font-family: var(--font-sans); font-size: 12px; font-weight: 500; text-align: left; }
+        #snackbar.show { visibility: visible; opacity: 1; transform: translateY(0); animation: none; -webkit-animation: none; }
+        .loader { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999; background-color: rgba(247, 247, 248, 0.88); }
+        .loader div { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; width: min(320px, calc(100vw - 32px)); height: auto; padding: 16px 20px; background-color: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-popover); font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--text); text-align: center; }
     </style>
     <script>
         function OpenContent(ContentName) {
@@ -3480,6 +3485,7 @@
                             var strRequestPhoneActive = "{\"RequestNotificationAlarm\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
                             RsendMessageJ(strRequestPhoneActive);
 
+                            setTimeout(goloadclose, 600);
                         }
                         else if (change.newState === $.signalR.connectionState.disconnected) {
                             console.log("liveFeed is disconnected!");
@@ -3922,7 +3928,10 @@
                     var vphone = phone.innerHTML;
 
                     activePhone = vphone.trim();
-                    //alert("Get Message Notification From Server" + " : " + activePhone);
+
+                    globalNotifMsgStatus = "False";
+                    globalNotifMsgPhoneNumber = activePhone;
+                    globalNotifMsgText = "";
 
                     //Get Data Notification
                     $.ajax({
@@ -3932,52 +3941,22 @@
                         data: { phone: activePhone },
                         dataType: 'json',
                         success: function (response) {
-                            //alert(response.message);
-                            if (response.message.length === 0) {
-                                console.log("Empty Response");
+                            var msg = response && response.message ? String(response.message) : "";
+                            if (msg && msg !== "failed") {
+                                globalNotifMsgStatus = "True";
+                                globalNotifMsgPhoneNumber = activePhone;
+                                globalNotifMsgText = msg;
                             } else {
-                                //alert(response.message);
-                                console.log(response.message);
-                                var msg = response.message;
-                                if (msg !== "") {
-                                    //alert('1 = ' + msg);
-                                    if (msg == "failed") {
-                                        globalNotifMsgStatus = "False";
-                                        globalNotifMsgPhoneNumber = activePhone;
-                                        globalNotifMsgText = msg
-                                    } else {
-                                        globalNotifMsgStatus = "True";
-                                        globalNotifMsgPhoneNumber = activePhone;
-                                        globalNotifMsgText = msg
-                                    }
-
-                                } else {
-                                    //alert('2');
-                                    globalNotifMsgStatus = "False";
-                                    globalNotifMsgPhoneNumber = activePhone;
-                                    globalNotifMsgText = msg
-                                }
+                                globalNotifMsgStatus = "False";
+                                globalNotifMsgPhoneNumber = activePhone;
+                                globalNotifMsgText = "";
                             }
-
-
                         }
                     });
 
-
-                    globalNotifMsgStatus = "False";
-                    globalNotifMsgPhoneNumber = activePhone;
-                    globalNotifMsgText = "Kepada Yth. Bapak/IbuCharles,Terima kasih telah meluangkan waktu dalam mengikuti acara perlombaan yang diselenggarakan pada 17/08/2025. Kami sangat mengapresiasi antusiasme dan partisipasi Anda. Berikut ini kami lampirkan proposal ilustrasi sebagai persiapan aset perlindungan masa depan Anda beserta keluarga.Untuk diskusi lebih lanjut mengenai Proposal Asuransi beserta Promo Cashback dan Hadiah, dapat menghubung: Tata: 0815 888 1147 Shinta: 0818 927 180 smart.solution@CBN.id Kami berharap dapat memberikan manfaat nyata dalam perencanaan keuangan Anda serta Keluarga. Hormat kami, PT Bintang Aplikasi Perkasa  Indonesia Sahid Sudirman Center Lt. 43Jl. Jend. Sudirman No. 86 Jakarta 10220  Telepon : +6221 - 8086 8000 Website : www.CBN.co.id";
-
-                    //alert(senderName.length);
-
-                    //if (senderName.length > 15) {
-                    //    senderName.substring(0, 15) + "...";
-                    //} else {
-                    //    senderName
-                    //}
-
-                    document.getElementById("ActivePhoneNumberText").innerHTML = activePhone;
-                    document.getElementById("ActiveSenderNameText").innerHTML = " ~ " + senderName;
+                    document.getElementById("ActivePhoneNumberText").textContent = activePhone;
+                    document.getElementById("ActiveSenderNameText").textContent = senderName && senderName !== "undefined" ? senderName : "";
+                    updateContactAvatar(senderName, activePhone);
 
                     var strRequestPhoneActive = "{\"RequestPhoneActive\": [{\"phoneNumber\": \"" + activePhone.trim() + "\",\"agentId\": \"" + userid.trim() + "\"}]}";
                     RsendMessage(strRequestPhoneActive);
@@ -6306,21 +6285,54 @@
             document.getElementById("loaderpage").style.display = "none";
         }
 
-        function OpenNotification(msg) {
-            var x = document.getElementById("snackbar");
-            document.getElementById("snackbar").innerHTML = "You Have New Messages : " + msg;
+        var snackbarTimer = null;
 
-            x.className = "show";
-            setTimeout(function () { x.className = x.className.replace("show", ""); }, 3000);
+        function showToast(text) {
+            var x = document.getElementById("snackbar");
+            if (!x) return;
+            x.textContent = text;
+            x.classList.add("show");
+            if (snackbarTimer !== null) {
+                clearTimeout(snackbarTimer);
+            }
+            snackbarTimer = setTimeout(function () {
+                x.classList.remove("show");
+                snackbarTimer = null;
+            }, 3000);
+        }
+
+        function OpenNotification(msg) {
+            showToast("You Have New Messages : " + msg);
         }
 
         function OpenNotificationAlert(msg) {
-            var x = document.getElementById("snackbar");
-            document.getElementById("snackbar").innerHTML = msg;
-
-            x.className = "show";
-            setTimeout(function () { x.className = x.className.replace("show", ""); }, 3000);
+            showToast(msg);
         }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key !== "Escape") return;
+            var createModal = document.getElementById("CreateTicket");
+            if (createModal && createModal.style.display && createModal.style.display !== "none") {
+                createModal.style.display = "none";
+                return;
+            }
+            var historyModal = document.getElementById("frmTicket");
+            if (historyModal && historyModal.style.display && historyModal.style.display !== "none") {
+                historyModal.style.display = "none";
+                return;
+            }
+            var alarmModal = document.getElementById("mnuAlarmListId");
+            if (alarmModal && alarmModal.style.display && alarmModal.style.display !== "none") {
+                alarmModal.style.display = "none";
+                var alarmContent = document.getElementById("AlamViewContent");
+                if (alarmContent) alarmContent.className = "alarmViewHide";
+                return;
+            }
+            var searchOverlay = document.getElementById("containerSearchId");
+            if (searchOverlay && searchOverlay.style.display && searchOverlay.style.display !== "none") {
+                OpenSearch();
+            }
+        });
 
 
         // savetodatabaseNew 
