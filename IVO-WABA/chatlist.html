@@ -6,2309 +6,276 @@
     <meta charset="utf-8" />
     <link href="w3.css" rel="stylesheet" />
     <style>
-        .column1 {
-            float: left;
-            width: 360px;
-            height: 100vh;
-        }
-
-        .column2 {
-            float: left;
-            width: calc(100% - 720px);
-            height: 100vh;
-        }
-
-        .column3 {
-            float: left;
-            width: 360px;
-            height: 100vh;
-            z-index: 10;
-            position: relative;
-        }
-
-        .row:after {
-            content: "";
-            display: table;
-            clear: both;
-        }
-
-        body {
-            margin: 0px;
-            padding: 0px;
-        }
-
-        input::placeholder {
-            color: rgba(212, 212, 212, 0.73);
-        }
-
-        select {
-            color: rgba(212, 212, 212, 0.73);
-        }
-
-        option[disabled] {
-            display: none;
-        }
-
-        option {
-            color: #808080;
-        }
-
-        textarea::placeholder {
-            color: rgba(212, 212, 212, 0.73);
-        }
-
-        .containerSearch {
-            display: block;
-            position: absolute;
-            width: 360px;
-            height: calc(100vh - 50px);
-            background-color: #f0efef;
-            top: 50px;
-            z-index: 100;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(148, 145, 145, 0.65);
-        }
-
-        .containerSearchHide {
-            display: none;
-            position: absolute;
-            width: 360px;
-            height: 300px;
-            background-color: #f0efef;
-            top: 50px;
-            z-index: 100;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(148, 145, 145, 0.65);
-        }
-
-        .cSrow1 {
-            width: 100%;
-            height: 60px;
-            background-color: #dbdbdb;
-            border-style: solid;
-            border-top: 1px;
-            border-bottom: 1px;
-            border-left: 0px;
-            border-right: 0px;
-            border-color: rgba(185, 185, 185, 0.24);
-            padding: 5px;
-        }
-
-        .cSrow2 {
-            width: 100%;
-            height: calc(100% - 60px);
-            background-color: #efefef;
-        }
-
-        .btnSearchBox {
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            top: 65px;
-            background-color: rgba(212, 212, 212, 0.21);
-            border-radius: 20px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(185, 185, 185, 0.24);
-            margin-left: 15px;
-            background-image: url("images/image_01.png");
-            background-repeat: no-repeat;
-            background-size: 30px 30px;
-            background-position: 5px 5px;
-            z-index: 2;
-        }
-
-        .btnSearchBox:hover {
-            cursor: pointer;
-        }
-
-        .clsTextSearch {
-            font-size: 14px;
-            font-style: normal;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            width: 100%;
-            height: 100%;
-            border-radius: 20px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(185, 185, 185, 0.24);
-            padding-left: 10px;
-            padding-top: 10px;
-            padding-right: 10px;
-            padding-bottom: 10px;
-        }
-
-        .chatMainBox {
-            height: 50px;
-            width: 100%;
-            background-color: #FFFFFF;
-            border-left-color: #00abff;
-            border-top-color: #d3d2d2;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 6px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-        }
-
-        .chatMainBox:hover {
-            cursor: pointer;
-            background-color: rgba(223, 223, 223, 0.20);
-        }
-
-        .chatMainBoxNewChat {
-            height: 50px;
-            width: 100%;
-            background-color: #FFFFFF;
-            border-left-color: #00abff;
-            border-top-color: #d3d2d2;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 6px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-            border-bottom-left-radius: 5px;
-            border-top-left-radius: 5px;
-        }
-
-        .chatMainBoxNewChat:hover {
-            cursor: pointer;
-            background-color: rgba(223, 223, 223, 0.20);
-        }
-
-        .chatMainBoxQueueChat {
-            height: 50px;
-            width: 100%;
-            background-color: #FFFFFF;
-            border-left-color: #00abff;
-            border-top-color: #d3d2d2;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 6px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-            border-bottom-left-radius: 5px;
-            border-top-left-radius: 5px;
-        }
-
-        .chatMainBoxQueueChat:hover {
-            cursor: pointer;
-            background-color: rgba(223, 223, 223, 0.20);
-        }
-
-        .chatMainBoxPendingChat {
-            height: 50px;
-            width: 100%;
-            background-color: #FFFFFF;
-            border-left-color: #00abff;
-            border-top-color: #d3d2d2;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 6px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-            border-bottom-left-radius: 5px;
-            border-top-left-radius: 5px;
-        }
-
-        .chatMainBoxPendingChat:hover {
-            cursor: pointer;
-            background-color: rgba(223, 223, 223, 0.20);
-        }
-
-        .RowCol1 {
-            float: left;
-            width: 40px;
-            height: 40px;
-            padding: 5px;
-        }
-
-        .RowCol1-Agent {
-            float: left;
-            width: 40px;
-            height: 40px;
-            padding: 5px;
-            background-color: none;
-        }
-
-        .RowCol2-Agent {
-            float: left;
-            width: calc(100% - 80px);
-            height: 40px;
-            padding: 0px;
-            background-color: none;
-        }
-
-        .RowCol3-Agent {
-            float: left;
-            width: 40px;
-            height: 40px;
-            background-color: none;
-        }
-
-        .RowCCol2 {
-            float: left;
-            width: 62%;
-            height: 50px;
-        }
-
-        .RowRow1 {
-            width: 100%;
-            height: 50%;
-        }
-
-        .RowRow2 {
-            width: 100%;
-            height: 50%;
-        }
-
-        .ChatCol1 {
-            float: left;
-            width: 40px;
-            height: 40px;
-            padding: 5px;
-        }
-
-        .ChatCol2 {
-            float: left;
-            width: 65%;
-            height: 50px;
-        }
-
-        .ChatCol3 {
-            float: left;
-            width: 10%;
-            height: 50px;
-        }
-
-        .ChatCol4 {
-            float: left;
-            width: 10%;
-            height: 50px;
-            background-color: none;
-            margin-left: 10px;
-        }
-
-        .ChatPhoto {
-            background-color: #d4d4d4;
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_02.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 8px 5px;
-            background-color: rgba(223, 223, 223, 0.00);
-        }
-
-        .RowIco {
-            background-color: #d4d4d4;
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_03.png");
-            background-repeat: no-repeat;
-            background-size: 30px 30px;
-            background-position: 5px 5px;
-            background-color: #FFFFFF;
-        }
-
-        .RowIco-Agent {
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_04.png");
-            background-repeat: no-repeat;
-            background-size: 30px 30px;
-            background-position: 5px 5px;
-            background-color: none;
-        }
-
-        .RowAgentCheckNo {
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_05.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 5px 10px;
-            background-color: none;
-        }
-
-        .RowAgentCheckNo:hover {
-            cursor: pointer;
-            background-image: url("images/image_06.png");
-        }
-
-        .RowAgentCheckYes {
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_06.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 5px 10px;
-            background-color: none;
-        }
-
-        .RowAgentCheckYes:hover {
-            cursor: pointer;
-            background-image: url("images/image_06.png");
-        }
-
-        .MainRowAgentCheckNo {
-            width: 40px;
-            height: 40px;
-            border-radius: 0px;
-            background-image: url("images/image_05.png");
-            background-repeat: no-repeat;
-            background-size: 23px 23px;
-            background-position: 2px 15px;
-            background-color: none;
-        }
-
-        .MainRowAgentCheckNo:hover {
-            cursor: pointer;
-            background-image: url("images/image_06.png");
-        }
-
-        .MainRowAgentCheckYes {
-            width: 40px;
-            height: 40px;
-            border-radius: 0px;
-            background-image: url("images/image_06.png");
-            background-repeat: no-repeat;
-            background-size: 23px 23px;
-            background-position: 2px 15px;
-            background-color: none;
-        }
-
-        .MainRowAgentCheckYes:hover {
-            cursor: pointer;
-            background-image: url("images/image_06.png");
-        }
-
-        .SubRowAgentCheckNo {
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_05.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 5px 10px;
-            background-color: none;
-        }
-
-        .SubRowAgentCheckNo:hover {
-            cursor: pointer;
-            background-image: url("images/image_06.png");
-        }
-
-        .SubRowAgentCheckYes {
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_06.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 5px 10px;
-            background-color: none;
-        }
-
-        .SubRowAgentCheckYes:hover {
-            cursor: pointer;
-            background-image: url("images/image_06.png");
-        }
-
-
-        .ChatRow1 {
-            width: 100%;
-            height: 50%;
-        }
-
-        .ChatRow2 {
-            width: 100%;
-            height: 50%;
-        }
-
-        .ChatPhoneNumber {
-            padding-top: 5px;
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .ChatPhoneNumber-NewChat {
-            padding-top: 2px;
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .ChatPhoneNumber-QueueChat {
-            padding-top: 2px;
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .ChatPhoneNumber-PendingChat {
-            padding-top: 2px;
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .lblChathistory {
-            color: rgba(0, 0, 0, 0.60);
-            padding-top: 5px;
-            padding-left: 20px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 18px;
-            font-weight: normal;
-        }
-
-        .lblAlarmList {
-            color: rgba(0, 0, 0, 0.60);
-            padding-top: 5px;
-            padding-left: 20px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 18px;
-            font-weight: normal;
-            border-radius: 20px;
-        }
-
-        .RowDateTime {
-            padding-top: 5px;
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .TicketNumber {
-            padding-top: 5px;
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .RowUserId {
-            padding-top: 5px;
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .RowChathistory {
-            padding-left: 20px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            border-color: #808080;
-        }
-
-        .ChatMsgView {
-            padding-left: 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            border-color: #808080;
-        }
-
-        .ChatDate {
-            padding: 0px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 10px;
-            font-style: italic;
-            border-color: #808080;
-        }
-
-        .ChatNotifBox {
-            margin-left: 15px;
-            margin-top: 10px;
-            width: 25px;
-            height: 25px;
-            background-color: #23d500;
-            border-radius: 15px;
-            text-align: center;
-        }
-
-        .ChatNotifLabel {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            color: #FFFFFF;
-            font-weight: bold;
-            padding-top: 3px;
-        }
-
-        .ChatDivScrollVertical {
-            height: calc(100vh - 90px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .ClsfrmCreateTicket {
-            height: 550px;
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .ChatDivScrollVertical-NewChat {
-            height: calc(100vh - 102px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .Result-NewChat {
-            height: calc(100% - 60px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .ChatDivScrollVertical-QueueChat {
-            height: calc(100vh - 102px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .ChatDivScrollVertical-PendingChat {
-            height: calc(100vh - 102px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .ChatDivScrollVertical2-Ticket {
-            height: calc(100vh - 100px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .ChatDivScrollVertical2-Agent {
-            height: calc(100vh - 100px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-        }
-
-        .ChatDivScrollVertical2-Consult {
-            height: calc(100% - 0px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-            width: 100%;
-            border-radius: 5px;
-            box-shadow: 0px 4px 19px 0px rgba(0, 0, 0, 0.75);
-
-        }
-
-        .ChatDivScrollVertical3-Transcript {
-            height: calc(100vh - 122px);
-            overflow-y: scroll;
-            overflow-x: hidden;
-            background-color: rgba(212, 212, 212, 0.23);
-            /*background-image: url("img/45cec757faf8d07318cc829dcf21c697.jpg");*/
-            background-size: 200px 400px;
-            z-index: 800;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.3);
-            border-radius: 0px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            border-radius: 0px;
-            /*-webkit-box-shadow: inset 0 0 1px rgba(0,0,0,0.5);*/
-            background-color: rgba(0, 0, 0, 0.3);
-        }
-
-        .HeaderCol1 {
-            width: 100%;
-            height: 50px;
-            background-color: #dfdfdf;
-            border-left-color: rgba(211, 210, 210, 0.00);
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-        }
-
-        .HeaderCol2 {
-            width: 100%;
-            height: 50px;
-            background-color: #dfdfdf;
-            border-left-color: #d3d2d2;
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-        }
-
-        .HeaderCol3 {
-            width: 100%;
-            height: 50px;
-            background-color: #dfdfdf;
-            border-left-color: #d3d2d2;
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-        }
-
-        .tab-bar2 {
-            width: 100%;
-            height: 70px;
-            background-color: #f0efef;
-            border-left-color: #d3d2d2;
-            border-top-color: rgba(90, 90, 90, 0.18);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-        }
-
-        .tab-bar3 {
-            width: 100%;
-            height: 45px;
-            background-color: #dfdfdf;
-        }
-
-        .tab-bar3 button.active {
-            background-color: #ccc;
-        }
-
-        .tab-bar {
-            width: 100%;
-            height: 45px;
-            background-color: #FFFFFF;
-        }
-
-        .tab-bar button.active {
-            background-color: #ccc;
-        }
-
-        .Tab1 {
-            Width: calc(100% / 3.5);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            left: 10px;
-        }
-
-        .Tab2 {
-            Width: calc(100% / 3.5);
-            border-left-color: rgba(212, 212, 212, 0.46);
-            border-top-color: #FFFFFF;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #FFFFFF;
-            border-width: 1px;
-            border-style: solid;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .Tab3 {
-            Width: calc(100% / 3.5);
-            border-left-color: rgba(212, 212, 212, 0.46);
-            border-top-color: #FFFFFF;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #FFFFFF;
-            border-width: 1px;
-            border-style: solid;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .Tab4 {
-            Width: calc(100% / 4);
-            border-left-color: rgba(212, 212, 212, 0.46);
-            border-top-color: #FFFFFF;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #FFFFFF;
-            border-width: 1px;
-            border-style: solid;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .Tab5 {
-            Width: calc(100% / 4);
-            border-left-color: rgba(212, 212, 212, 0.46);
-            border-top-color: #FFFFFF;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #FFFFFF;
-            border-width: 1px;
-            border-style: solid;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .Tab6 {
-            Width: calc(100% / 4);
-            border-left-color: rgba(212, 212, 212, 0.46);
-            border-top-color: #FFFFFF;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #FFFFFF;
-            border-width: 1px;
-            border-style: solid;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .RowMainBox {
-            Width: calc(100%);
-            height: 50px;
-            background-color: #FFFFFF;
-            border-left-color: rgb(255, 106, 0);
-            border-top-color: #d3d2d2;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 6px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-            border-bottom-left-radius: 5px;
-            border-top-left-radius: 5px;
-        }
-
-        .RowMainBox:hover {
-            cursor: pointer;
-            background-color: rgba(223, 223, 223, 0.20);
-        }
-
-        .RowMainBox-Agent {
-            Width: calc(100%);
-            height: 50px;
-            background-color: #FFFFFF;
-            border-left-color: #339e03;
-            border-top-color: #d3d2d2;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 6px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-            border-bottom-left-radius: 5px;
-            border-top-left-radius: 5px;
-        }
-
-        .RowResultSearch {
-            Width: calc(100%);
-            height: 50px;
-            background-color: #FFFFFF;
-            border-left-color: #339e03;
-            border-top-color: #d3d2d2;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 6px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-            border-bottom-left-radius: 5px;
-            border-top-left-radius: 5px;
-            padding-left: 10px;
-            padding-top: 10px;
-            color: #000000;
-        }
-
-        .RowResultSearch:hover {
-            cursor: pointer;
-            color: #00abff;
-        }
-
-        .ChatConvRow1 {
-            width: 100%;
-            height: calc(100% - 120px);
-            background-color: #FFFFFF;
-            border-left-color: #d3d2d2;
-            border-top-color: #d3d2d2;
-            border-right-color: #d3d2d2;
-            border-bottom-color: #d3d2d2;
-            border-left-width: 1px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-        }
-
-        .ChatConvRow2 {
-            width: 100%;
-            height: 70px;
-            background-color: #f0efef;
-        }
-
-        .ChatleftDiv {
-            text-align: left;
-        }
-
-        .ChatRightDiv {
-            text-align: right;
-        }
-
-        .speech-wrapper {
-            padding-top: 10px;
-            padding-bottom: 10px;
-            padding-left: 30px;
-            padding-right: 30px;
-        }
-
-        .speech-wrapper .bubble {
-            width: auto;
-            height: auto;
-            display: inline-block;
-            background: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0px 1px 0px rgba(128, 128, 128, 0.43);
-            position: relative;
-            margin: 0 0 25px;
-            border-style: solid;
-            border-top-width: 0px;
-            border-left-width: 0px;
-            border-bottom-width: 0px;
-            border-right-width: 6px;
-            border-right-color: #2ecc71;
-        }
-
-        .speech-wrapper .bubble.alt {
-            margin: 0 0 0 60px;
-        }
-
-        .speech-wrapper .bubble .txt {
-            padding: 8px 12px 8px 14px;
-        }
-
-        .speech-wrapper .bubble .txt .name {
-            font-weight: 600;
-            font-size: 12px;
-            margin: 0 0 4px;
-            color: #3498db;
-        }
-
-        .speech-wrapper .bubble .txt .name span {
-            font-weight: normal;
-            color: #b3b3b3;
-        }
-
-        .speech-wrapper .bubble .txt .name2 {
-            font-weight: 600;
-            font-size: 12px;
-            margin: 0 0 4px;
-            color: #2ecc71;
-        }
-
-        .speech-wrapper .bubble .txt .name2 span {
-            font-weight: normal;
-            color: #b3b3b3;
-        }
-
-        .speech-wrapper .bubble .txt .message {
-            font-size: 12px;
-            margin: 0;
-            color: #2b2b2b;
-        }
-
-        .speech-wrapper .bubble .txt .timestamp {
-            font-size: 11px;
-            position: absolute;
-            bottom: 8px;
-            right: 10px;
-            text-transform: uppercase;
-            color: #999;
-        }
-
-        .speech-wrapper .bubble .bubble-arrow {
-            position: absolute;
-            width: 0;
-            bottom: 42px;
-            left: -16px;
-            height: 0;
-        }
-
-        .speech-wrapper .bubble .bubble-arrow.alt {
-            right: -2px;
-            bottom: 40px;
-            left: auto;
-        }
-
-        .speech-wrapper .bubble .bubble-arrow:after {
-            content: "";
-            position: absolute;
-            border: 0 solid transparent;
-            border-top: 9px solid #ffffff;
-            border-radius: 0 20px 0;
-            width: 15px;
-            height: 30px;
-            transform: rotate(145deg);
-        }
-
-        .speech-wrapper .bubble .bubble-arrow.alt:after {
-            transform: rotate(45deg) scaleY(-1);
-        }
-
-
-        .speech-wrapper-R {
-            padding-top: 10px;
-            padding-bottom: 10px;
-            padding-left: 30px;
-            padding-right: 30px;
-        }
-
-        .speech-wrapper-R .bubble {
-            width: auto;
-            height: auto;
-            display: inline-block;
-            background: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0px 1px 0px rgba(128, 128, 128, 0.43);
-            position: relative;
-            margin: 0 0 25px;
-            border-style: solid;
-            border-top-width: 0px;
-            border-left-width: 0px;
-            border-bottom-width: 0px;
-            border-right-width: 6px;
-            border-right-color: #00abff;
-        }
-
-        .speech-wrapper-R .bubble.alt {
-            margin: 0 0 0 60px;
-        }
-
-        .speech-wrapper-R .bubble .txt {
-            padding: 8px 12px 8px 14px;
-        }
-
-        .speech-wrapper-R .bubble .txt .name {
-            font-weight: 600;
-            font-size: 12px;
-            margin: 0 0 4px;
-            color: #3498db;
-        }
-
-        .speech-wrapper-R .bubble .txt .name span {
-            font-weight: normal;
-            color: #b3b3b3;
-        }
-
-        .speech-wrapper-R .bubble .txt .name2 {
-            font-weight: 600;
-            font-size: 12px;
-            margin: 0 0 4px;
-            color: #2ecc71;
-        }
-
-        .speech-wrapper-R .bubble .txt .name2 span {
-            font-weight: normal;
-            color: #b3b3b3;
-        }
-
-        .speech-wrapper-R .bubble .txt .message {
-            font-size: 12px;
-            margin: 0;
-            color: #2b2b2b;
-        }
-
-        .speech-wrapper-R .bubble .txt .timestamp {
-            font-size: 11px;
-            position: absolute;
-            bottom: 8px;
-            right: 10px;
-            text-transform: uppercase;
-            color: #999;
-        }
-
-        .speech-wrapper-R .bubble .bubble-arrow {
-            position: absolute;
-            width: 0;
-            bottom: 42px;
-            left: -16px;
-            height: 0;
-        }
-
-        .speech-wrapper-R .bubble .bubble-arrow.alt {
-            right: -2px;
-            bottom: 40px;
-            left: auto;
-        }
-
-        .speech-wrapper-R .bubble .bubble-arrow:after {
-            content: "";
-            position: absolute;
-            border: 0 solid transparent;
-            border-top: 9px solid #ffffff;
-            border-radius: 0 20px 0;
-            width: 15px;
-            height: 30px;
-            transform: rotate(145deg);
-        }
-
-        .speech-wrapper-R .bubble .bubble-arrow.alt:after {
-            transform: rotate(45deg) scaleY(-1);
-        }
-
-        .BoxEnterTextCol0 {
-            padding-top: 10px;
-            padding-left: 10px;
-            width: 50px;
-            float: left;
-            height: 60px;
-            background-color: none;
-            border-left-color: rgba(211, 210, 210, 0.00);
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-            text-align: center;
-        }
-
-        .txt-btn1-left1 {
-            float: left;
-            height: 50px;
-            width: 50px;
-            padding-left: 0px;
-            padding-right: 0px;
-            background-color: rgb(140, 153, 167);
-            background: url(img/ic_action_attachment_2.png) no-repeat left;
-            background-size: 32px 32px;
-            background-position: 10px 10px;
-        }
-
-        .txt-btn1-left1:hover {
-            cursor: pointer;
-        }
-
-        .BoxEnterTextCol1 {
-            padding-top: 10px;
-            padding-left: 10px;
-            width: calc(100% - 150px);
-            float: left;
-            height: 60px;
-            background-color: #f0efef;
-            border-left-color: rgba(211, 210, 210, 0.00);
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-            text-align: center;
-        }
-
-        .BoxEnterTextCol2 {
-            padding-top: 15px;
-            padding-left: 20px;
-            width: 100px;
-            float: left;
-            height: 60px;
-            background-color: #f0efef;
-            border-left-color: #f0efef;
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-        }
-
-        .BoxEnterTextCol3 {
-            padding-top: 10px;
-            padding-left: 10px;
-            width: calc(100% - 60px);
-            float: left;
-            height: 60px;
-            background-color: #f0efef;
-            border-left-color: rgba(211, 210, 210, 0.00);
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-            text-align: center;
-        }
-
-        .BoxEnterTextCol4 {
-            padding-top: 15px;
-            padding-left: 5px;
-            width: 50px;
-            float: left;
-            height: 60px;
-            background-color: #f0efef;
-            border-left-color: #f0efef;
-            border-top-color: rgba(211, 210, 210, 0.00);
-            border-right-color: rgba(211, 210, 210, 0.00);
-            border-bottom-color: rgba(211, 210, 210, 0.00);
-            border-width: 1px;
-            border-style: solid;
-        }
-
-        .msgtextEnter {
-            color: rgb(49, 49, 49);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            width: calc(100%);
-            height: 50px;
-            background-color: #FFFFFF;
-            border-left-color: #FFFFFF;
-            border-top-color: #FFFFFF;
-            border-right-color: #FFFFFF;
-            border-bottom-color: #FFFFFF;
-            border-left-width: 1px;
-            border-top-width: 1px;
-            border-right-width: 1px;
-            border-bottom-width: 1px;
-            border-style: solid;
-            border-radius: 50px;
-            padding-top: 12px;
-            padding-left: 20px;
-            padding-right: 20px;
-        }
-
-        .msgtextIcoSend {
-            background-color: none;
-            width: 45px;
-            height: 45px;
-            border-radius: 25px;
-            /*background-image: url("images/image_07.png");*/
-            background-image: url("img/sendIcon.png");
-            background-repeat: no-repeat;
-            background-size: 30px 20px;
-            background-position: 10px 12px;
-            z-index: 12;
-        }
-
-        .msgtextIcoSend:hover {
-            cursor: pointer;
-            background-color: rgba(128, 128, 128, 0.25);
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus,
-        button:focus {
-            outline: none;
-        }
-
-        .logoImage {
-            float: left;
-            width: 50px;
-            height: 100%;
-            background-color: none;
-        }
-
-        .LogoText {
-            padding-top: 5px;
-            float: left;
-            width: calc(100% - 250px);
-            height: 100%;
-            background-color: none;
-            color: rgb(97, 96, 96);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 23px;
-            font-weight: normal;
-        }
-
-        .logowa {
-            background-color: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 25px;
-            background-image: url("images/image_08.png");
-            background-repeat: no-repeat;
-            background-size: 40px 40px;
-            background-position: 5px 2px;
-            color: rgb(24, 24, 24);
-        }
-
-        .StatusConnect {
-            padding-top: 0px;
-            float: right;
-            width: 200px;
-            height: 100%;
-            background-color: none;
-            color: rgb(97, 96, 96);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: bold;
-            text-align: right;
-            padding-right: 10px;
-        }
-
-        .ActivePhotoImage {
-            margin-left: 15px;
-            background-color: #d4d4d4;
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_02.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 8px 5px;
-        }
-
-        .ActivePhoto {
-            padding-top: 4px;
-            float: left;
-            width: 50px;
-            height: 100%;
-            background-color: none;
-        }
-
-        .ActiveText {
-            padding-top: 5px;
-            float: left;
-            width: 100px;
-            height: 100%;
-            background-color: none;
-            color: rgb(97, 96, 96);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .ActiveSenderName {
-            padding-top: 5px;
-            float: left;
-            width: 150px;
-            height: 100%;
-            background-color: none;
-            color: rgb(97, 96, 96);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .ActiveTextValue {
-            padding-top: 7px;
-            margin-left: 15px;
-            background-color: none;
-            color: rgb(97, 96, 96);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: normal;
-        }
-
-        .ActiveSenderNameValue {
-            padding-top: 7px;
-            margin-left: 15px;
-            background-color: none;
-            color: #00abff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            font-weight: normal;
-        }
-
-        .HeaderMidInfo {
-            float: left;
-            height: 100%;
-            text-align: left;
-            position: relative;
-            z-index: 4;
-            max-width: calc(100% - 300px);
-            display: flex;
-            overflow-x: hidden;
-            overflow-y: hidden;
-        }
-
-        .HeaderMidButton {
-            float: Right;
-            height: 100%;
-            text-align: right;
-            position: relative;
-            z-index: 4;
-            max-width: calc(100% - 300px);
-            display: flex;
-            overflow-x: hidden;
-            overflow-y: hidden;
-        }
-
-        HeaderMidButton::-webkit-scrollbar-track {
-            border: 0px solid #000;
-            padding: 1px 0;
-            background-color: #404040;
-        }
-
-        .HeaderMidButton::-webkit-scrollbar {
-            height: 2px;
-        }
-
-        .HeaderMidButton::-webkit-scrollbar-thumb {
-            border-radius: 0px;
-            box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
-            background-color: #737272;
-            border: 1px solid #000;
-        }
-
-        .hdrCol3-col1 {
-            padding-top: 5px;
-            float: left;
-            width: 50px;
-            height: 100%;
-            background-color: none;
-        }
-
-        .hdrCol3-col2 {
-            padding-top: 5px;
-            float: left;
-            width: calc(100% - 100px);
-            height: 100%;
-            background-color: none;
-        }
-
-        .hdrCol3-col3 {
-            padding-top: 5px;
-            float: left;
-            width: 50px;
-            height: 100%;
-            background-color: none;
-        }
-
-        .ChatRow1-col1 {
-            padding-top: 5px;
-            float: left;
-            width: 55%;
-            height: 100%;
-            background-color: none;
-        }
-
-        .ChatRow1-col2 {
-            padding-top: 10px;
-            float: left;
-            width: 45%;
-            height: 100%;
-            background-color: none;
-        }
-
-        .icoAssign {
-            margin-left: 0px;
-            background-color: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 5px;
-            background-image: url("images/image_09.png");
-            background-repeat: no-repeat;
-            background-size: 22px 22px;
-            background-position: 8px 8px;
-        }
-
-        .icoAssign:hover {
-            cursor: pointer;
-            background-color: rgba(128, 128, 128, 0.25);
-        }
-
-        .icoPending {
-            margin-left: 5px;
-            background-color: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 5px;
-            background-image: url("images/image_10.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 6px 5px;
-        }
-
-        .icoPending:hover {
-            cursor: pointer;
-            background-color: rgba(128, 128, 128, 0.25);
-        }
-
-        .icoMenu {
-            margin-left: 5px;
-            background-color: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_11.png");
-            background-repeat: no-repeat;
-            background-size: 25px 25px;
-            background-position: 8px 5px;
-        }
-
-        .icoMenu:hover {
-            cursor: pointer;
-        }
-
-        .icoAlarm {
-            margin-left: 5px;
-            background-color: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url("images/image_12.png");
-            background-repeat: no-repeat;
-            background-size: 35px 35px;
-            background-position: 2px 0px;
-            z-index: 231;
-        }
-
-        .icoAlarm:hover {
-            cursor: pointer;
-        }
-
-        .alarmViewHide {
-            display: none;
-            position: absolute;
-            width: 300px;
-            height: 500px;
-            top: 40px;
-            right: 10px;
-            background-color: #d3d2d2;
-        }
-
-        .alarmViewShow {
-            display: block;
-            position: absolute;
-            width: 300px;
-            height: 500px;
-            top: 40px;
-            right: 10px;
-            background-color: rgb(211, 210, 210);
-            padding: 1px;
-        }
-
-        .Tab1Notif1 {
-            display: block;
-            text-align: center;
-            position: fixed;
-            padding-top: 3px;
-            top: 63px;
-            width: 25px;
-            height: 25px;
-            left: 70px;
-            background-color: rgb(255, 212, 0);
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .Tab1Notif1_Plus {
-            display: block;
-            text-align: center;
-            position: fixed;
-            padding-top: 6px;
-            top: 63px;
-            width: 25px;
-            height: 25px;
-            left: 70px;
-            background-color: rgb(255, 212, 0);
-            border-radius: 50%;
-            font-size: 8px;
-            font-weight: bold;
-        }
-
-        .Tab1Notif1-Hide {
-            display: none;
-        }
-
-        .Tab1Notif2 {
-            display: block;
-            padding-top: 3px;
-            text-align: center;
-            position: fixed;
-            top: 63px;
-            width: 25px;
-            height: 25px;
-            left: 174px;
-            background-color: rgb(255, 212, 0);
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .Tab1Notif2_Plus {
-            display: block;
-            padding-top: 6px;
-            text-align: center;
-            position: fixed;
-            top: 63px;
-            width: 25px;
-            height: 25px;
-            left: 174px;
-            background-color: rgb(255, 212, 0);
-            border-radius: 50%;
-            font-size: 8px;
-            font-weight: bold;
-        }
-
-        .Tab1Notif2-Hide {
-            display: none;
-        }
-
-        .Tab1Notif3 {
-            display: block;
-            padding-top: 3px;
-            text-align: center;
-            position: fixed;
-            top: 63px;
-            width: 25px;
-            height: 25px;
-            left: 278px;
-            background-color: rgb(255, 212, 0);
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .Tab1Notif3_Plus {
-            display: block;
-            padding-top: 6px;
-            text-align: center;
-            position: fixed;
-            top: 63px;
-            width: 25px;
-            height: 25px;
-            left: 278px;
-            background-color: rgb(255, 212, 0);
-            border-radius: 50%;
-            font-size: 8px;
-            font-weight: bold;
-        }
-
-        .AlarmNotifHide {
-            display: none;
-            top: -25px;
-            position: relative;
-            padding-top: 3px;
-            text-align: center;
-            width: 25px;
-            height: 25px;
-            background-color: rgba(255, 212, 0, 0.64);
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: bold;
-            /*z-index:-230;*/
-        }
-
-        .AlarmNotifShow {
-            display: block;
-            top: -25px;
-            position: relative;
-            padding-top: 3px;
-            text-align: center;
-            width: 25px;
-            height: 25px;
-            background-color: rgba(255, 212, 0, 0.64);
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: bold;
-            /*z-index:-230;*/
-        }
-
-        .AlarmNotifShow_Plus {
-            display: block;
-            top: -25px;
-            position: relative;
-            padding-top: 6px;
-            text-align: center;
-            width: 25px;
-            height: 25px;
-            background-color: rgba(255, 212, 0, 0.64);
-            border-radius: 50%;
-            font-size: 8px;
-            font-weight: bold;
-            /*z-index:-230;*/
-        }
-
-        .selectChat {
-            padding-top: 0px;
-            text-align: center;
-            position: absolute;
-            top: 50px;
-            width: 25px;
-            height: 50px;
-            left: 323px;
-            background-color: rgb(255, 212, 0);
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .MainselectChat {
-            padding-top: 0px;
-            text-align: center;
-            position: absolute;
-            top: 50px;
-            width: 25px;
-            height: 50px;
-            left: 320px;
-            background-color: none;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .hideNewChat {
-            display: none;
-        }
-
-        .hideQueueChat {
-            display: none;
-        }
-
-        .hidePendingChat {
-            display: none;
-        }
-
-        .ScrollNewChat {
-            display: block;
-        }
-
-        .ScrollQueueChat {
-            display: block;
-        }
-
-        .ScrollPendingChat {
-            display: block;
-        }
-
+        .column1 { float: left; width: 360px; height: 100vh; }
+        .column2 { float: left; width: calc(100% - 720px); height: 100vh; }
+        .column3 { float: left; width: 360px; height: 100vh; z-index: 10; position: relative; }
+        .row:after { content: ""; display: table; clear: both; }
+        body { margin: 0px; padding: 0px; }
+        input::placeholder { color: rgba(212, 212, 212, 0.73); }
+        select { color: rgba(212, 212, 212, 0.73); }
+        option[disabled] { display: none; }
+        option { color: #808080; }
+        textarea::placeholder { color: rgba(212, 212, 212, 0.73); }
+        .containerSearch { display: block; position: absolute; width: 360px; height: calc(100vh - 50px); background-color: #f0efef; top: 50px; z-index: 100; border-style: solid; border-width: 1px; border-color: rgba(148, 145, 145, 0.65); }
+        .containerSearchHide { display: none; position: absolute; width: 360px; height: 300px; background-color: #f0efef; top: 50px; z-index: 100; border-style: solid; border-width: 1px; border-color: rgba(148, 145, 145, 0.65); }
+        .cSrow1 { width: 100%; height: 60px; background-color: #dbdbdb; border-style: solid; border-top: 1px; border-bottom: 1px; border-left: 0px; border-right: 0px; border-color: rgba(185, 185, 185, 0.24); padding: 5px; }
+        .cSrow2 { width: 100%; height: calc(100% - 60px); background-color: #efefef; }
+        .btnSearchBox { position: absolute; width: 40px; height: 40px; top: 65px; background-color: rgba(212, 212, 212, 0.21); border-radius: 20px; border-style: solid; border-width: 1px; border-color: rgba(185, 185, 185, 0.24); margin-left: 15px; background-image: url("images/image_01.png"); background-repeat: no-repeat; background-size: 30px 30px; background-position: 5px 5px; z-index: 2; }
+        .btnSearchBox:hover { cursor: pointer; }
+        .clsTextSearch { font-size: 14px; font-style: normal; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; width: 100%; height: 100%; border-radius: 20px; border-style: solid; border-width: 1px; border-color: rgba(185, 185, 185, 0.24); padding-left: 10px; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; }
+        .chatMainBox { height: 50px; width: 100%; background-color: #FFFFFF; border-left-color: #00abff; border-top-color: #d3d2d2; border-right-color: #FFFFFF; border-bottom-color: #d3d2d2; border-left-width: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; }
+        .chatMainBox:hover { cursor: pointer; background-color: rgba(223, 223, 223, 0.20); }
+        .chatMainBoxNewChat { height: 50px; width: 100%; background-color: #FFFFFF; border-left-color: #00abff; border-top-color: #d3d2d2; border-right-color: #FFFFFF; border-bottom-color: #d3d2d2; border-left-width: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; border-bottom-left-radius: 5px; border-top-left-radius: 5px; }
+        .chatMainBoxNewChat:hover { cursor: pointer; background-color: rgba(223, 223, 223, 0.20); }
+        .chatMainBoxQueueChat { height: 50px; width: 100%; background-color: #FFFFFF; border-left-color: #00abff; border-top-color: #d3d2d2; border-right-color: #FFFFFF; border-bottom-color: #d3d2d2; border-left-width: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; border-bottom-left-radius: 5px; border-top-left-radius: 5px; }
+        .chatMainBoxQueueChat:hover { cursor: pointer; background-color: rgba(223, 223, 223, 0.20); }
+        .chatMainBoxPendingChat { height: 50px; width: 100%; background-color: #FFFFFF; border-left-color: #00abff; border-top-color: #d3d2d2; border-right-color: #FFFFFF; border-bottom-color: #d3d2d2; border-left-width: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; border-bottom-left-radius: 5px; border-top-left-radius: 5px; }
+        .chatMainBoxPendingChat:hover { cursor: pointer; background-color: rgba(223, 223, 223, 0.20); }
+        .RowCol1 { float: left; width: 40px; height: 40px; padding: 5px; }
+        .RowCol1-Agent { float: left; width: 40px; height: 40px; padding: 5px; background-color: none; }
+        .RowCol2-Agent { float: left; width: calc(100% - 80px); height: 40px; padding: 0px; background-color: none; }
+        .RowCol3-Agent { float: left; width: 40px; height: 40px; background-color: none; }
+        .RowCCol2 { float: left; width: 62%; height: 50px; }
+        .RowRow1 { width: 100%; height: 50%; }
+        .RowRow2 { width: 100%; height: 50%; }
+        .ChatCol1 { float: left; width: 40px; height: 40px; padding: 5px; }
+        .ChatCol2 { float: left; width: 65%; height: 50px; }
+        .ChatCol3 { float: left; width: 10%; height: 50px; }
+        .ChatCol4 { float: left; width: 10%; height: 50px; background-color: none; margin-left: 10px; }
+        .ChatPhoto { background-color: #d4d4d4; width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_02.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 8px 5px; background-color: rgba(223, 223, 223, 0.00); }
+        .RowIco { background-color: #d4d4d4; width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_03.png"); background-repeat: no-repeat; background-size: 30px 30px; background-position: 5px 5px; background-color: #FFFFFF; }
+        .RowIco-Agent { width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_04.png"); background-repeat: no-repeat; background-size: 30px 30px; background-position: 5px 5px; background-color: none; }
+        .RowAgentCheckNo { width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_05.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 5px 10px; background-color: none; }
+        .RowAgentCheckNo:hover { cursor: pointer; background-image: url("images/image_06.png"); }
+        .RowAgentCheckYes { width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_06.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 5px 10px; background-color: none; }
+        .RowAgentCheckYes:hover { cursor: pointer; background-image: url("images/image_06.png"); }
+        .MainRowAgentCheckNo { width: 40px; height: 40px; border-radius: 0px; background-image: url("images/image_05.png"); background-repeat: no-repeat; background-size: 23px 23px; background-position: 2px 15px; background-color: none; }
+        .MainRowAgentCheckNo:hover { cursor: pointer; background-image: url("images/image_06.png"); }
+        .MainRowAgentCheckYes { width: 40px; height: 40px; border-radius: 0px; background-image: url("images/image_06.png"); background-repeat: no-repeat; background-size: 23px 23px; background-position: 2px 15px; background-color: none; }
+        .MainRowAgentCheckYes:hover { cursor: pointer; background-image: url("images/image_06.png"); }
+        .SubRowAgentCheckNo { width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_05.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 5px 10px; background-color: none; }
+        .SubRowAgentCheckNo:hover { cursor: pointer; background-image: url("images/image_06.png"); }
+        .SubRowAgentCheckYes { width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_06.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 5px 10px; background-color: none; }
+        .SubRowAgentCheckYes:hover { cursor: pointer; background-image: url("images/image_06.png"); }
+        .ChatRow1 { width: 100%; height: 50%; }
+        .ChatRow2 { width: 100%; height: 50%; }
+        .ChatPhoneNumber { padding-top: 5px; padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; }
+        .ChatPhoneNumber-NewChat { padding-top: 2px; padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; }
+        .ChatPhoneNumber-QueueChat { padding-top: 2px; padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; }
+        .ChatPhoneNumber-PendingChat { padding-top: 2px; padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; }
+        .lblChathistory { color: rgba(0, 0, 0, 0.60); padding-top: 5px; padding-left: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 18px; font-weight: normal; }
+        .lblAlarmList { color: rgba(0, 0, 0, 0.60); padding-top: 5px; padding-left: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 18px; font-weight: normal; border-radius: 20px; }
+        .RowDateTime { padding-top: 5px; padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; }
+        .TicketNumber { padding-top: 5px; padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; }
+        .RowUserId { padding-top: 5px; padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; }
+        .RowChathistory { padding-left: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; border-color: #808080; }
+        .ChatMsgView { padding-left: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; border-color: #808080; }
+        .ChatDate { padding: 0px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 10px; font-style: italic; border-color: #808080; }
+        .ChatNotifBox { margin-left: 15px; margin-top: 10px; width: 25px; height: 25px; background-color: #23d500; border-radius: 15px; text-align: center; }
+        .ChatNotifLabel { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; color: #FFFFFF; font-weight: bold; padding-top: 3px; }
+        .ChatDivScrollVertical { height: calc(100vh - 90px); overflow-y: scroll; overflow-x: hidden; }
+        .ClsfrmCreateTicket { height: 550px; overflow-y: scroll; overflow-x: hidden; }
+        .ChatDivScrollVertical-NewChat { height: calc(100vh - 102px); overflow-y: scroll; overflow-x: hidden; }
+        .Result-NewChat { height: calc(100% - 60px); overflow-y: scroll; overflow-x: hidden; }
+        .ChatDivScrollVertical-QueueChat { height: calc(100vh - 102px); overflow-y: scroll; overflow-x: hidden; }
+        .ChatDivScrollVertical-PendingChat { height: calc(100vh - 102px); overflow-y: scroll; overflow-x: hidden; }
+        .ChatDivScrollVertical2-Ticket { height: calc(100vh - 100px); overflow-y: scroll; overflow-x: hidden; }
+        .ChatDivScrollVertical2-Agent { height: calc(100vh - 100px); overflow-y: scroll; overflow-x: hidden; }
+        .ChatDivScrollVertical2-Consult { height: calc(100% - 0px); overflow-y: scroll; overflow-x: hidden; width: 100%; border-radius: 5px; box-shadow: 0px 4px 19px 0px rgba(0, 0, 0, 0.75); }
+        .ChatDivScrollVertical3-Transcript { height: calc(100vh - 122px); overflow-y: scroll; overflow-x: hidden; background-color: rgba(212, 212, 212, 0.23); /*background-image: url("img/45cec757faf8d07318cc829dcf21c697.jpg");*/ background-size: 200px 400px; z-index: 800; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.3); border-radius: 0px; }
+        ::-webkit-scrollbar-thumb { border-radius: 0px; /*-webkit-box-shadow: inset 0 0 1px rgba(0,0,0,0.5);*/ background-color: rgba(0, 0, 0, 0.3); }
+        .HeaderCol1 { width: 100%; height: 50px; background-color: #dfdfdf; border-left-color: rgba(211, 210, 210, 0.00); border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; }
+        .HeaderCol2 { width: 100%; height: 50px; background-color: #dfdfdf; border-left-color: #d3d2d2; border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; }
+        .HeaderCol3 { width: 100%; height: 50px; background-color: #dfdfdf; border-left-color: #d3d2d2; border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; }
+        .tab-bar2 { width: 100%; height: 70px; background-color: #f0efef; border-left-color: #d3d2d2; border-top-color: rgba(90, 90, 90, 0.18); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; }
+        .tab-bar3 { width: 100%; height: 45px; background-color: #dfdfdf; }
+        .tab-bar3 button.active { background-color: #ccc; }
+        .tab-bar { width: 100%; height: 45px; background-color: #FFFFFF; }
+        .tab-bar button.active { background-color: #ccc; }
+        .Tab1 { Width: calc(100% / 3.5); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; left: 10px; }
+        .Tab2 { Width: calc(100% / 3.5); border-left-color: rgba(212, 212, 212, 0.46); border-top-color: #FFFFFF; border-right-color: #FFFFFF; border-bottom-color: #FFFFFF; border-width: 1px; border-style: solid; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .Tab3 { Width: calc(100% / 3.5); border-left-color: rgba(212, 212, 212, 0.46); border-top-color: #FFFFFF; border-right-color: #FFFFFF; border-bottom-color: #FFFFFF; border-width: 1px; border-style: solid; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .Tab4 { Width: calc(100% / 4); border-left-color: rgba(212, 212, 212, 0.46); border-top-color: #FFFFFF; border-right-color: #FFFFFF; border-bottom-color: #FFFFFF; border-width: 1px; border-style: solid; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .Tab5 { Width: calc(100% / 4); border-left-color: rgba(212, 212, 212, 0.46); border-top-color: #FFFFFF; border-right-color: #FFFFFF; border-bottom-color: #FFFFFF; border-width: 1px; border-style: solid; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .Tab6 { Width: calc(100% / 4); border-left-color: rgba(212, 212, 212, 0.46); border-top-color: #FFFFFF; border-right-color: #FFFFFF; border-bottom-color: #FFFFFF; border-width: 1px; border-style: solid; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .RowMainBox { Width: calc(100%); height: 50px; background-color: #FFFFFF; border-left-color: rgb(255, 106, 0); border-top-color: #d3d2d2; border-right-color: #FFFFFF; border-bottom-color: #d3d2d2; border-left-width: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; border-bottom-left-radius: 5px; border-top-left-radius: 5px; }
+        .RowMainBox:hover { cursor: pointer; background-color: rgba(223, 223, 223, 0.20); }
+        .RowMainBox-Agent { Width: calc(100%); height: 50px; background-color: #FFFFFF; border-left-color: #339e03; border-top-color: #d3d2d2; border-right-color: #FFFFFF; border-bottom-color: #d3d2d2; border-left-width: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; border-bottom-left-radius: 5px; border-top-left-radius: 5px; }
+        .RowResultSearch { Width: calc(100%); height: 50px; background-color: #FFFFFF; border-left-color: #339e03; border-top-color: #d3d2d2; border-right-color: #FFFFFF; border-bottom-color: #d3d2d2; border-left-width: 6px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; border-bottom-left-radius: 5px; border-top-left-radius: 5px; padding-left: 10px; padding-top: 10px; color: #000000; }
+        .RowResultSearch:hover { cursor: pointer; color: #00abff; }
+        .ChatConvRow1 { width: 100%; height: calc(100% - 120px); background-color: #FFFFFF; border-left-color: #d3d2d2; border-top-color: #d3d2d2; border-right-color: #d3d2d2; border-bottom-color: #d3d2d2; border-left-width: 1px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; }
+        .ChatConvRow2 { width: 100%; height: 70px; background-color: #f0efef; }
+        .ChatleftDiv { text-align: left; }
+        .ChatRightDiv { text-align: right; }
+        .speech-wrapper { padding-top: 10px; padding-bottom: 10px; padding-left: 30px; padding-right: 30px; }
+        .speech-wrapper .bubble { width: auto; height: auto; display: inline-block; background: #ffffff; border-radius: 10px; box-shadow: 0px 1px 0px rgba(128, 128, 128, 0.43); position: relative; margin: 0 0 25px; border-style: solid; border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 6px; border-right-color: #2ecc71; }
+        .speech-wrapper .bubble.alt { margin: 0 0 0 60px; }
+        .speech-wrapper .bubble .txt { padding: 8px 12px 8px 14px; }
+        .speech-wrapper .bubble .txt .name { font-weight: 600; font-size: 12px; margin: 0 0 4px; color: #3498db; }
+        .speech-wrapper .bubble .txt .name span { font-weight: normal; color: #b3b3b3; }
+        .speech-wrapper .bubble .txt .name2 { font-weight: 600; font-size: 12px; margin: 0 0 4px; color: #2ecc71; }
+        .speech-wrapper .bubble .txt .name2 span { font-weight: normal; color: #b3b3b3; }
+        .speech-wrapper .bubble .txt .message { font-size: 12px; margin: 0; color: #2b2b2b; }
+        .speech-wrapper .bubble .txt .timestamp { font-size: 11px; position: absolute; bottom: 8px; right: 10px; text-transform: uppercase; color: #999; }
+        .speech-wrapper .bubble .bubble-arrow { position: absolute; width: 0; bottom: 42px; left: -16px; height: 0; }
+        .speech-wrapper .bubble .bubble-arrow.alt { right: -2px; bottom: 40px; left: auto; }
+        .speech-wrapper .bubble .bubble-arrow:after { content: ""; position: absolute; border: 0 solid transparent; border-top: 9px solid #ffffff; border-radius: 0 20px 0; width: 15px; height: 30px; transform: rotate(145deg); }
+        .speech-wrapper .bubble .bubble-arrow.alt:after { transform: rotate(45deg) scaleY(-1); }
+        .speech-wrapper-R { padding-top: 10px; padding-bottom: 10px; padding-left: 30px; padding-right: 30px; }
+        .speech-wrapper-R .bubble { width: auto; height: auto; display: inline-block; background: #ffffff; border-radius: 10px; box-shadow: 0px 1px 0px rgba(128, 128, 128, 0.43); position: relative; margin: 0 0 25px; border-style: solid; border-top-width: 0px; border-left-width: 0px; border-bottom-width: 0px; border-right-width: 6px; border-right-color: #00abff; }
+        .speech-wrapper-R .bubble.alt { margin: 0 0 0 60px; }
+        .speech-wrapper-R .bubble .txt { padding: 8px 12px 8px 14px; }
+        .speech-wrapper-R .bubble .txt .name { font-weight: 600; font-size: 12px; margin: 0 0 4px; color: #3498db; }
+        .speech-wrapper-R .bubble .txt .name span { font-weight: normal; color: #b3b3b3; }
+        .speech-wrapper-R .bubble .txt .name2 { font-weight: 600; font-size: 12px; margin: 0 0 4px; color: #2ecc71; }
+        .speech-wrapper-R .bubble .txt .name2 span { font-weight: normal; color: #b3b3b3; }
+        .speech-wrapper-R .bubble .txt .message { font-size: 12px; margin: 0; color: #2b2b2b; }
+        .speech-wrapper-R .bubble .txt .timestamp { font-size: 11px; position: absolute; bottom: 8px; right: 10px; text-transform: uppercase; color: #999; }
+        .speech-wrapper-R .bubble .bubble-arrow { position: absolute; width: 0; bottom: 42px; left: -16px; height: 0; }
+        .speech-wrapper-R .bubble .bubble-arrow.alt { right: -2px; bottom: 40px; left: auto; }
+        .speech-wrapper-R .bubble .bubble-arrow:after { content: ""; position: absolute; border: 0 solid transparent; border-top: 9px solid #ffffff; border-radius: 0 20px 0; width: 15px; height: 30px; transform: rotate(145deg); }
+        .speech-wrapper-R .bubble .bubble-arrow.alt:after { transform: rotate(45deg) scaleY(-1); }
+        .BoxEnterTextCol0 { padding-top: 10px; padding-left: 10px; width: 50px; float: left; height: 60px; background-color: none; border-left-color: rgba(211, 210, 210, 0.00); border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; text-align: center; }
+        .txt-btn1-left1 { float: left; height: 50px; width: 50px; padding-left: 0px; padding-right: 0px; background-color: rgb(140, 153, 167); background: url(img/ic_action_attachment_2.png) no-repeat left; background-size: 32px 32px; background-position: 10px 10px; }
+        .txt-btn1-left1:hover { cursor: pointer; }
+        .BoxEnterTextCol1 { padding-top: 10px; padding-left: 10px; width: calc(100% - 150px); float: left; height: 60px; background-color: #f0efef; border-left-color: rgba(211, 210, 210, 0.00); border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; text-align: center; }
+        .BoxEnterTextCol2 { padding-top: 15px; padding-left: 20px; width: 100px; float: left; height: 60px; background-color: #f0efef; border-left-color: #f0efef; border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; }
+        .BoxEnterTextCol3 { padding-top: 10px; padding-left: 10px; width: calc(100% - 60px); float: left; height: 60px; background-color: #f0efef; border-left-color: rgba(211, 210, 210, 0.00); border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; text-align: center; }
+        .BoxEnterTextCol4 { padding-top: 15px; padding-left: 5px; width: 50px; float: left; height: 60px; background-color: #f0efef; border-left-color: #f0efef; border-top-color: rgba(211, 210, 210, 0.00); border-right-color: rgba(211, 210, 210, 0.00); border-bottom-color: rgba(211, 210, 210, 0.00); border-width: 1px; border-style: solid; }
+        .msgtextEnter { color: rgb(49, 49, 49); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; width: calc(100%); height: 50px; background-color: #FFFFFF; border-left-color: #FFFFFF; border-top-color: #FFFFFF; border-right-color: #FFFFFF; border-bottom-color: #FFFFFF; border-left-width: 1px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; border-radius: 50px; padding-top: 12px; padding-left: 20px; padding-right: 20px; }
+        .msgtextIcoSend { background-color: none; width: 45px; height: 45px; border-radius: 25px; /*background-image: url("images/image_07.png");*/ background-image: url("img/sendIcon.png"); background-repeat: no-repeat; background-size: 30px 20px; background-position: 10px 12px; z-index: 12; }
+        .msgtextIcoSend:hover { cursor: pointer; background-color: rgba(128, 128, 128, 0.25); }
+        input:focus, select:focus, textarea:focus, button:focus { outline: none; }
+        .logoImage { float: left; width: 50px; height: 100%; background-color: none; }
+        .LogoText { padding-top: 5px; float: left; width: calc(100% - 250px); height: 100%; background-color: none; color: rgb(97, 96, 96); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 23px; font-weight: normal; }
+        .logowa { background-color: none; width: 50px; height: 50px; border-radius: 25px; background-image: url("images/image_08.png"); background-repeat: no-repeat; background-size: 40px 40px; background-position: 5px 2px; color: rgb(24, 24, 24); }
+        .StatusConnect { padding-top: 0px; float: right; width: 200px; height: 100%; background-color: none; color: rgb(97, 96, 96); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: bold; text-align: right; padding-right: 10px; }
+        .ActivePhotoImage { margin-left: 15px; background-color: #d4d4d4; width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_02.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 8px 5px; }
+        .ActivePhoto { padding-top: 4px; float: left; width: 50px; height: 100%; background-color: none; }
+        .ActiveText { padding-top: 5px; float: left; width: 100px; height: 100%; background-color: none; color: rgb(97, 96, 96); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 23px; font-weight: bold; }
+        .ActiveSenderName { padding-top: 5px; float: left; width: 150px; height: 100%; background-color: none; color: rgb(97, 96, 96); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 23px; font-weight: bold; }
+        .ActiveTextValue { padding-top: 7px; margin-left: 15px; background-color: none; color: rgb(97, 96, 96); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: normal; }
+        .ActiveSenderNameValue { padding-top: 7px; margin-left: 15px; background-color: none; color: #00abff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; font-weight: normal; }
+        .HeaderMidInfo { float: left; height: 100%; text-align: left; position: relative; z-index: 4; max-width: calc(100% - 300px); display: flex; overflow-x: hidden; overflow-y: hidden; }
+        .HeaderMidButton { float: Right; height: 100%; text-align: right; position: relative; z-index: 4; max-width: calc(100% - 300px); display: flex; overflow-x: hidden; overflow-y: hidden; }
+        HeaderMidButton::-webkit-scrollbar-track { border: 0px solid #000; padding: 1px 0; background-color: #404040; }
+        .HeaderMidButton::-webkit-scrollbar { height: 2px; }
+        .HeaderMidButton::-webkit-scrollbar-thumb { border-radius: 0px; box-shadow: inset 0 0 6px rgba(0, 0, 0, .3); background-color: #737272; border: 1px solid #000; }
+        .hdrCol3-col1 { padding-top: 5px; float: left; width: 50px; height: 100%; background-color: none; }
+        .hdrCol3-col2 { padding-top: 5px; float: left; width: calc(100% - 100px); height: 100%; background-color: none; }
+        .hdrCol3-col3 { padding-top: 5px; float: left; width: 50px; height: 100%; background-color: none; }
+        .ChatRow1-col1 { padding-top: 5px; float: left; width: 55%; height: 100%; background-color: none; }
+        .ChatRow1-col2 { padding-top: 10px; float: left; width: 45%; height: 100%; background-color: none; }
+        .icoAssign { margin-left: 0px; background-color: none; width: 38px; height: 38px; border-radius: 5px; background-image: url("images/image_09.png"); background-repeat: no-repeat; background-size: 22px 22px; background-position: 8px 8px; }
+        .icoAssign:hover { cursor: pointer; background-color: rgba(128, 128, 128, 0.25); }
+        .icoPending { margin-left: 5px; background-color: none; width: 38px; height: 38px; border-radius: 5px; background-image: url("images/image_10.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 6px 5px; }
+        .icoPending:hover { cursor: pointer; background-color: rgba(128, 128, 128, 0.25); }
+        .icoMenu { margin-left: 5px; background-color: none; width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_11.png"); background-repeat: no-repeat; background-size: 25px 25px; background-position: 8px 5px; }
+        .icoMenu:hover { cursor: pointer; }
+        .icoAlarm { margin-left: 5px; background-color: none; width: 40px; height: 40px; border-radius: 25px; background-image: url("images/image_12.png"); background-repeat: no-repeat; background-size: 35px 35px; background-position: 2px 0px; z-index: 231; }
+        .icoAlarm:hover { cursor: pointer; }
+        .alarmViewHide { display: none; position: absolute; width: 300px; height: 500px; top: 40px; right: 10px; background-color: #d3d2d2; }
+        .alarmViewShow { display: block; position: absolute; width: 300px; height: 500px; top: 40px; right: 10px; background-color: rgb(211, 210, 210); padding: 1px; }
+        .Tab1Notif1 { display: block; text-align: center; position: fixed; padding-top: 3px; top: 63px; width: 25px; height: 25px; left: 70px; background-color: rgb(255, 212, 0); border-radius: 50%; font-size: 12px; font-weight: bold; }
+        .Tab1Notif1_Plus { display: block; text-align: center; position: fixed; padding-top: 6px; top: 63px; width: 25px; height: 25px; left: 70px; background-color: rgb(255, 212, 0); border-radius: 50%; font-size: 8px; font-weight: bold; }
+        .Tab1Notif1-Hide { display: none; }
+        .Tab1Notif2 { display: block; padding-top: 3px; text-align: center; position: fixed; top: 63px; width: 25px; height: 25px; left: 174px; background-color: rgb(255, 212, 0); border-radius: 50%; font-size: 12px; font-weight: bold; }
+        .Tab1Notif2_Plus { display: block; padding-top: 6px; text-align: center; position: fixed; top: 63px; width: 25px; height: 25px; left: 174px; background-color: rgb(255, 212, 0); border-radius: 50%; font-size: 8px; font-weight: bold; }
+        .Tab1Notif2-Hide { display: none; }
+        .Tab1Notif3 { display: block; padding-top: 3px; text-align: center; position: fixed; top: 63px; width: 25px; height: 25px; left: 278px; background-color: rgb(255, 212, 0); border-radius: 50%; font-size: 12px; font-weight: bold; }
+        .Tab1Notif3_Plus { display: block; padding-top: 6px; text-align: center; position: fixed; top: 63px; width: 25px; height: 25px; left: 278px; background-color: rgb(255, 212, 0); border-radius: 50%; font-size: 8px; font-weight: bold; }
+        .AlarmNotifHide { display: none; top: -25px; position: relative; padding-top: 3px; text-align: center; width: 25px; height: 25px; background-color: rgba(255, 212, 0, 0.64); border-radius: 50%; font-size: 12px; font-weight: bold; /*z-index:-230;*/ }
+        .AlarmNotifShow { display: block; top: -25px; position: relative; padding-top: 3px; text-align: center; width: 25px; height: 25px; background-color: rgba(255, 212, 0, 0.64); border-radius: 50%; font-size: 12px; font-weight: bold; /*z-index:-230;*/ }
+        .AlarmNotifShow_Plus { display: block; top: -25px; position: relative; padding-top: 6px; text-align: center; width: 25px; height: 25px; background-color: rgba(255, 212, 0, 0.64); border-radius: 50%; font-size: 8px; font-weight: bold; /*z-index:-230;*/ }
+        .selectChat { padding-top: 0px; text-align: center; position: absolute; top: 50px; width: 25px; height: 50px; left: 323px; background-color: rgb(255, 212, 0); font-size: 12px; font-weight: bold; }
+        .MainselectChat { padding-top: 0px; text-align: center; position: absolute; top: 50px; width: 25px; height: 50px; left: 320px; background-color: none; font-size: 12px; font-weight: bold; }
+        .hideNewChat { display: none; }
+        .hideQueueChat { display: none; }
+        .hidePendingChat { display: none; }
+        .ScrollNewChat { display: block; }
+        .ScrollQueueChat { display: block; }
+        .ScrollPendingChat { display: block; }
         /* Style the tab */
-        .tab {
-            overflow: hidden;
-            border: 0px solid #ccc;
-            background-color: #f1f1f1;
-        }
-
+        .tab { overflow: hidden; border: 0px solid #ccc; background-color: #f1f1f1; }
         /* Style the buttons inside the tab */
-        .tab button {
-            background-color: inherit;
-            float: left;
-            border: none;
-            outline: none;
-            cursor: pointer;
-            padding: 14px 16px;
-            transition: 0.3s;
-            font-size: 17px;
-        }
-
+        .tab button { background-color: inherit; float: left; border: none; outline: none; cursor: pointer; padding: 14px 16px; transition: 0.3s; font-size: 17px; }
         /* Change background color of buttons on hover */
-        .tab button:hover {
-            background-color: #ddd;
-        }
-
+        .tab button:hover { background-color: #ddd; }
         /* Create an active/current tablink class */
-        .tab button.active {
-            background-color: #FFFFFF;
-            border-bottom-style: solid;
-            border-bottom-color: #00abff;
-            border-bottom-width: 2px;
-        }
-
+        .tab button.active { background-color: #FFFFFF; border-bottom-style: solid; border-bottom-color: #00abff; border-bottom-width: 2px; }
         /* Style the tabRight */
-        .tabRight {
-            overflow: hidden;
-            border: 0px solid #ccc;
-            background-color: #f1f1f1;
-        }
-
+        .tabRight { overflow: hidden; border: 0px solid #ccc; background-color: #f1f1f1; }
         /* Style the buttons inside the tab */
-        .tabRight button {
-            background-color: inherit;
-            float: left;
-            border: none;
-            outline: none;
-            cursor: pointer;
-            padding: 14px 16px;
-            transition: 0.3s;
-            font-size: 17px;
-        }
-
+        .tabRight button { background-color: inherit; float: left; border: none; outline: none; cursor: pointer; padding: 14px 16px; transition: 0.3s; font-size: 17px; }
         /* Change background color of buttons on hover */
-        .tabRight button:hover {
-            background-color: #ddd;
-        }
-
+        .tabRight button:hover { background-color: #ddd; }
         /* Create an active/current tablink class */
-        .tabRight button.active {
-            background-color: #FFFFFF;
-            border-bottom-style: solid;
-            border-bottom-color: #00abff;
-            border-bottom-width: 2px;
-        }
-
+        .tabRight button.active { background-color: #FFFFFF; border-bottom-style: solid; border-bottom-color: #00abff; border-bottom-width: 2px; }
         /* Style the tab content */
-        .tabcontent {
-            display: none;
-            padding: 0px;
-        }
-
-        .tabcontentRight {
-            display: none;
-            padding: 0px;
-        }
-
-        .hidePhoneNumber {
-            display: none;
-            padding: 0px;
-        }
-
-        .hidesenderName {
-            display: none;
-            padding: 0px;
-        }
-
-        .hideTranscript {
-            display: none;
-            padding: 0px;
-        }
-
-        .StatusConnect-row1-ready {
-            padding-top: 4px;
-            width: 100%;
-            height: 50%;
-            background-color: none;
-            font-size: 12px;
-            font-weight: normal;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: green;
-        }
-
-        .StatusConnect-row1-notready {
-            padding-top: 4px;
-            width: 100%;
-            height: 50%;
-            background-color: none;
-            font-size: 12px;
-            font-weight: normal;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: red;
-        }
-
-        .StatusConnect-row2 {
-            width: 100%;
-            height: 50%;
-            background-color: none;
-        }
-
-        .btnHeader1 {
-            text-align: center;
-            margin: 5px;
-            float: right;
-            padding: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            font-weight: bold;
-            height: calc(100% - 10px);
-            width: 70px;
-            background-color: rgb(255, 106, 0);
-            color: #FFFFFF;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgb(232, 101, 8);
-            border-radius: 5px;
-        }
-
-        .btnHeader1:hover {
-            cursor: pointer;
-            background-color: rgb(251, 121, 28);
-        }
-
-        .btnHeader2 {
-            text-align: center;
-            margin: 5px;
-            float: right;
-            padding: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            font-weight: bold;
-            height: calc(100% - 10px);
-            width: 70px;
-            background-color: #00abff;
-            color: #FFFFFF;
-            border-style: solid;
-            border-width: 1px;
-            border-color: #0095df;
-            border-radius: 5px;
-        }
-
-        .btnHeader2:hover {
-            cursor: pointer;
-            background-color: #2bb9ff;
-        }
-
-        .btnHeader3 {
-            text-align: center;
-            margin: 5px;
-            float: right;
-            padding: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            font-weight: bold;
-            height: calc(100% - 10px);
-            width: 70px;
-            background-color: #00abff;
-            color: #FFFFFF;
-            border-style: solid;
-            border-width: 1px;
-            border-color: #0095df;
-            border-radius: 5px;
-        }
-
-        .btnHeader3:hover {
-            cursor: pointer;
-            background-color: #2bb9ff;
-        }
-
-        .btnHeader4-Ready {
-            text-align: center;
-            margin: 5px;
-            float: right;
-            padding: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            font-weight: bold;
-            height: calc(100% - 10px);
-            width: 70px;
-            background-color: #339e03;
-            color: #FFFFFF;
-            border-style: solid;
-            border-width: 1px;
-            border-color: #2a7c05;
-            border-radius: 5px;
-        }
-
-        .btnHeader4-Ready:hover {
-            cursor: pointer;
-            background-color: #51ad28;
-        }
-
-        .btnHeader4-CheckAll {
-            text-align: center;
-            margin: 5px;
-            float: right;
-            padding: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            font-weight: bold;
-            height: calc(100% - 10px);
-            width: 80px;
-            background-color: #339e03;
-            color: #FFFFFF;
-            border-style: solid;
-            border-width: 1px;
-            border-color: #2a7c05;
-            border-radius: 5px;
-        }
-
-        .btnHeader4-CheckAll:hover {
-            cursor: pointer;
-            background-color: #51ad28;
-        }
-
-        .btnHeader4-NotReady {
-            text-align: center;
-            margin: 5px;
-            float: right;
-            padding: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 12px;
-            font-weight: bold;
-            height: calc(100% - 10px);
-            width: 80px;
-            background-color: #b20000;
-            color: #FFFFFF;
-            border-style: solid;
-            border-width: 1px;
-            border-color: #a80505;
-            border-radius: 5px;
-        }
-
-        .btnHeader4-NotReady:hover {
-            cursor: pointer;
-            background-color: #af0d0d;
-        }
-
-        .tab-bar-col2 {
-            text-align: left;
-            float: right;
-            width: calc(100% - 170px);
-            background-color: none;
-        }
-
-        .tab-bar-col3 {
-            text-align: center;
-            float: right;
-            width: 85px;
-            background-color: none;
-        }
-
-        .tab-bar-col1 {
-            text-align: left;
-            float: right;
-            width: 85px;
-            background-color: none;
-        }
-
-        .clsWebhook {
-            text-align: Left;
-            padding: 5px;
-            padding: 8px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 16px;
-            font-weight: bold;
-            color: #808080;
-        }
-
-        .dropbtnc1 {
-            margin-top: 6px;
-            margin-right: 4px;
-            background-color: #169a2b;
-            color: white;
-            padding: 10px;
-            font-size: 12px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            width: 80px;
-            border-radius: 5px;
-            height: 37px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .dropbtnc1:hover,
-        .dropbtnc1:focus {
-            background-color: #26cb41;
-        }
-
-        .dropdownc1 {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropdownc1-content {
-            display: none;
-            position: absolute;
-            background-color: #f1f1f1;
-            min-width: 160px;
-            overflow: auto;
-            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-            z-index: 1;
-        }
-
-        .dropdownc1-content a {
-            color: black;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-        }
-
-        .dropdownc1 a:hover {
-            background-color: #ddd;
-        }
-
-        .showc1 {
-            display: block;
-        }
-
-        .showc1hidden {
-            display: none;
-        }
-
-        .contentFramec1 {
-            padding-top: 10px;
-            padding-right: 5px;
-            padding-left: 10px;
-            padding-bottom: 10px;
-            width: 100%;
-            height: 100%;
-        }
-
-        .contlabel {
-            display: block;
-            width: 100%;
-            background-color: none;
-            height: 20px;
-            color: rgb(105, 100, 100);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            margin-bottom: 5px;
-            margin-top: 5px;
-        }
-
-        .contlabel2 {
-            display: block;
-            width: 100%;
-            background-color: none;
-            height: 30px;
-            color: rgb(105, 100, 100);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 14px;
-            padding-bottom: 0px;
-        }
-
-        .contInput {
-            width: calc(100% - 10px);
-            height: 30px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(209, 209, 209, 0.75);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: rgb(105, 100, 100);
-        }
-
-        .contInput2 {
-            width: calc(100% - 10px);
-            height: 34px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(209, 209, 209, 0.75);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .contInput3 {
-            width: calc(100% - 10px);
-            height: 10px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(209, 209, 209, 0.75);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: rgb(105, 100, 100);
-        }
-
-        .contInput4 {
-            width: calc(100% - 10px);
-            height: 80px;
-            border-style: solid;
-            border-width: 1px;
-            border-color: rgba(209, 209, 209, 0.75);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: rgb(105, 100, 100);
-        }
-
-        .loader {
-            position: fixed;
-            left: 0px;
-            top: 0px;
-            width: 100%;
-            height: 100%;
-            z-index: 9999;
-            background-color: rgba(255, 255, 255, 0.83);
-        }
-
-        .loader div {
-            position: relative;
-            left: 35%;
-            top: 45%;
-            background-color: #ffffff;
-            border-radius: 50%;
-        }
-
-        .chatIframe {
-            width: 100%;
-            height: calc(100vh - 105px);
-            border: none;
-        }
-
-        .historyIframe {
-            width: 100%;
-            height: 550px;
-            border: none;
-        }
-
-        #snackbar {
-            visibility: hidden;
-            float: right;
-            min-width: 250px;
-            margin-left: -10px;
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            border-radius: 10px;
-            padding: 16px;
-            position: fixed;
-            z-index: 200;
-            left: 75%;
-            bottom: 30px;
-            font-size: 16px;
-            right: 10px;
-            border-style: solid;
-            border-color: #2a2929;
-            border-width: 1px;
-        }
-
-        #snackbar.show {
-            visibility: visible;
-            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
-            animation: fadein 0.5s, fadeout 0.5s 2.5s;
-            z-index: 200;
-        }
-
-        @-webkit-keyframes fadein {
-            from {
-                bottom: 0;
-                opacity: 0;
-            }
-
-            to {
-                bottom: 30px;
-                opacity: 1;
-            }
-        }
-
-        @keyframes fadein {
-            from {
-                bottom: 0;
-                opacity: 0;
-            }
-
-            to {
-                bottom: 30px;
-                opacity: 1;
-            }
-        }
-
-        @-webkit-keyframes fadeout {
-            from {
-                bottom: 30px;
-                opacity: 1;
-            }
-
-            to {
-                bottom: 0;
-                opacity: 0;
-            }
-        }
-
-        @keyframes fadeout {
-            from {
-                bottom: 30px;
-                opacity: 1;
-            }
-
-            to {
-                bottom: 0;
-                opacity: 0;
-            }
-        }
-
+        .tabcontent { display: none; padding: 0px; }
+        .tabcontentRight { display: none; padding: 0px; }
+        .hidePhoneNumber { display: none; padding: 0px; }
+        .hidesenderName { display: none; padding: 0px; }
+        .hideTranscript { display: none; padding: 0px; }
+        .StatusConnect-row1-ready { padding-top: 4px; width: 100%; height: 50%; background-color: none; font-size: 12px; font-weight: normal; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: green; }
+        .StatusConnect-row1-notready { padding-top: 4px; width: 100%; height: 50%; background-color: none; font-size: 12px; font-weight: normal; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: red; }
+        .StatusConnect-row2 { width: 100%; height: 50%; background-color: none; }
+        .btnHeader1 { text-align: center; margin: 5px; float: right; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; font-weight: bold; height: calc(100% - 10px); width: 70px; background-color: rgb(255, 106, 0); color: #FFFFFF; border-style: solid; border-width: 1px; border-color: rgb(232, 101, 8); border-radius: 5px; }
+        .btnHeader1:hover { cursor: pointer; background-color: rgb(251, 121, 28); }
+        .btnHeader2 { text-align: center; margin: 5px; float: right; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; font-weight: bold; height: calc(100% - 10px); width: 70px; background-color: #00abff; color: #FFFFFF; border-style: solid; border-width: 1px; border-color: #0095df; border-radius: 5px; }
+        .btnHeader2:hover { cursor: pointer; background-color: #2bb9ff; }
+        .btnHeader3 { text-align: center; margin: 5px; float: right; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; font-weight: bold; height: calc(100% - 10px); width: 70px; background-color: #00abff; color: #FFFFFF; border-style: solid; border-width: 1px; border-color: #0095df; border-radius: 5px; }
+        .btnHeader3:hover { cursor: pointer; background-color: #2bb9ff; }
+        .btnHeader4-Ready { text-align: center; margin: 5px; float: right; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; font-weight: bold; height: calc(100% - 10px); width: 70px; background-color: #339e03; color: #FFFFFF; border-style: solid; border-width: 1px; border-color: #2a7c05; border-radius: 5px; }
+        .btnHeader4-Ready:hover { cursor: pointer; background-color: #51ad28; }
+        .btnHeader4-CheckAll { text-align: center; margin: 5px; float: right; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; font-weight: bold; height: calc(100% - 10px); width: 80px; background-color: #339e03; color: #FFFFFF; border-style: solid; border-width: 1px; border-color: #2a7c05; border-radius: 5px; }
+        .btnHeader4-CheckAll:hover { cursor: pointer; background-color: #51ad28; }
+        .btnHeader4-NotReady { text-align: center; margin: 5px; float: right; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; font-weight: bold; height: calc(100% - 10px); width: 80px; background-color: #b20000; color: #FFFFFF; border-style: solid; border-width: 1px; border-color: #a80505; border-radius: 5px; }
+        .btnHeader4-NotReady:hover { cursor: pointer; background-color: #af0d0d; }
+        .tab-bar-col2 { text-align: left; float: right; width: calc(100% - 170px); background-color: none; }
+        .tab-bar-col3 { text-align: center; float: right; width: 85px; background-color: none; }
+        .tab-bar-col1 { text-align: left; float: right; width: 85px; background-color: none; }
+        .clsWebhook { text-align: Left; padding: 5px; padding: 8px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: bold; color: #808080; }
+        .dropbtnc1 { margin-top: 6px; margin-right: 4px; background-color: #169a2b; color: white; padding: 10px; font-size: 12px; font-weight: bold; border: none; cursor: pointer; width: 80px; border-radius: 5px; height: 37px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .dropbtnc1:hover, .dropbtnc1:focus { background-color: #26cb41; }
+        .dropdownc1 { position: relative; display: inline-block; }
+        .dropdownc1-content { display: none; position: absolute; background-color: #f1f1f1; min-width: 160px; overflow: auto; box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2); z-index: 1; }
+        .dropdownc1-content a { color: black; padding: 12px 16px; text-decoration: none; display: block; }
+        .dropdownc1 a:hover { background-color: #ddd; }
+        .showc1 { display: block; }
+        .showc1hidden { display: none; }
+        .contentFramec1 { padding-top: 10px; padding-right: 5px; padding-left: 10px; padding-bottom: 10px; width: 100%; height: 100%; }
+        .contlabel { display: block; width: 100%; background-color: none; height: 20px; color: rgb(105, 100, 100); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; margin-bottom: 5px; margin-top: 5px; }
+        .contlabel2 { display: block; width: 100%; background-color: none; height: 30px; color: rgb(105, 100, 100); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; padding-bottom: 0px; }
+        .contInput { width: calc(100% - 10px); height: 30px; border-style: solid; border-width: 1px; border-color: rgba(209, 209, 209, 0.75); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: rgb(105, 100, 100); }
+        .contInput2 { width: calc(100% - 10px); height: 34px; border-style: solid; border-width: 1px; border-color: rgba(209, 209, 209, 0.75); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .contInput3 { width: calc(100% - 10px); height: 10px; border-style: solid; border-width: 1px; border-color: rgba(209, 209, 209, 0.75); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: rgb(105, 100, 100); }
+        .contInput4 { width: calc(100% - 10px); height: 80px; border-style: solid; border-width: 1px; border-color: rgba(209, 209, 209, 0.75); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: rgb(105, 100, 100); }
+        .loader { position: fixed; left: 0px; top: 0px; width: 100%; height: 100%; z-index: 9999; background-color: rgba(255, 255, 255, 0.83); }
+        .loader div { position: relative; left: 35%; top: 45%; background-color: #ffffff; border-radius: 50%; }
+        .chatIframe { width: 100%; height: calc(100vh - 105px); border: none; }
+        .historyIframe { width: 100%; height: 550px; border: none; }
+        #snackbar { visibility: hidden; float: right; min-width: 250px; margin-left: -10px; background-color: #333; color: #fff; text-align: center; border-radius: 10px; padding: 16px; position: fixed; z-index: 200; left: 75%; bottom: 30px; font-size: 16px; right: 10px; border-style: solid; border-color: #2a2929; border-width: 1px; }
+        #snackbar.show { visibility: visible; -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s; animation: fadein 0.5s, fadeout 0.5s 2.5s; z-index: 200; }
+        @-webkit-keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @-webkit-keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+        @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
         /* The Modal (background) */
-        .mnuAlarmList {
-            display: none;
-            /* Hidden by default */
-            position: fixed;
-            /* Stay in place */
-            z-index: 1;
-            /* Sit on top */
-            padding-top: 50px;
-            /* Location of the box */
-            left: 0;
-            top: 0;
-            width: 100%;
-            /* Full width */
-            height: 100vh;
-            /* Full height */
-            overflow: auto;
-            /* Enable scroll if needed */
-            background-color: rgb(0, 0, 0);
-            /* Fallback color */
-            background-color: rgba(0, 0, 0, 0.00);
-            /* Black w/ opacity */
-            z-index: 3;
-        }
-
-        .modal {
-            display: none;
-            /* Hidden by default */
-            position: fixed;
-            /* Stay in place */
-            z-index: 1;
-            /* Sit on top */
-            padding-top: 50px;
-            /* Location of the box */
-            left: 0;
-            top: 0;
-            width: 100%;
-            /* Full width */
-            height: 100vh;
-            /* Full height */
-            overflow: auto;
-            /* Enable scroll if needed */
-            background-color: rgb(0, 0, 0);
-            /* Fallback color */
-            background-color: rgba(0, 0, 0, 0.4);
-            /* Black w/ opacity */
-            z-index: 14;
-        }
-
+        .mnuAlarmList { display: none; /* Hidden by default */ position: fixed; /* Stay in place */ z-index: 1; /* Sit on top */ padding-top: 50px; /* Location of the box */ left: 0; top: 0; width: 100%; /* Full width */ height: 100vh; /* Full height */ overflow: auto; /* Enable scroll if needed */ background-color: rgb(0, 0, 0); /* Fallback color */ background-color: rgba(0, 0, 0, 0.00); /* Black w/ opacity */ z-index: 3; }
+        .modal { display: none; /* Hidden by default */ position: fixed; /* Stay in place */ z-index: 1; /* Sit on top */ padding-top: 50px; /* Location of the box */ left: 0; top: 0; width: 100%; /* Full width */ height: 100vh; /* Full height */ overflow: auto; /* Enable scroll if needed */ background-color: rgb(0, 0, 0); /* Fallback color */ background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */ z-index: 14; }
         /* Modal Content */
-        .modal-content {
-            background-color: #fefefe;
-            margin: auto;
-            padding-top: 0px;
-            padding-left: 20px;
-            padding-right: 20px;
-            padding-bottom: 20px;
-            border: 1px solid #888;
-            width: 875px;
-            height: 625px;
-        }
-
+        .modal-content { background-color: #fefefe; margin: auto; padding-top: 0px; padding-left: 20px; padding-right: 20px; padding-bottom: 20px; border: 1px solid #888; width: 875px; height: 625px; }
         /* The Close Button */
-        .close {
-            color: #aaaaaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .close:hover,
-        .close:focus {
-            color: #000;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .bottomTranscriptPositionHide {
-            display: none;
-        }
-
-        .bottomTranscriptPositionShow {
-            display: block;
-            top: -65px;
-            position: relative;
-            width: 40px;
-            height: 40px;
-            border-radius: 25px;
-            background-image: url(images/image_13.png);
-            background-repeat: no-repeat;
-            background-size: 40px 40px;
-            background-position: 0px 0px;
-            float: left;
-            left: 20px;
-            /*z-index:2;*/
-        }
-
-        .bottomTranscriptPositionShow:hover {
-            cursor: pointer;
-        }
-
-        .clsversion {
-            position: absolute;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 8px;
-            top: 15px;
-            left: 160px;
-        }
-
-        #p_container {
-            margin: 20px;
-            width: 400px;
-            height: 8px;
-            color: rgb(105, 100, 100);
-            text-align: center;
-        }
+        .close { color: #aaaaaa; float: right; font-size: 28px; font-weight: bold; }
+        .close:hover, .close:focus { color: #000; text-decoration: none; cursor: pointer; }
+        .bottomTranscriptPositionHide { display: none; }
+        .bottomTranscriptPositionShow { display: block; top: -65px; position: relative; width: 40px; height: 40px; border-radius: 25px; background-image: url(images/image_13.png); background-repeat: no-repeat; background-size: 40px 40px; background-position: 0px 0px; float: left; left: 20px; /*z-index:2;*/ }
+        .bottomTranscriptPositionShow:hover { cursor: pointer; }
+        .clsversion { position: absolute; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 8px; top: 15px; left: 160px; }
+        #p_container { margin: 20px; width: 400px; height: 8px; color: rgb(105, 100, 100); text-align: center; }
     </style>
     <script>
         function OpenContent(ContentName) {
