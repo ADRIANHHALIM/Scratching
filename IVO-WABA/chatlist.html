@@ -582,6 +582,7 @@
             // Uses the existing server-owned RequestPanelClient; no full-page reload.
             var chatPanelsInterval = null;
             var chatPanelRequestPending = false;
+            var chatPanelRequestStartedAt = 0;
             var CHAT_PANELS_INTERVAL_MS = 3000;
 
             function RefreshChatPanels() {
@@ -591,8 +592,9 @@
                     typeof simpleHubProxy.server.send !== 'function' ||
                     selectStatus === 'Yes' || agentstatevalue !== 'Ready') return;
 
-                if (chatPanelRequestPending) return;
+                if (chatPanelRequestPending && (Date.now() - chatPanelRequestStartedAt) < 6000) return;
                 chatPanelRequestPending = true;
+                chatPanelRequestStartedAt = Date.now();
                 var message = JSON.stringify({
                     RequestPanelClient: [{ AgentId: userid.trim() }]
                 });
@@ -819,7 +821,7 @@
             //======================
             function CreateNotificationAlarm(dtjson) {
 
-                if (!agentstatevalue == "Ready") {
+                if (agentstatevalue !== "Ready") {
                     return;
                 }
 
@@ -1530,6 +1532,12 @@
                                 agentstatevalue = "Ready";
                                 document.getElementById("UserActiveId").innerHTML = userid + "~" + agentstatevalue;
                                 $('#UserActiveId').removeClass('StatusConnect-row1-notready').addClass('StatusConnect-row1-ready');
+                                if ($.connection && $.connection.hub && $.connection.hub.state === $.signalR.connectionState.connected && simpleHubProxy) {
+                                    var agentIdTrim = userid.trim();
+                                    RsendMessageJ(JSON.stringify({ RequestPanelClient: [{ AgentId: agentIdTrim }] }));
+                                    RsendMessageJ(JSON.stringify({ RequestCheckNullAgent: [{ AgentId: agentIdTrim }] }));
+                                    RsendMessageJ(JSON.stringify({ RequestNotificationAlarm: [{ AgentId: agentIdTrim }] }));
+                                }
                                 //alert(agentStatus);
                                 //btnEndChatChild
                             } else if (agentStatus == "Not Ready") {
