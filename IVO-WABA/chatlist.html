@@ -595,10 +595,15 @@
                 if (chatPanelRequestPending && (Date.now() - chatPanelRequestStartedAt) < 6000) return;
                 chatPanelRequestPending = true;
                 chatPanelRequestStartedAt = Date.now();
+                var agentIdTrim = userid.trim();
+                var checkNullMsg = JSON.stringify({
+                    RequestCheckNullAgent: [{ AgentId: agentIdTrim }]
+                });
                 var message = JSON.stringify({
-                    RequestPanelClient: [{ AgentId: userid.trim() }]
+                    RequestPanelClient: [{ AgentId: agentIdTrim }]
                 });
                 try {
+                    simpleHubProxy.server.send(checkNullMsg);
                     var sendResult = simpleHubProxy.server.send(message);
                     if (sendResult && typeof sendResult.always === 'function') {
                         sendResult.always(function () { chatPanelRequestPending = false; });
@@ -654,23 +659,6 @@
 
                     };
 
-                    //console.log("debug5");
-                    //Connect to hub
-
-                    $.connection.hub.start().done(function () {
-                        StartAutoRefreshChat();
-                        //console.log("debug6");
-                        //GetActivePhoneNumberNew2();
-
-                        if (activePhone == undefined) {
-                            document.getElementById("ActivePhoneNumberText").innerHTML = "";
-                        } else {
-                            document.getElementById("ActivePhoneNumberText").innerHTML = activePhone;
-                        }
-
-
-                    });
-
                     $.connection.hub.stateChanged(function (change) {
 
                         if (change.newState === $.signalR.connectionState.reconnecting) {
@@ -723,6 +711,17 @@
                             }, 3000);
                             //RleaveGroup("apps");
                             //location.reload();
+                        }
+                    });
+
+                    //Connect to hub
+                    $.connection.hub.start().done(function () {
+                        StartAutoRefreshChat();
+
+                        if (activePhone == undefined) {
+                            document.getElementById("ActivePhoneNumberText").innerHTML = "";
+                        } else {
+                            document.getElementById("ActivePhoneNumberText").innerHTML = activePhone;
                         }
                     });
 
