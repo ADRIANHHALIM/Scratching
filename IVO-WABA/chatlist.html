@@ -565,7 +565,10 @@
             }
 
             function changeIframe(xuserid) {
-                document.getElementById('svpchat').src = "JClient.html?userid=" + xuserid;
+                var svpFrame = document.getElementById('svpchat');
+                if (svpFrame) {
+                    svpFrame.src = "JClient.html?userid=" + xuserid;
+                }
             }
 
 
@@ -1596,8 +1599,10 @@
                         document.getElementById('myDropdown').innerHTML = "";
                         document.getElementById('alarmnotif1').innerHTML = 0;
                         document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
-                        const if_doc = document.getElementById("svpchat").contentWindow;
-                        if_doc.disconnect();
+                        const svpFrame = document.getElementById("svpchat");
+                        if (svpFrame && svpFrame.contentWindow && typeof svpFrame.contentWindow.disconnect === "function") {
+                            svpFrame.contentWindow.disconnect();
+                        }
 
                         const alarmClasses = document.querySelectorAll('.alarmViewShow');
                         alarmClasses.forEach(element => {
