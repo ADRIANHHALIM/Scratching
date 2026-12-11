@@ -2918,6 +2918,55 @@
         .ChatNotifBox { margin: 0; min-width: 18px; width: auto; height: 18px; padding: 0 5px; background-color: var(--accent); border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .ChatNotifLabel { padding: 0; font-family: var(--font-sans); font-size: 11px; font-weight: 600; color: var(--surface); font-variant-numeric: tabular-nums; line-height: 1; }
         .chatCardCheckWrap { display: flex; align-items: center; padding-top: 2px; flex-shrink: 0; }
+        /* Step 3: Center Workspace UI/UX (Header, Segmented Control, Transcript Bubbles, Smart Scroll, Composer) */
+        .ActivePhotoImage { display: flex; align-items: center; justify-content: center; background-image: none !important; font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+        .activeContactMeta { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+        .ActiveTextValue { cursor: pointer; }
+        .ActiveTextValue:empty { cursor: default; }
+        .ActiveTextValue:empty::before { content: "No active conversation"; color: var(--text-muted); font-weight: 500; font-variant-numeric: normal; }
+        .ActiveSenderNameValue:empty { display: none; }
+        .agentStateSegment { display: inline-flex; align-items: center; background-color: var(--canvas); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
+        .HeaderMidButton .agentStateSegment .btnHeader4-Ready, .HeaderMidButton .agentStateSegment .btnHeader4-NotReady { height: 26px; padding: 0 9px; border: 1px solid transparent; background-color: transparent; color: var(--text-muted); border-radius: 3px; font-weight: 500; }
+        .HeaderMidButton .agentStateSegment .btnHeader4-Ready:hover { color: var(--status-ready); background-color: var(--surface); }
+        .HeaderMidButton .agentStateSegment .btnHeader4-NotReady:hover { color: var(--status-notready); background-color: var(--surface); }
+        .HeaderMidButton .agentStateSegment .btnHeader4-Ready.is-selected { background-color: var(--status-ready); color: var(--surface); border-color: var(--status-ready); font-weight: 600; }
+        .HeaderMidButton .agentStateSegment .btnHeader4-NotReady.is-selected { background-color: var(--status-notready); color: var(--surface); border-color: var(--status-notready); font-weight: 600; }
+        .headerDivider { width: 1px; height: 20px; background-color: var(--border); margin: 0 2px; flex-shrink: 0; }
+        .ChatConvRow1 { position: relative; background-color: var(--canvas); }
+        .ChatDivScrollVertical3-Transcript { height: 100%; padding: 16px; background-color: var(--canvas); overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 8px; }
+        .transcriptEmptyState { margin: auto; padding: 20px 16px; text-align: center; font-size: 12px; color: var(--text-muted); }
+        .msgRow { display: flex; width: 100%; }
+        .msgRow--customer { justify-content: flex-start; }
+        .msgRow--agent { justify-content: flex-end; }
+        .msgRow--broadcast { justify-content: center; }
+        .msgBubble { max-width: min(72%, 560px); padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 13px; line-height: 1.45; }
+        .msgRow--agent .msgBubble { background-color: #EFEFF1; border-color: var(--border-strong); }
+        .msgRow--broadcast .msgBubble { max-width: 85%; background-color: var(--surface); border-color: var(--border-strong); font-size: 12px; color: var(--text-muted); }
+        .msgMeta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; font-size: 11px; color: var(--text-muted); }
+        .msgSender { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .msgRow--agent .msgSender { color: var(--accent); }
+        .msgTime { font-variant-numeric: tabular-nums; flex-shrink: 0; }
+        .msgBody { margin: 0; white-space: pre-wrap; word-break: break-word; color: var(--text); }
+        .msgCaption { margin: 6px 0 0; font-size: 12px; color: var(--text-muted); white-space: pre-wrap; word-break: break-word; }
+        .msgReadState { margin: 4px 0 0; font-size: 10px; color: var(--text-muted); text-align: right; text-transform: uppercase; letter-spacing: 0.03em; }
+        .msgMediaImg { display: block; max-width: 240px; max-height: 240px; width: auto; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-top: 2px; }
+        .msgMediaLink { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; margin-top: 2px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--text); font-size: 12px; font-weight: 500; text-decoration: none; }
+        .msgMediaLink:hover { background-color: var(--canvas); border-color: var(--text); }
+        .bottomTranscriptPositionHide { display: none; }
+        .bottomTranscriptPositionShow { position: absolute; right: 16px; bottom: 14px; top: auto; left: auto; float: none; width: 32px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background-color: var(--surface); background-image: none !important; color: var(--text); display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow-popover); z-index: 20; cursor: pointer; }
+        .bottomTranscriptPositionShow:hover { background-color: var(--canvas); border-color: var(--text); }
+        .ChatConvRow2 { flex: 0 0 auto; min-height: 58px; height: auto; padding: 8px 12px; background-color: var(--surface); border-top: 1px solid var(--border); display: flex; align-items: flex-end; gap: 8px; }
+        .BoxEnterTextCol0, .BoxEnterTextCol1, .BoxEnterTextCol2 { float: none; height: auto; padding: 0; margin: 0; border: 0; background-color: transparent; }
+        .BoxEnterTextCol0 { flex: 0 0 auto; }
+        .BoxEnterTextCol1 { flex: 1 1 auto; width: auto; min-width: 0; }
+        .BoxEnterTextCol2 { flex: 0 0 auto; width: auto; display: flex; align-items: center; }
+        .txt-btn1-left1, .msgtextIcoSend { float: none; width: 36px; height: 36px; padding: 0; border-radius: var(--radius-sm); border: 1px solid var(--border); background-image: none !important; background-color: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .txt-btn1-left1:hover { background-color: var(--canvas); border-color: var(--border-strong); }
+        .msgtextIcoSend { background-color: var(--text); border-color: var(--text); color: var(--surface); }
+        .msgtextIcoSend:hover { background-color: #27272A; border-color: #27272A; }
+        .msgtextEnter { display: block; width: 100%; min-height: 36px; max-height: 120px; height: 36px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 13px; line-height: 1.4; resize: none; overflow-y: auto; }
+        .msgtextEnter:focus { border-color: var(--text); }
+        .msgtextEnter::placeholder { color: var(--text-muted); }
     </style>
     <script>
         function OpenContent(ContentName) {
@@ -2989,29 +3038,80 @@
 
 
 
-            function isOverflow(element) {
+            var lastRenderedTranscriptPhone = "";
 
-                //return (element.clientHeight < element.scrollHeight);
-                var elescroll = document.getElementById("ChatDivScrollVertical3-Transcript-scroll");
-                var maxheight = document.getElementById('ChatDivScrollVertical3-Transcript-scroll').offsetHeight;
-                var height = document.getElementById('ChatDivScrollVertical3-Transcript-scroll').scrollTop;
+            function applyAgentStateUI(state) {
+                var readyBtn = document.getElementById("btnAgentReady");
+                var notReadyBtn = document.getElementById("btnAgentNotReady");
+                if (readyBtn) readyBtn.classList.toggle("is-selected", state === "Ready");
+                if (notReadyBtn) notReadyBtn.classList.toggle("is-selected", state === "Not Ready");
+            }
 
-                console.log('maxheight ', maxheight);
-                console.log('scrollTop is', height);
-                maxheight = (maxheight - 500);
-                if (maxheight < height) {
-                    console.log("true");
-                    //show button
-                    document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionShow';
+            function updateContactAvatar(name, phone) {
+                var avatar = document.getElementById("activeContactAvatar");
+                if (!avatar) return;
+                var cleanName = String(name || "").replace(/^~\s*/, "").trim();
+                var cleanPhone = String(phone || "").trim();
+                if (cleanName && cleanName !== "undefined" && cleanName !== "Me") {
+                    var parts = cleanName.split(/\s+/).filter(Boolean);
+                    avatar.textContent = parts.length > 1
+                        ? (parts[0][0] + parts[1][0]).toUpperCase()
+                        : cleanName.substring(0, 2).toUpperCase();
+                } else if (cleanPhone) {
+                    avatar.textContent = cleanPhone.slice(-2);
                 } else {
-                    console.log("false");
-                    //hide button'
-                    document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
-
+                    avatar.textContent = "--";
                 }
             }
 
-            document.getElementById("ChatDivScrollVertical3-Transcript-scroll").addEventListener("wheel", isOverflow);
+            function isOverflow() {
+                var elescroll = document.getElementById("ChatDivScrollVertical3-Transcript-scroll");
+                var btnBottom = document.getElementById("bottomTranscriptPositionId");
+                if (!elescroll || !btnBottom) return;
+                var distanceFromBottom = elescroll.scrollHeight - elescroll.scrollTop - elescroll.clientHeight;
+                btnBottom.className = distanceFromBottom > 120 ? "bottomTranscriptPositionShow" : "bottomTranscriptPositionHide";
+            }
+
+            var transcriptScrollEl = document.getElementById("ChatDivScrollVertical3-Transcript-scroll");
+            if (transcriptScrollEl) {
+                transcriptScrollEl.addEventListener("scroll", isOverflow);
+            }
+
+            var activePhoneEl = document.getElementById("ActivePhoneNumberText");
+            if (activePhoneEl) {
+                activePhoneEl.addEventListener("click", function () {
+                    var phone = (activePhoneEl.textContent || "").trim();
+                    if (!phone) return;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(phone).then(function () {
+                            OpenNotificationAlert("Copied: " + phone);
+                        }).catch(function () {
+                            OpenNotificationAlert("Phone: " + phone);
+                        });
+                    } else {
+                        var tmp = document.createElement("textarea");
+                        tmp.value = phone;
+                        document.body.appendChild(tmp);
+                        tmp.select();
+                        try { document.execCommand("copy"); OpenNotificationAlert("Copied: " + phone); } catch (e) { }
+                        document.body.removeChild(tmp);
+                    }
+                });
+            }
+
+            var composerEl = document.getElementById("ttSendChat");
+            if (composerEl) {
+                composerEl.addEventListener("input", function () {
+                    composerEl.style.height = "36px";
+                    composerEl.style.height = Math.min(composerEl.scrollHeight, 120) + "px";
+                });
+                composerEl.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" && !event.shiftKey) {
+                        event.preventDefault();
+                        gosendChat();
+                    }
+                });
+            }
 
             var modal = document.getElementById("frmTicket");
 
@@ -3027,8 +3127,8 @@
                 modal.style.display = "block";
             }
             btnTopPositionTranscript.onclick = function () {
-                document.getElementById('ChatDivScrollVertical3-Transcript-scroll').scrollTop = 0;
-                document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
+                gotoBottom("ChatDivScrollVertical3-Transcript-scroll");
+                document.getElementById("bottomTranscriptPositionId").className = "bottomTranscriptPositionHide";
             }
             // When the user clicks on <span> (x), close the modal
             span.onclick = function () {
@@ -4025,6 +4125,7 @@
                                 agentstatevalue = "Ready";
                                 document.getElementById("UserActiveId").innerHTML = userid + "~" + agentstatevalue;
                                 $('#UserActiveId').removeClass('StatusConnect-row1-notready').addClass('StatusConnect-row1-ready');
+                                applyAgentStateUI("Ready");
                                 //alert(agentStatus);
                             } else if (agentStatus == "Not Ready") {
                                 //alert(agentStatus);
@@ -4032,17 +4133,20 @@
                                 agentstatevalue = "Not Ready";
                                 document.getElementById("UserActiveId").innerHTML = userid + "~" + agentstatevalue;
                                 $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready');
+                                applyAgentStateUI("Not Ready");
                                 document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
                             } else {
                                 agentstatevalue = "Not Ready";
                                 document.getElementById("UserActiveId").innerHTML = "Not Found";
                                 $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready');
+                                applyAgentStateUI("Not Ready");
                                 document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
                             }
                         } else {
                             if (myObj.AgentState == undefined) {
                                 document.getElementById("UserActiveId").innerHTML = "Agent Not Found";
-                                $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready')
+                                $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready');
+                                applyAgentStateUI("Not Ready");
                                 document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
                             }
                         }
@@ -4071,6 +4175,7 @@
                                 agentstatevalue = "Ready";
                                 document.getElementById("UserActiveId").innerHTML = userid + "~" + agentstatevalue;
                                 $('#UserActiveId').removeClass('StatusConnect-row1-notready').addClass('StatusConnect-row1-ready');
+                                applyAgentStateUI("Ready");
                                 if ($.connection && $.connection.hub && $.connection.hub.state === $.signalR.connectionState.connected && simpleHubProxy) {
                                     var agentIdTrim = userid.trim();
                                     RsendMessageJ(JSON.stringify({ RequestPanelClient: [{ AgentId: agentIdTrim }] }));
@@ -4085,19 +4190,22 @@
                                 agentstatevalue = "Not Ready";
                                 document.getElementById("UserActiveId").innerHTML = userid + "~" + agentstatevalue;
                                 $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready');
+                                applyAgentStateUI("Not Ready");
                                 document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
                             } else {
 
                                 agentstatevalue = "Not Ready";
                                 document.getElementById("UserActiveId").innerHTML = "Not Found";
                                 $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready');
+                                applyAgentStateUI("Not Ready");
                                 document.getElementById('bottomTranscriptPositionId').className = 'bottomTranscriptPositionHide';
                             }
                         } else {
                             if (myObj.AgentState == undefined) {
 
                                 document.getElementById("UserActiveId").innerHTML = "Agent Not Found";
-                                $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready')
+                                $('#UserActiveId').removeClass('StatusConnect-row1-ready').addClass('StatusConnect-row1-notready');
+                                applyAgentStateUI("Not Ready");
                             }
                         }
 
@@ -4117,7 +4225,8 @@
                     success: function (response) {
                         //console.log(response);
                         //location.reload(true);
-                        agentstatevalue = "Ready"
+                        agentstatevalue = "Ready";
+                        applyAgentStateUI("Ready");
                         GetAgentState(userid);
                         //location.reload();
                         var strRequestPhoneActive = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
@@ -4140,7 +4249,8 @@
                         //console.log(response);
                         //location.reload(true);
                         //goLocalReload();
-                        agentstatevalue = "Not Ready"
+                        agentstatevalue = "Not Ready";
+                        applyAgentStateUI("Not Ready");
                         GetAgentState(userid);
                         goLocalReload();
                         document.getElementById('myDropdown').innerHTML = "";
@@ -4578,18 +4688,24 @@
                 }
             }
             gosendChat = function () {
+                var phone = (document.getElementById('ActivePhoneNumberText').textContent || "").trim();
+                var inputEl = document.getElementById('ttSendChat');
+                var ttChat = inputEl ? inputEl.value : "";
 
-                //ttSendChat
-                var phone = document.getElementById('ActivePhoneNumberText').innerHTML;
-                phone = phone.trim();
+                if (!phone) {
+                    OpenNotificationAlert("Select a conversation first");
+                    return;
+                }
+                if (!ttChat || !ttChat.trim()) {
+                    return;
+                }
 
-                var ttChat = document.getElementById('ttSendChat').value;
-
-                var Data = phone + "|" + ttChat;
+                var Data = phone + "|" + ttChat.trim();
 
                 console.log("gosendChat = " + Data);
-                document.getElementById('ttSendChat').value = "";
-                document.getElementById('ttSendChat').placeholder = "Sending...";
+                inputEl.value = "";
+                inputEl.style.height = "36px";
+                inputEl.placeholder = "Sending...";
                 $.ajax({
                     url: 'http://10.10.10.133/ivochat/dataservice.asmx/SendChat',
                     cache: false,
@@ -4606,15 +4722,13 @@
                         RsendMessage(strRequestPhoneActive);
                         console.log("Return2 : " + strRequestPhoneActive.toString);
 
-
-                        document.getElementById('ttSendChat').placeholder = "Type a message";
-
-
+                        inputEl.placeholder = "Type a message (Enter to send, Shift+Enter for new line)";
+                    },
+                    error: function () {
+                        inputEl.placeholder = "Type a message (Enter to send, Shift+Enter for new line)";
+                        OpenNotificationAlert("Failed to send message");
                     }
                 });
-
-
-                //alert(ttChat);
             }
             function waitSeconds(iMilliSeconds) {
                 var counter = 0
@@ -5347,278 +5461,119 @@
             ///======================////
 
             function createListTranscriptChat(dtjson) {
-
-
                 var myObj = JSON.parse(dtjson);
 
                 TablePhone = "Phone" + activePhone;
-                //alert('hi trans 1');
                 if (myObj[TablePhone] == undefined) {
-                    //alert('hi trans 2');
                     return;
                 }
 
-                //alert('hi trans 3');
+                var scrollEl = document.getElementById('ChatDivScrollVertical3-Transcript-scroll');
+                var currentPhone = String(activePhone || '').trim();
+                var isSamePhone = lastRenderedTranscriptPhone === currentPhone && scrollEl && scrollEl.children.length > 0;
+                var prevScrollTop = scrollEl ? scrollEl.scrollTop : 0;
+                var wasNearBottom = !isSamePhone || !scrollEl || (scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight) < 120;
+
                 console.log("Read From Server....");
                 goreload_transcriptchat('ChatDivScrollVertical3-Transcript-scroll');
 
-                //var lab = document.getElementsByClassName("hideTranscript");
-                //for (var a = 0; a < lab.length ; a++) {
-                //    var idview = lab[a].innerHTML;
-                //   if (getKeysAll4(myObj,TablePhone, Object.keys(myObj[TablePhone]).length, idview.trim()).length == 0) {
-                //       //document.getElementById(idview.trim()).style.display = "none";
+                var rows = myObj[TablePhone];
+                var rowCount = Object.keys(rows).length;
+                var bodyviewnotif = "True";
+                var htmlParts = [];
 
-                //   } else {
-                //        if (myObj[TablePhone][a] !== undefined) {
-                //           if (myObj[TablePhone][a].agentGet !== userid) {
-                //               goreload_transcriptchat('ChatDivScrollVertical3-Transcript-scroll');
+                for (var i = 0; i < rowCount; i++) {
+                    var row = rows[i];
+                    if (row === undefined) continue;
 
-                //               if (document.getElementById(myObj[TablePhone][a].id) !== null) {
-                //                  document.getElementById(myObj[TablePhone][a].id).style.display = "none";
-                //               }
-                //           } else {
-                //               document.getElementById(idview.trim()).style.display = "block";
-                //          }
-                //       } else {
-                //            goreload_transcriptchat('ChatDivScrollVertical3-Transcript-scroll');
+                    var Id = row.id;
+                    var chatId = row.chatid || "";
+                    var body = row.body || "";
+                    var dbTime = String(row.dbTime || "").replace("T", " ");
+                    var shortTime = formatShortTime(dbTime);
+                    var vType = row.type;
+                    var chatName = row.chatName || "";
+                    var fromMe = row.fromMe;
+                    var caption = row.caption || "";
+                    var readState = row.readState == null ? "" : String(row.readState);
 
-                //        }
-                //   }
-                // }
-                //====================//
-                //add element Transcript Chat//
-                //====================//
+                    GlobalActivePhone = chatId;
 
+                    if (chatName !== "Me" && chatName !== "") {
+                        senderName = chatName.length > 24 ? chatName.substring(0, 24) + "..." : chatName;
+                        document.getElementById("ActiveSenderNameText").textContent = senderName;
+                    }
 
+                    if (globalNotifMsgStatus == 'True' && bodyviewnotif == 'True') {
+                        htmlParts.push(
+                            '<div class="msgRow msgRow--broadcast">' +
+                                '<div class="hideTranscript">' + escapeHtml(Id) + '</div>' +
+                                '<div class="msgBubble">' +
+                                    '<div class="msgMeta"><span class="msgSender">Broadcast / Notification</span><span class="msgTime">' + escapeHtml(globalNotifMsgPhoneNumber) + '</span></div>' +
+                                    '<p class="msgBody">' + escapeHtml(globalNotifMsgText) + '</p>' +
+                                '</div>' +
+                            '</div>'
+                        );
+                        bodyviewnotif = 'False';
+                    }
 
-                var bodyviewnotif = "True"
+                    var isAgent = fromMe == 'True';
+                    var rowClass = isAgent ? 'msgRow msgRow--agent' : 'msgRow msgRow--customer';
+                    var displaySender = isAgent
+                        ? ('Agent' + (chatName && chatName !== 'Me' ? ' · ' + chatName : ''))
+                        : (chatName || chatId || 'Customer');
+                    var safeUrl = escapeHtml(body);
+                    var contentHtml = '';
 
-                for (var i = 0; i < (Object.keys(myObj[TablePhone]).length); i++) {
+                    if (vType == 'text' || vType == 'call_log') {
+                        contentHtml = '<p class="msgBody">' + escapeHtml(body) + '</p>';
+                    } else if (vType == 'image' || vType == 'vcard') {
+                        contentHtml = '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer"><img class="msgMediaImg" src="' + safeUrl + '" loading="lazy" alt="Attachment" /></a>';
+                        if (caption) contentHtml += '<p class="msgCaption">' + escapeHtml(caption) + '</p>';
+                    } else if (vType == 'video') {
+                        contentHtml = '<a class="msgMediaLink" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">View Video</a>';
+                        if (caption) contentHtml += '<p class="msgCaption">' + escapeHtml(caption) + '</p>';
+                    } else if (vType == 'document') {
+                        contentHtml = '<a class="msgMediaLink" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">View Document</a>';
+                        if (caption) contentHtml += '<p class="msgCaption">' + escapeHtml(caption) + '</p>';
+                    } else if (vType == 'ptt') {
+                        contentHtml = '<a class="msgMediaLink" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">Play Voice Message</a>';
+                    } else {
+                        contentHtml = '<p class="msgBody">' + escapeHtml(body) + '</p>';
+                    }
 
-                    if (myObj[TablePhone][i] !== undefined) {
+                    var readHtml = readState ? '<p class="msgReadState">' + escapeHtml(readState) + '</p>' : '';
 
-                        var Id = myObj[TablePhone][i].id;
-                        var chatId = myObj[TablePhone][i].chatid;
-                        var body = myObj[TablePhone][i].body || "";
-                        var chatState = myObj[TablePhone][i].chatState;
-                        var dbTime = String(myObj[TablePhone][i].dbTime || "").replace("T", " ");
-                        var vType = myObj[TablePhone][i].type;
-                        var chatName = myObj[TablePhone][i].chatName;
-                        var messageNumber = myObj[TablePhone][i].messageNumber;
-                        var fromMe = myObj[TablePhone][i].fromMe;
-                        var caption = myObj[TablePhone][i].caption;
-                        var readState = myObj[TablePhone][i].readState;
+                    htmlParts.push(
+                        '<div class="' + rowClass + '">' +
+                            '<div class="hideTranscript">' + escapeHtml(Id) + '</div>' +
+                            '<div class="msgBubble">' +
+                                '<div class="msgMeta">' +
+                                    '<span class="msgSender">' + escapeHtml(displaySender) + '</span>' +
+                                    '<span class="msgTime" title="' + escapeHtml(dbTime) + '">' + escapeHtml(shortTime) + '</span>' +
+                                '</div>' +
+                                contentHtml +
+                                readHtml +
+                            '</div>' +
+                        '</div>'
+                    );
+                }
 
+                if (htmlParts.length === 0) {
+                    htmlParts.push('<div class="transcriptEmptyState">No messages in this conversation</div>');
+                }
 
-
-                        GlobalActivePhone = chatId;
-
-                        if (chatName !== "Me") {
-                            senderName = chatName;
-                            if (chatName !== undefined) {
-
-                                if (senderName.length > 15) {
-                                    senderName = senderName.substring(0, 15) + "...";
-                                }
-
-                                document.getElementById("ActiveSenderNameText").innerHTML = " ~ " + senderName;
-                            }
-
-                        }
-                        if (readState == null) {
-                            readState = "";
-                        }
-                        globalNotifMsgStatus
-                        if (globalNotifMsgStatus == 'True') {
-                            if (bodyviewnotif == 'True') {
-
-                                const strelement = ` <div class="ChatRightDiv"><div class="speech-wrapper">
-                                <div class = "hideTranscript" > ` + Id + ` </div>
-                                <div class ="bubble" style="">
-                                <div class="txt">
-                                    <p class ="name" style=" text-align:left;color:#F39C12;"> `+ "Message from broadcast or notification" + ` <span> ~ ` + globalNotifMsgPhoneNumber + ` </p>
-                                    <p class ="message" style=" text-align:left;"> `+ globalNotifMsgText + ` </p>
-                                </div>
-                                <div class="bubble-arrow"></div>
-                                </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                                bodyviewnotif = 'False';
-                            }
-                        }
-                        // create list new chat//
-                        if (fromMe == 'True') {
-                            if (vType == 'text') {
-                                const strelement = ` <div class="ChatLeftDiv"><div class="speech-wrapper-R">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name" style=" text-align:left;"> `+ "Bintang Aplikasi Perkasa  " + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"> `+ body + ` </p>
-								<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-
-                            } else if (vType == 'image') {
-                                const strelement = ` <div class="ChatLeftDiv"><div class="speech-wrapper-R">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name" style=" text-align:left;"> `+ "Bintang Aplikasi Perkasa  " + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><img src= '` + body + `' width="150px" height="150px" ></p>
-								<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'video') {
-                                const strelement = ` <div class="ChatLeftDiv"><div class="speech-wrapper-R">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name" style=" text-align:left;"> `+ "Bintang Aplikasi Perkasa  " + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><a href= '` + body + `' width="150px" height="150px" target="_blank" style="color:#ffcc00;">Click For View Video</a></p>
-								<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'document') {
-                                const strelement = ` <div class="ChatLeftDiv"><div class="speech-wrapper-R">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name" style=" text-align:left;"> `+ "Bintang Aplikasi Perkasa  " + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><a href= '` + body + `' width="150px" height="150px" target="_blank" style="color:#ffcc00;">Click For View Document</a></p>
-								<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-							</div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'ptt') {
-                                const strelement = ` <div class="ChatLeftDiv"><div class="speech-wrapper-R">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name" style=" text-align:left;"> `+ "Bintang Aplikasi Perkasa  " + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><a href= '` + body + `' width="150px" height="150px" target="_blank" style="color:#ffcc00;">Click For View Voice Messages</a></p>
-								<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-							</div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'vcard') {
-                                const strelement = ` <div class="ChatLeftDiv"><div class="speech-wrapper-R">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name" style=" text-align:left;"> `+ "Bintang Aplikasi Perkasa  " + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><img src= '` + body + `' width="150px" height="150px" ></p>
-								<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'call_log') {
-                                const strelement = ` <div class="ChatLeftDiv"><div class="speech-wrapper-R">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name" style=" text-align:left;"> `+ "Bintang Aplikasi Perkasa  " + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"> `+ body + ` </p>
-								<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            }
-                        } else {
-                            if (vType == 'text') {
-                                const strelement = `<div class="ChatRightDiv"><div class="speech-wrapper" style="right=0;">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                                <div class="txt">
-                                    <p class ="name2" style=" text-align:left;"> `+ chatId + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                    <p class ="message" style=" text-align:left;"> `+ body + ` </p>
-									<p class ="message" style=" text-align:left;color:#BEBEBE"> `+ readState + ` </p>
-                                </div>
-                                <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'image') {
-                                const strelement = ` <div class="ChatRightDiv"><div class="speech-wrapper">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name2" style=" text-align:left;"> `+ chatId + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><img src= '` + body + `' width="150px" height="150px" ></p>
-								<p class ="message" style=" text-align:left;"> `+ caption + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'video') {
-                                const strelement = ` <div class="ChatRightDiv"><div class="speech-wrapper">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name2" style=" text-align:left;"> `+ chatId + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><a href= '` + body + `' width="150px" height="150px" target="_blank" style="color:#ffcc00;">Click For View Video</a></p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'document') {
-                                const strelement = ` <div class="ChatRightDiv"><div class="speech-wrapper">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name2" style=" text-align:left;"> `+ chatId + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><a href= '` + body + `' width="150px" height="150px" target="_blank" style="color:#ffcc00;">Click For View Document</a></p>
-								<p class ="message" style=" text-align:left;"> `+ caption + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'ptt') {
-                                const strelement = ` <div class="ChatRightDiv"><div class="speech-wrapper">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name2" style=" text-align:left;"> `+ chatId + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><a href= '` + body + `' width="150px" height="150px" target="_blank" style="color:#ffcc00;">Click For View Voice Messages</a></p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'vcard') {
-                                const strelement = ` <div class="ChatRightDiv"><div class="speech-wrapper">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name2" style=" text-align:left;"> `+ chatId + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"><img src= '` + body + `' width="150px" height="150px" ></p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            } else if (vType == 'call_log') {
-                                const strelement = ` <div class="ChatRightDiv"><div class="speech-wrapper">
-                            <div class = "hideTranscript" > ` + Id + ` </div>
-                            <div class="bubble">
-                            <div class="txt">
-                                <p class ="name2" style=" text-align:left;"> `+ chatId + ` <span> ~ ` + chatName + ` ~ ` + dbTime + ` </p>
-                                <p class ="message" style=" text-align:left;"> `+ body + ` </p>
-                            </div>
-                            <div class="bubble-arrow"></div>
-                            </div></div>`
-                                $(".ChatDivScrollVertical3-Transcript").append(strelement);
-                            }
-                        }
+                if (scrollEl) {
+                    scrollEl.innerHTML = htmlParts.join('');
+                    lastRenderedTranscriptPhone = currentPhone;
+                    if (wasNearBottom) {
+                        gotoBottom('ChatDivScrollVertical3-Transcript-scroll');
+                    } else {
+                        scrollEl.scrollTop = prevScrollTop;
                     }
                 }
-                gotoBottom('ChatDivScrollVertical3-Transcript-scroll');
+
+                updateContactAvatar(senderName, currentPhone);
                 isOverflow();
             }
             ///===============================
@@ -6257,39 +6212,34 @@
 
 
             document.getElementById("fileLoader").onchange = function (event) {
-                //onload();
+                var file = event.target && event.target.files ? event.target.files[0] : null;
+                if (!file) return;
+                if (!activePhone || !String(activePhone).trim()) {
+                    OpenNotificationAlert("Select a conversation first");
+                    event.target.value = "";
+                    return;
+                }
                 goload();
 
-
                 var reader = new FileReader();
-                reader.readAsDataURL(event.srcElement.files[0]);
-                var fileName = event.target.files[0].name;
-                var extension = event.target.files[0].type;
-
-                //alert('tesss');
-                //alert(fileName);
-                var me = this;
+                var fileName = file.name;
+                var extension = file.type;
+                reader.readAsDataURL(file);
 
                 reader.onload = function () {
                     var fileContent = reader.result;
-
-                    //console.log(fileContent);
-                    //alert(fileContent);
-
-                    let data = fileContent + "|" + fileName + "|" + extension
-
+                    var data = fileContent + "|" + fileName + "|" + extension;
                     sendimagechat(data);
-                    //sendimagechat(data);
-                    //location.reload();
-
-
-                }
-
-            }
+                    event.target.value = "";
+                };
+            };
         });
         function openfileDialog() {
+            if (!activePhone || !String(activePhone).trim()) {
+                OpenNotificationAlert("Select a conversation first");
+                return;
+            }
             document.getElementById("fileLoader").click();
-
         }
         function MainCheckYesNo(id) {
             var el = document.getElementById(id);
@@ -6779,74 +6729,65 @@
             <div class="HeaderCol2">
                 <div class="HeaderMidInfo">
                     <div class="ActivePhoto">
-                        <div class="ActivePhotoImage">
-
-                        </div>
+                        <div id="activeContactAvatar" class="ActivePhotoImage">--</div>
                     </div>
-                    <div class="ActiveText">
-                        <div id="ActivePhoneNumberText" class="ActiveTextValue">
-
+                    <div class="activeContactMeta">
+                        <div class="ActiveText">
+                            <div id="ActivePhoneNumberText" class="ActiveTextValue" title="Click to copy phone number"></div>
                         </div>
-                    </div>
-                    <div class="ActiveSenderName">
-                        <div id="ActiveSenderNameText" class="ActiveSenderNameValue">
-
+                        <div class="ActiveSenderName">
+                            <div id="ActiveSenderNameText" class="ActiveSenderNameValue"></div>
                         </div>
                     </div>
                 </div>
                 <div class="HeaderMidButton">
-                    <div id="btnAgentReady" class="btnHeader4-Ready" onclick="SetAgentReady();">
-                        Ready
+                    <div class="agentStateSegment" role="group" aria-label="Agent Status">
+                        <div id="btnAgentReady" class="btnHeader4-Ready" onclick="SetAgentReady();">Ready</div>
+                        <div id="btnAgentNotReady" class="btnHeader4-NotReady" onclick="SetAgentNotReady();">Not&nbsp;Ready</div>
                     </div>
-                    <div id="btnAgentNotReady" class="btnHeader4-NotReady " onclick="SetAgentNotReady();">
-                        Not&nbsp;Ready
-                    </div>
-                    <div class="btnHeader2" onclick="goskipChat();">
-                        Skip
-                    </div>
-                    <div id="btnHistoryChat" class="btnHeader1">
-                        History
-                    </div>
-                    <div class="btnHeader1" onclick="goEndChat();" style="display:none;">
-                        End&nbsp;Chat
-                    </div>
+                    <div class="headerDivider" aria-hidden="true"></div>
+                    <div class="btnHeader2" onclick="goskipChat();">Skip</div>
+                    <div id="btnHistoryChat" class="btnHeader1">History</div>
+                    <div class="btnHeader1" onclick="goEndChat();" style="display:none;">End&nbsp;Chat</div>
                     <div class="dropdownc1">
-                        <button Id="btnEndChatChild" class="dropbtnc1">End Chat</button>
-                        <div id="myDropdown" class="dropdownc1-content">
-
-                        </div>
+                        <button id="btnEndChatChild" class="dropbtnc1">End Chat</button>
+                        <div id="myDropdown" class="dropdownc1-content"></div>
                     </div>
-
                 </div>
             </div>
             <div class="ChatConvRow1">
                 <div id="ChatDivScrollVertical3-Transcript-scroll" class="ChatDivScrollVertical3-Transcript">
-                    <!--ChatConversation-->
+                    <div class="transcriptEmptyState">Select a conversation to view messages</div>
+                </div>
+                <div id="bottomTranscriptPositionId" class="bottomTranscriptPositionHide" title="Jump to latest messages">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </div>
             </div>
             <div class="ChatConvRow2">
-
                 <div class="BoxEnterTextCol0">
-                    <div class="txt-btn1-left1" title="Attachment" onclick="openfileDialog();">
+                    <div class="txt-btn1-left1" title="Attach file" onclick="openfileDialog();">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                        </svg>
                         <input type="file" id="fileLoader" name="files" style="display:none;"
                             accept=".gif,.jpg,.jpeg,.png,.wav,.avi,.wma,.doc,.xls,.pdf,.ppt,.docx,.xlsx,.pdf,.pptx,.txt,.wmv" />
                     </div>
                 </div>
                 <div class="BoxEnterTextCol1">
-                    <textarea id="ttSendChat" class="msgtextEnter" name="msgChatText"
-                        placeholder="Type a message"></textarea>
+                    <textarea id="ttSendChat" class="msgtextEnter" name="msgChatText" rows="1"
+                        placeholder="Type a message (Enter to send, Shift+Enter for new line)"></textarea>
                 </div>
                 <div class="BoxEnterTextCol2">
-                    <div id="bottomTranscriptPositionId" class="bottomTranscriptPositionHide">
-
-                    </div>
-                    <div class="msgtextIcoSend" onclick="gosendChat();">
-
+                    <div class="msgtextIcoSend" title="Send message" onclick="gosendChat();">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
                     </div>
                 </div>
-
             </div>
-
         </div>
         <div class="column3">
             <div class="HeaderCol3">
