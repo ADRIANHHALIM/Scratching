@@ -277,34 +277,59 @@
         .bottomTranscriptPositionShow:hover { cursor: pointer; }
         .clsversion { position: absolute; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 8px; top: 15px; left: 160px; }
         #p_container { margin: 20px; width: 400px; height: 8px; color: rgb(105, 100, 100); text-align: center; }
-        /* Responsive layout & header action buttons */
-        .row { display: flex; width: 100%; height: 100vh; overflow: hidden; }
+        /* Step 1: Utilitarian Enterprise Tokens, Base & 3-Column Shell + Headers */
+        :root { --surface: #FFFFFF; --canvas: #F7F7F8; --border: #E4E4E7; --text: #111111; --text-muted: #52525B; --status-ready: #15803D; --status-notready: #B91C1C; --accent: #0F766E; --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: var(--font-sans); font-size: 13px; color: var(--text); background-color: var(--canvas); -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
+        ::-webkit-scrollbar-thumb { background-color: #D4D4D8; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #A1A1AA; }
+        .row { display: flex; width: 100%; height: 100vh; overflow: hidden; background-color: var(--canvas); }
         .row:after { display: none; }
-        .column1 { float: none; flex: 0 0 clamp(250px, 24vw, 360px); width: clamp(250px, 24vw, 360px); height: 100vh; position: relative; min-width: 0; display: flex; flex-direction: column; }
-        .column2 { float: none; flex: 1 1 auto; width: auto; min-width: 320px; height: 100vh; position: relative; display: flex; flex-direction: column; }
-        .column3 { float: none; flex: 0 0 clamp(220px, 22vw, 360px); width: clamp(220px, 22vw, 360px); height: 100vh; position: relative; min-width: 0; display: flex; flex-direction: column; }
+        .column1 { float: none; flex: 0 0 clamp(250px, 24vw, 340px); width: clamp(250px, 24vw, 340px); height: 100vh; position: relative; min-width: 0; display: flex; flex-direction: column; background-color: var(--surface) !important; border-right: 1px solid var(--border); }
+        .column2 { float: none; flex: 1 1 auto; width: auto; min-width: 320px; height: 100vh; position: relative; display: flex; flex-direction: column; background-color: var(--canvas) !important; }
+        .column3 { float: none; flex: 0 0 clamp(230px, 22vw, 330px); width: clamp(230px, 22vw, 330px); height: 100vh; position: relative; min-width: 0; display: flex; flex-direction: column; background-color: var(--surface) !important; border-left: 1px solid var(--border); z-index: 10; }
         .containerSearch, .containerSearchHide { width: 100%; left: 0; box-sizing: border-box; }
-        .HeaderCol1 { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; box-sizing: border-box; flex-shrink: 0; }
-        .logoImage { float: none; flex: 0 0 46px; width: 46px; }
-        .LogoText { float: none; flex: 0 0 auto; width: auto; padding-top: 0; font-size: clamp(16px, 1.4vw, 22px); }
-        .clsversion { position: static; margin: 10px 0 0 4px; flex-shrink: 0; }
-        .StatusConnect { float: none; flex: 1 1 auto; width: auto; min-width: 0; padding-right: 4px; overflow: hidden; text-overflow: ellipsis; }
+        .HeaderCol1, .HeaderCol2, .HeaderCol3 { width: 100%; min-height: 52px; height: auto; background-color: var(--surface); border: 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; gap: 8px; flex-shrink: 0; }
+        .logoImage { float: none; flex: 0 0 32px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+        .logowa { width: 28px; height: 28px; border-radius: 4px; background-size: 24px 24px; background-position: center; }
+        .LogoText { float: none; flex: 0 0 auto; width: auto; height: auto; padding: 0; color: var(--text); font-family: var(--font-sans); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+        .clsversion { position: static; margin: 2px 0 0 4px; flex-shrink: 0; font-family: var(--font-sans); font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .StatusConnect { float: none; flex: 1 1 auto; width: auto; height: auto; min-width: 0; padding: 0; text-align: right; font-family: var(--font-sans); overflow: hidden; }
+        .StatusConnect-row1, .StatusConnect-row1-ready, .StatusConnect-row1-notready { padding: 0; height: auto; font-family: var(--font-sans); font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .StatusConnect-row1-ready { color: var(--status-ready); }
+        .StatusConnect-row1-notready { color: var(--status-notready); }
+        .StatusConnect-row2 { height: auto; font-size: 11px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .HeaderMidInfo { float: none; display: flex; align-items: center; flex: 1 1 auto; min-width: 0; max-width: none; height: auto; overflow: hidden; gap: 6px; }
+        .ActivePhoto { float: none; flex: 0 0 auto; width: auto; height: auto; padding: 0; margin: 0; }
+        .ActivePhotoImage { margin: 0; width: 32px; height: 32px; border-radius: 6px; background-color: var(--canvas); border: 1px solid var(--border); background-size: 18px 18px; background-position: center; }
+        .ActiveText, .ActiveSenderName { float: none; flex: 0 1 auto; width: auto; height: auto; min-width: 0; padding: 0; font-size: 13px; }
+        .ActiveTextValue { padding: 0; margin: 0; color: var(--text); font-family: var(--font-sans); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ActiveSenderNameValue { padding: 0; margin: 0; color: var(--text-muted); font-family: var(--font-sans); font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .HeaderMidButton { float: none; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; flex: 0 0 auto; max-width: 100%; height: auto; overflow: visible; }
+        .HeaderMidButton .btnHeader1, .HeaderMidButton .btnHeader2, .HeaderMidButton .btnHeader3, .HeaderMidButton .btnHeader4-Ready, .HeaderMidButton .btnHeader4-NotReady, .HeaderMidButton .dropbtnc1 { float: none; width: auto; min-width: 0; height: 30px; padding: 0 10px; margin: 0; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; font-family: var(--font-sans); font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid var(--border); box-shadow: none; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; }
+        .HeaderMidButton .btnHeader4-Ready { background-color: var(--surface); color: var(--status-ready); border-color: var(--status-ready); }
+        .HeaderMidButton .btnHeader4-Ready:hover { background-color: #F0FDF4; border-color: var(--status-ready); }
+        .HeaderMidButton .btnHeader4-NotReady { background-color: var(--surface); color: var(--status-notready); border-color: var(--status-notready); }
+        .HeaderMidButton .btnHeader4-NotReady:hover { background-color: #FEF2F2; border-color: var(--status-notready); }
+        .HeaderMidButton .btnHeader2, .HeaderMidButton .btnHeader1 { background-color: var(--surface); color: var(--text); border-color: var(--border); }
+        .HeaderMidButton .btnHeader2:hover, .HeaderMidButton .btnHeader1:hover { background-color: var(--canvas); border-color: #A1A1AA; }
+        .HeaderMidButton .dropbtnc1 { background-color: var(--text); color: var(--surface); border-color: var(--text); }
+        .HeaderMidButton .dropbtnc1:hover, .HeaderMidButton .dropbtnc1:focus { background-color: #27272A; border-color: #27272A; }
+        .HeaderMidButton .dropdownc1 { display: inline-flex; align-items: center; }
+        .hdrCol3-col1, .hdrCol3-col3 { float: none; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+        .hdrCol3-col2 { float: none; flex: 1 1 auto; width: auto; height: auto; padding: 0; min-width: 0; }
+        .clsWebhook { padding: 0; font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .icoPending, .icoAlarm { margin: 0; width: 32px; height: 32px; border-radius: 4px; border: 1px solid transparent; background-position: center; background-size: 18px 18px; }
+        .icoPending:hover, .icoAlarm:hover { background-color: var(--canvas); border-color: var(--border); }
         .tab { display: flex; align-items: center; width: 100%; flex-shrink: 0; }
         .tab > div:not(.MainselectChat) { flex: 1 1 0; position: relative; min-width: 0; }
         .tab .Tab1, .tab .Tab2, .tab .Tab3 { width: 100%; float: none; padding: 14px 28px 14px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
-        .Tab1Notif1, .Tab1Notif1_Plus, .Tab1Notif2, .Tab1Notif2_Plus, .Tab1Notif3, .Tab1Notif3_Plus { position: absolute; top: 50%; right: 4px; left: auto; transform: translateY(-50%); }
+        .Tab1Notif1, .Tab1Notif1_Plus, .Tab1Notif2, .Tab1Notif2_Plus, .Tab1Notif3, .Tab1Notif3_Plus { position: absolute; top: 50%; right: 4px; left: auto; transform: translateY(-50%); font-variant-numeric: tabular-nums; }
         .MainselectChat { position: static; flex: 0 0 32px; width: 32px; height: 50px; display: flex; align-items: center; justify-content: center; }
         .MainRowAgentCheckNo, .MainRowAgentCheckYes { width: 28px; height: 40px; background-position: center; }
-        .HeaderCol2 { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; width: 100%; min-height: 50px; height: auto; box-sizing: border-box; flex-shrink: 0; }
-        .HeaderMidInfo { float: none; display: flex; align-items: center; flex: 1 1 auto; min-width: 0; max-width: none; overflow: hidden; }
-        .ActivePhoto { float: none; flex: 0 0 auto; width: auto; padding-top: 0; margin-right: 4px; }
-        .ActivePhotoImage { margin-left: 2px; }
-        .ActiveText, .ActiveSenderName { float: none; flex: 0 1 auto; width: auto; min-width: 0; padding-top: 0; }
-        .ActiveTextValue, .ActiveSenderNameValue { padding-top: 0; margin-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .HeaderMidButton { float: none; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; flex: 0 0 auto; max-width: 100%; height: auto; overflow: visible; }
-        .HeaderMidButton .btnHeader1, .HeaderMidButton .btnHeader2, .HeaderMidButton .btnHeader3, .HeaderMidButton .btnHeader4-Ready, .HeaderMidButton .btnHeader4-NotReady, .HeaderMidButton .dropbtnc1 { float: none; width: auto; min-width: 0; height: 34px; padding: 0 10px; margin: 0; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 12px; box-sizing: border-box; }
-        .HeaderMidButton .dropdownc1 { display: inline-flex; align-items: center; }
-        .ChatConvRow1 { flex: 1 1 auto; min-height: 0; height: auto; }
+        .ChatConvRow1 { flex: 1 1 auto; min-height: 0; height: auto; border: 0; }
         .ChatDivScrollVertical3-Transcript { height: 100%; }
         .ChatConvRow2 { flex: 0 0 70px; display: flex; align-items: center; box-sizing: border-box; }
         .BoxEnterTextCol0 { float: none; flex: 0 0 50px; padding-top: 6px; }
@@ -312,8 +337,8 @@
         .BoxEnterTextCol2 { float: none; flex: 0 0 65px; width: 65px; padding: 8px 8px 0 8px; display: flex; align-items: center; justify-content: center; }
         .modal-content { width: min(875px, 94vw); max-height: 90vh; height: auto; }
         #snackbar { left: auto; right: 16px; max-width: calc(100vw - 32px); }
-        @media (max-width: 1200px) { .column1 { flex: 0 0 clamp(220px, 22vw, 280px); width: clamp(220px, 22vw, 280px); } .column3 { flex: 0 0 clamp(200px, 20vw, 260px); width: clamp(200px, 20vw, 260px); } .HeaderMidButton .btnHeader1, .HeaderMidButton .btnHeader2, .HeaderMidButton .btnHeader3, .HeaderMidButton .btnHeader4-Ready, .HeaderMidButton .btnHeader4-NotReady, .HeaderMidButton .dropbtnc1 { padding: 0 8px; font-size: 11px; height: 30px; } }
-        @media (max-width: 900px) { .row { flex-direction: column; height: auto; min-height: 100vh; overflow-y: auto; } .column1, .column2, .column3 { flex: 0 0 auto; width: 100%; min-width: 0; height: auto; } .ChatDivScrollVertical-NewChat, .ChatDivScrollVertical-QueueChat, .ChatDivScrollVertical-PendingChat { height: 35vh; } .ChatConvRow1 { height: 55vh; } .ChatDivScrollVertical2-Ticket, .ChatDivScrollVertical2-Agent { height: 35vh; } }
+        @media (max-width: 1200px) { .column1 { flex: 0 0 clamp(220px, 22vw, 280px); width: clamp(220px, 22vw, 280px); } .column3 { flex: 0 0 clamp(200px, 20vw, 260px); width: clamp(200px, 20vw, 260px); } .HeaderMidButton .btnHeader1, .HeaderMidButton .btnHeader2, .HeaderMidButton .btnHeader3, .HeaderMidButton .btnHeader4-Ready, .HeaderMidButton .btnHeader4-NotReady, .HeaderMidButton .dropbtnc1 { padding: 0 8px; font-size: 11px; height: 28px; } }
+        @media (max-width: 900px) { .row { flex-direction: column; height: auto; min-height: 100vh; overflow-y: auto; } .column1, .column2, .column3 { flex: 0 0 auto; width: 100%; min-width: 0; height: auto; border: 0; border-bottom: 1px solid var(--border); } .ChatDivScrollVertical-NewChat, .ChatDivScrollVertical-QueueChat, .ChatDivScrollVertical-PendingChat { height: 35vh; } .ChatConvRow1 { height: 55vh; } .ChatDivScrollVertical2-Ticket, .ChatDivScrollVertical2-Agent { height: 35vh; } }
     </style>
     <script>
         function OpenContent(ContentName) {
