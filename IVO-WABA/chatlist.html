@@ -2967,6 +2967,42 @@
         .msgtextEnter { display: block; width: 100%; min-height: 36px; max-height: 120px; height: 36px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 13px; line-height: 1.4; resize: none; overflow-y: auto; }
         .msgtextEnter:focus { border-color: var(--text); }
         .msgtextEnter::placeholder { color: var(--text-muted); }
+        /* Step 4: Right Panel UI/UX (Header, Webhook Pill, Alarm Popover, CRM Ticket History, Agent Assign) */
+        .icoPending, .icoAlarm { background-image: none !important; color: var(--text); display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background-color: var(--surface); }
+        .icoPending:hover, .icoAlarm:hover { background-color: var(--canvas); border-color: var(--border-strong); }
+        .clsWebhook { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border); background-color: var(--canvas); font-size: 11px; font-weight: 600; color: var(--text-muted); line-height: 1.3; max-width: 100%; }
+        .clsWebhook::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background-color: #A1A1AA; flex-shrink: 0; }
+        .clsWebhook.is-online { color: var(--status-ready); background-color: var(--status-ready-bg); border-color: #BBF7D0; }
+        .clsWebhook.is-online::before { background-color: var(--status-ready); }
+        .clsWebhook.is-offline { color: var(--status-notready); background-color: var(--status-notready-bg); border-color: #FECACA; }
+        .clsWebhook.is-offline::before { background-color: var(--status-notready); }
+        .AlarmNotifShow, .AlarmNotifShow_Plus { position: absolute; top: -4px; right: -4px; min-width: 16px; width: auto; height: 16px; padding: 0 4px; border-radius: var(--radius-sm); background-color: var(--status-notready); color: var(--surface); font-family: var(--font-sans); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; line-height: 1; z-index: 235; }
+        .AlarmNotifHide { display: none !important; }
+        .mnuAlarmList { padding-top: 0; z-index: 240; background-color: transparent; }
+        .alarmViewShow { position: fixed; top: 52px; right: 12px; width: min(300px, calc(100vw - 24px)); height: auto; max-height: 420px; background-color: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-popover); padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .ChatDivScrollVertical2-Consult { height: auto; max-height: 418px; overflow-y: auto; overflow-x: hidden; border-radius: 0; box-shadow: none; background-color: var(--surface); }
+        .tabRight { display: flex; align-items: center; width: 100%; height: 42px; background-color: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .tabRight button { flex: 1 1 0; width: auto; float: none; height: 41px; padding: 0 10px; font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--text-muted); border: 0; border-bottom: 2px solid transparent; background-color: transparent; }
+        .tabRight button:hover { background-color: var(--canvas); color: var(--text); }
+        .tabRight button.active { background-color: var(--surface); color: var(--text); font-weight: 600; border-bottom: 2px solid var(--text); }
+        .panelStickyHeader { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; background-color: var(--canvas); border-bottom: 1px solid var(--border); }
+        .panelStickyTitle { font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+        .panelStickyActions { display: inline-flex; align-items: center; gap: 6px; }
+        .panelActionBtn { height: 26px; padding: 0 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .panelActionBtn:hover { background-color: var(--canvas); border-color: var(--text); }
+        .panelActionBtn--primary { background-color: var(--text); color: var(--surface); border-color: var(--text); }
+        .panelActionBtn--primary:hover { background-color: #27272A; border-color: #27272A; }
+        .RowMainBox, .RowMainBox-Agent { width: 100%; height: auto; padding: 10px 12px; background-color: var(--surface); border: 0; border-bottom: 1px solid var(--border); border-radius: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .RowMainBox { cursor: pointer; }
+        .RowMainBox:hover { background-color: var(--canvas); }
+        .crmRowMain { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .TicketNumber, .RowUserId { padding: 0; font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .RowChathistory { padding: 0; font-family: var(--font-sans); font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+        .RowAgentCheckNo, .RowAgentCheckYes { width: 16px; height: 16px; border-radius: 3px; background-image: none !important; border: 1.5px solid #A1A1AA; background-color: var(--surface); position: relative; flex-shrink: 0; cursor: pointer; }
+        .RowAgentCheckNo:hover { border-color: var(--text); }
+        .RowAgentCheckYes { background-color: var(--text); border-color: var(--text); }
+        .RowAgentCheckYes::after { content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px; border: solid var(--surface); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+        .panelEmptyState { padding: 24px 12px; text-align: center; font-size: 12px; color: var(--text-muted); }
     </style>
     <script>
         function OpenContent(ContentName) {
@@ -3560,59 +3596,37 @@
             //Check Get Message Type
             //======================
             function CreateNotificationAlarm(dtjson) {
-
                 if (agentstatevalue !== "Ready") {
                     return;
                 }
 
                 var myObj = JSON.parse(dtjson);
-
-
                 TableDataAlarm = "DataNotificationAlarm";
 
                 if (myObj[TableDataAlarm] == undefined) {
                     return;
                 }
 
-                for (var i = 0; i < (Object.keys(myObj.DataNotificationAlarm).length); i++) {
-
+                var badgeEl = document.getElementById('alarmnotif1');
+                for (var i = 0; i < Object.keys(myObj.DataNotificationAlarm).length; i++) {
                     if (myObj.DataNotificationAlarm[i] !== undefined) {
-
-                        aNotif = myObj.DataNotificationAlarm[i].Notification;
-                        if (aNotif > 99) {
-                            document.getElementById('alarmnotif1').innerHTML = "99+";
-                            document.getElementById('alarmnotif1').className = "AlarmNotifShow_Plus";
-                        } else {
-                            document.getElementById('alarmnotif1').innerHTML = aNotif;
-                            document.getElementById('alarmnotif1').className = "AlarmNotifShow";
-                        }
-
+                        aNotif = Number(myObj.DataNotificationAlarm[i].Notification) || 0;
                     } else {
-                        document.getElementById('alarmnotif1').innerHTML = 0
+                        aNotif = 0;
                     }
                 }
 
-                //Check Notif Alarm
-                console.log('Deboooooo1 ' + aNotif);
-
-                if (aNotif > 0) {
-                    //console.log('Deboooooo2')
-                    const aNotifClasses = document.querySelectorAll('.AlarmNotifHide');
-                    aNotifClasses.forEach(element => {
-                        element.className = 'AlarmNotifShow';
-                        //alarmdrpbtn = true;
-                        //var strRequestPhoneActive = "{\"RequestCheckAlarmMessages\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
-                        //RsendMessageJ(strRequestPhoneActive);
-                    });
-                } else {
-                    //console.log('Deboooooo3')
-                    const aNotifClasses = document.querySelectorAll('.AlarmNotifShow');
-                    aNotifClasses.forEach(element => {
-                        element.className = 'AlarmNotifHide';
-                        //alarmdrpbtn = true;
-                        //var strRequestPhoneActive = "{\"RequestCheckAlarmMessages\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
-                        //RsendMessageJ(strRequestPhoneActive);
-                    });
+                if (badgeEl) {
+                    if (aNotif > 99) {
+                        badgeEl.textContent = "99+";
+                        badgeEl.className = "AlarmNotifShow_Plus";
+                    } else if (aNotif > 0) {
+                        badgeEl.textContent = String(aNotif);
+                        badgeEl.className = "AlarmNotifShow";
+                    } else {
+                        badgeEl.textContent = "0";
+                        badgeEl.className = "AlarmNotifHide";
+                    }
                 }
             }
 
@@ -3769,8 +3783,15 @@
                 //  }
                 //}, 3000);
             }
+            function applyWebhookStatus(stswebhook) {
+                var el = document.getElementById("lblWbhookStatus");
+                if (!el) return;
+                var isOnline = String(stswebhook || "").trim().toLowerCase() === "online";
+                el.textContent = "Webhook: " + (isOnline ? "Online" : (stswebhook || "Offline"));
+                el.classList.toggle("is-online", isOnline);
+                el.classList.toggle("is-offline", !isOnline);
+            }
             function CheckWebhookStatusNow() {
-
                 $.ajax({
                     url: 'http://10.10.10.133/ivochat/dataService.asmx/SendToWebhookStatus',
                     cache: false,
@@ -3778,79 +3799,53 @@
                     data: {},
                     dataType: 'json',
                     success: function (response) {
-                        var stswebhook = response.Status;
-                        //alert(stswebhook);
-                        if (stswebhook == "Online") {
-                            document.getElementById("lblWbhookStatus").innerHTML = stswebhook;
-
-                        } else {
-                            document.getElementById("lblWbhookStatus").innerHTML = stswebhook;
-                        }
-
+                        applyWebhookStatus(response && response.Status);
+                    },
+                    error: function () {
+                        applyWebhookStatus("Offline");
                     }
                 });
             }
             function CheckWebhookStatus() {
                 setInterval(function () {
-                    $.ajax({
-                        url: 'http://10.10.10.133/ivochat/dataService.asmx/SendToWebhookStatus',
-                        cache: false,
-                        type: "POST",
-                        data: {},
-                        dataType: 'json',
-                        success: function (response) {
-                            var stswebhook = response.Status;
-                            //alert(stswebhook);
-                            if (stswebhook == "Online") {
-                                document.getElementById("lblWbhookStatus").innerHTML = stswebhook;
-
-                            } else {
-                                document.getElementById("lblWbhookStatus").innerHTML = stswebhook;
-                            }
-
-                        }
-                    });
-
-
+                    CheckWebhookStatusNow();
                 }, 60000);
             }
 
             GetActivePhoneNumberFromAlarm = function (phone) {
-
                 if (selectStatus !== "Yes") {
+                    var alarmModal = document.getElementById("mnuAlarmListId");
+                    var alarmContent = document.getElementById("AlamViewContent");
+                    if (alarmModal) alarmModal.style.display = "none";
+                    if (alarmContent) alarmContent.className = "alarmViewHide";
 
-                    //alert(phone);
-                    document.getElementById("ActivePhoneNumberText").innerHTML = "";
-                    document.getElementById("ActiveSenderNameText").innerHTML = "";
+                    document.getElementById("ActivePhoneNumberText").textContent = "";
+                    document.getElementById("ActiveSenderNameText").textContent = "";
                     goreload_transcriptchat('ChatDivScrollVertical3-Transcript-scroll');
 
-                    activePhone = phone.trim();
-
-                    var strRequestPhoneActive = "{\"RequestPhoneActive\": [{\"phoneNumber\": \"" + phone.trim() + "\",\"agentId\": \"" + userid.trim() + "\"}]}";
-                    RsendMessage(strRequestPhoneActive);
-
-                    //alert(strRequestPhoneActive);
-
-                    var strRequestPhoneActive = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
-                    RsendMessage(strRequestPhoneActive);
-
-
-
-                    if (senderName !== undefined) {
-                        if (senderName.length > 15) {
-                            senderName = senderName.substring(0, 15) + "...";
-                        }
+                    activePhone = String(phone || "").trim();
+                    var alarmSenderEl = document.getElementById("senderName" + activePhone);
+                    if (alarmSenderEl && alarmSenderEl.textContent.trim()) {
+                        senderName = alarmSenderEl.textContent.trim();
                     }
 
+                    var displaySender = senderName && senderName !== "undefined"
+                        ? (senderName.length > 24 ? senderName.substring(0, 24) + "..." : senderName)
+                        : "";
 
-                    //alert('run ok  4' + activePhone);
+                    document.getElementById("ActivePhoneNumberText").textContent = activePhone;
+                    document.getElementById("ActiveSenderNameText").textContent = displaySender;
+                    updateContactAvatar(displaySender, activePhone);
+                    syncActiveChatCard();
 
-                    document.getElementById("ActivePhoneNumberText").innerHTML = activePhone;
-                    document.getElementById("ActiveSenderNameText").innerHTML = " ~ " + senderName;
+                    var strRequestPhoneActive = "{\"RequestPhoneActive\": [{\"phoneNumber\": \"" + activePhone + "\",\"agentId\": \"" + userid.trim() + "\"}]}";
+                    RsendMessage(strRequestPhoneActive);
 
+                    var strRequestPanel = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
+                    RsendMessage(strRequestPanel);
+
+                    GetListAllTicket(activePhone);
                 }
-
-
             }
 
             GetActivePhoneNumberNew = function (id) {
@@ -4778,36 +4773,31 @@
 
             }
             SetCheckAll = function () {
-
-                var btnValue = document.getElementById('btnCheckAll').innerHTML;
-
+                var btnEl = document.getElementById('btnCheckAll');
+                var rows = document.getElementsByClassName('RowUserId');
                 if (btnCheck == false) {
-
-                    document.getElementById('btnCheckAll').innerHTML = 'UnCheck';
-                    var s1 = document.getElementsByClassName('RowUserId');
-                    for (var a = 0; a < s1.length; a++) {
-                        var idview = s1[a].innerHTML;
-                        document.getElementById(idview.trim()).classList.remove('RowAgentCheckNo');
-                        document.getElementById(idview.trim()).classList.add('RowAgentCheckYes');
+                    if (btnEl) btnEl.textContent = 'Uncheck All';
+                    for (var a = 0; a < rows.length; a++) {
+                        var idview = (rows[a].textContent || '').trim();
+                        var chk = document.getElementById(idview);
+                        if (chk) {
+                            chk.classList.remove('RowAgentCheckNo');
+                            chk.classList.add('RowAgentCheckYes');
+                        }
                     }
-
                     btnCheck = true;
-
                 } else {
-
-                    document.getElementById('btnCheckAll').innerHTML = 'ChecK All';
-                    var s2 = document.getElementsByClassName("RowUserId");
-
-                    for (var a = 0; a < s2.length; a++) {
-                        var idview = s2[a].innerHTML;
-                        document.getElementById(idview.trim()).classList.remove('RowAgentCheckYes');
-                        document.getElementById(idview.trim()).classList.add('RowAgentCheckNo');
+                    if (btnEl) btnEl.textContent = 'Check All';
+                    for (var a = 0; a < rows.length; a++) {
+                        var idview = (rows[a].textContent || '').trim();
+                        var chk = document.getElementById(idview);
+                        if (chk) {
+                            chk.classList.remove('RowAgentCheckYes');
+                            chk.classList.add('RowAgentCheckNo');
+                        }
                     }
-
                     btnCheck = false;
                 }
-
-
             }
 
             UpdateAssignAgent = function (phone, userAssign) {
@@ -4818,76 +4808,58 @@
                     data: { phoneNumber: phone, userId: userAssign, userActive: userid },
                     dataType: 'json',
                     success: function (response) {
-                        //alert('succsess')
-                        //CreateListAllAgentReady(response);
                     }
                 });
-                //alert("Test End Chat");
-
             }
 
             goAssignAgent = function () {
+                var selectedChats = Array.prototype.filter.call(
+                    document.getElementsByClassName("SubRowAgentCheckYes"),
+                    function (el) { return el.style.display !== 'none'; }
+                );
+                var selectedAgents = document.getElementsByClassName("RowAgentCheckYes");
 
-                goloadJ();
-                //document.body.style.cursor = 'wait';
-                //get all message queue
-                var s = document.getElementsByClassName("SubRowAgentCheckYes");
-                var s1 = document.getElementsByClassName("RowAgentCheckYes");
-                var agentLenght = s1.length;
-                var b = 0;
-                //alert(s.length);
-                for (var a = 0; a < s.length; a++) {
-
-                    var phoneView = s[a].id;
-                    //alert(phoneView);
-                    phoneView = phoneView.replace('CHK', '');
-                    //alert(phoneView);
-
-                    if (b > agentLenght - 1) {
-                        //alert('reset');
-                        b = 0;
-                    }
-                    if (b >= 0) {
-                        //alert(b);
-                        UpdateAssignAgent(phoneView.trim(), s1[b].id.trim())
-                        //alert("Assign Chat = " + phoneView.trim() + "-" + s1[b].id.trim());
-                        b = b + 1;
-                    }
-
-
-                    var c = s.length - 1;
-
-                    console.log(a);
-                    console.log(s.length - 1);
-
-                    if (a >= c) {
-                        //document.body.style.cursor = 'default';
-                        selectStatus = 'No';
-
-                    }
-
+                if (selectedChats.length === 0) {
+                    OpenNotificationAlert('Select at least one chat to assign.');
+                    return;
+                }
+                if (selectedAgents.length === 0) {
+                    OpenNotificationAlert('Select at least one Ready agent.');
+                    return;
                 }
 
-                setTimeout(function () {
+                goloadJ();
+                var agentLength = selectedAgents.length;
+                var b = 0;
 
+                for (var a = 0; a < selectedChats.length; a++) {
+                    var phoneView = selectedChats[a].id.replace('CHK', '').trim();
+                    if (b > agentLength - 1) {
+                        b = 0;
+                    }
+                    UpdateAssignAgent(phoneView, selectedAgents[b].id.trim());
+                    b = b + 1;
+                }
+
+                selectStatus = 'No';
+                var mainCheck = document.getElementById('idmainselect');
+                if (mainCheck) {
+                    mainCheck.classList.remove('MainRowAgentCheckYes');
+                    mainCheck.classList.add('MainRowAgentCheckNo');
+                }
+                var banner = document.getElementById('selectionModeBanner');
+                if (banner) banner.style.display = 'none';
+                document.querySelectorAll('.SubRowAgentCheckYes, .SubRowAgentCheckNo').forEach(function (chk) {
+                    chk.style.display = 'none';
+                });
+
+                setTimeout(function () {
                     goloadcloseJ();
                     goLocalReload();
-                    //alert('Success');
+                    var strRequestPanel = JSON.stringify({ RequestPanelClient: [{ AgentId: userid.trim() }] });
+                    RsendMessageJ(strRequestPanel);
                     OpenNotificationAlert('Assign Chat Success...');
-                    //var strRequestPhoneActive = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
-                    //RsendMessageJ(strRequestPhoneActive);
-
-                }, 10000); // Delay of 10 seconds
-
-
-
-
-
-                //
-                //waitSeconds(10000);
-                //var strRequestPhoneActive = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
-                //RsendMessageJ(strRequestPhoneActive);
-                //goloadclose();
+                }, 3000);
             }
 
             sendimagechat = function (vdata) {
@@ -5583,71 +5555,43 @@
             ///======================////
 
             function CreateListAllAgentReady(dtjson) {
-
-                goreload_agentlist('ChatDivScrollVertical2-Agent-scroll')
+                goreload_agentlist('ChatDivScrollVertical2-Agent-scroll');
+                btnCheck = false;
 
                 var myObj = dtjson;
+                var headerHtml = '<div class="panelStickyHeader">' +
+                    '<span class="panelStickyTitle">Ready Agents</span>' +
+                    '<div class="panelStickyActions">' +
+                        '<button type="button" id="btnCheckAll" class="panelActionBtn" onclick="SetCheckAll();">Check All</button>' +
+                        '<button type="button" class="panelActionBtn panelActionBtn--primary" onclick="goAssignAgent();">Assign</button>' +
+                    '</div>' +
+                '</div>';
+                $(".ChatDivScrollVertical2-Agent").append(headerHtml);
 
-                if (myObj.AgentAllReady == undefined) {
+                if (!myObj || myObj.AgentAllReady == undefined || Object.keys(myObj.AgentAllReady).length === 0) {
+                    $(".ChatDivScrollVertical2-Agent").append('<div class="panelEmptyState">No ready agents available</div>');
                     return;
                 }
 
-                //====================//
-                //add element Agent READY//
-                //====================//
-                var q = 0;
-                const elem = `<div class="tab-bar">
-                                    <div class ="tab-bar-col1">
-                                        <div id="btnCheckAll" class="btnHeader4-CheckAll" onclick="SetCheckAll();">
-                                            Check All
-                                        </div>
-                                    </div>
-                                    <div class ="tab-bar-col3">
-                                        <div class ="btnHeader1" onclick="goAssignAgent();">Assign
-                                        </div>
+                var count = 0;
+                for (var i = 0; i < Object.keys(myObj.AgentAllReady).length; i++) {
+                    var row = myObj.AgentAllReady[i];
+                    if (row === undefined) continue;
+                    var agentUserId = String(row.userid || "").trim();
+                    if (!agentUserId) continue;
+                    var safeAgentId = escapeHtml(agentUserId);
+                    var strelement = '<div class="RowMainBox-Agent">' +
+                        '<div class="crmRowMain">' +
+                            '<div class="RowUserId">' + safeAgentId + '</div>' +
+                        '</div>' +
+                        '<div id="' + safeAgentId + '" class="RowAgentCheckNo" onclick="CheckYesNo(\'' + safeAgentId + '\');"></div>' +
+                    '</div>';
+                    $(".ChatDivScrollVertical2-Agent").append(strelement);
+                    count++;
+                }
 
-                                    </div>
-                                    <div class="tab-bar-col2">
-                                        <div class="lblChathistory" style="padding-top:10px;">
-                                            Ready
-                                        </div>
-
-                                    </div>
-                                </div>`
-
-                $(".ChatDivScrollVertical2-Agent").append(elem);
-
-                for (var i = 0; i < (Object.keys(myObj.AgentAllReady).length); i++) {
-
-                    if (myObj.AgentAllReady[i] !== undefined) {
-
-                        var userid = myObj.AgentAllReady[i].userid;
-                        var chatstatus = myObj.AgentAllReady[i].chatstatus;
-
-
-                        // create list new chat//
-                        const strelement = `<div class="RowMainBox-Agent">
-                                    <div class="RowCol1-Agent">
-                                        <div class="RowIco-Agent">
-                                        </div>
-                                    </div>
-                                    <div class="RowCol2-Agent">
-                                        <div class="RowRow1" style="padding-left:0px;padding-top:10px;">
-                                            <div class ="RowUserId">`+ userid + `</div>
-                                        </div>
-                                    </div>
-                                    <div class="RowCol3-Agent" >
-                                       <div id= "`+ userid + `" class ="RowAgentCheckNo" onclick= "CheckYesNo('` + userid + `');" >
-                                        </div>
-                                    </div>
-                                </div>`
-
-                        //==================
-                        //Check User Active
-                        //==================
-                        $(".ChatDivScrollVertical2-Agent").append(strelement);
-
-                    }
+                if (count === 0) {
+                    $(".ChatDivScrollVertical2-Agent").append('<div class="panelEmptyState">No ready agents available</div>');
                 }
             }
             ///===============================
@@ -5657,124 +5601,86 @@
             ///======================////
 
             function CreateListAllTicketCRM(dtjson) {
-
-                goreload_Cases_History('ChatDivScrollVertical2-Ticket-Scroll')
+                goreload_Cases_History('ChatDivScrollVertical2-Ticket-Scroll');
 
                 var myObj = dtjson;
                 console.log(dtjson);
-                if (myObj.Ticket == undefined) {
+
+                var headerHtml = '<div class="panelStickyHeader">' +
+                    '<span class="panelStickyTitle">Cases History</span>' +
+                '</div>';
+                $(".ChatDivScrollVertical2-Ticket").append(headerHtml);
+
+                if (!myObj || myObj.Ticket == undefined || Object.keys(myObj.Ticket).length === 0) {
+                    $(".ChatDivScrollVertical2-Ticket").append('<div class="panelEmptyState">No CRM cases found</div>');
                     return;
                 }
 
-                //====================//
-                //add element CreateListAllTicketCRM//
-                //====================//
-                var q = 0;
-                const elem = `<div class="tab-bar">
-                                    <div class="lblChathistory" style="padding-top:10px;">Cases History</div>
-                                </div>`
+                var count = 0;
+                for (var i = 0; i < Object.keys(myObj.Ticket).length; i++) {
+                    var row = myObj.Ticket[i];
+                    if (row === undefined) continue;
 
-                $(".ChatDivScrollVertical2-Ticket").append(elem);
+                    var TicketNumber = String(row.TicketNumber || "").trim();
+                    var title = String(row.title || "").trim();
+                    var IncidentId = String(row.incidentId || "").trim();
+                    var crmUrl = 'http://172.20.16.153/clouddemo/main.aspx?appid=d8f3bfda-8c93-f011-98bf-005056b52779&pagetype=entityrecord&etn=incident&id=' + encodeURIComponent(IncidentId) + '&newWindow=true';
 
-                for (var i = 0; i < (Object.keys(myObj.Ticket).length); i++) {
+                    var strelement = '<div id="' + escapeHtml(IncidentId) + '" class="RowMainBox" onclick="window.open(\'' + crmUrl + '\', \'_blank\', \'noopener\');">' +
+                        '<div class="crmRowMain">' +
+                            '<div id="' + escapeHtml(TicketNumber) + '" class="TicketNumber">' + escapeHtml(TicketNumber || 'Untitled Case') + '</div>' +
+                            '<div class="RowChathistory">' + escapeHtml(title || 'No subject') + '</div>' +
+                        '</div>' +
+                    '</div>';
+                    $(".ChatDivScrollVertical2-Ticket").append(strelement);
+                    count++;
+                }
 
-                    if (myObj.Ticket[i] !== undefined) {
-
-                        var TicketNumber = myObj.Ticket[i].TicketNumber;
-                        var title = myObj.Ticket[i].title;
-                        var IncidentId = myObj.Ticket[i].incidentId;
-
-                        // create CreateListAllTicketCRM//
-                        const strelement = `<div id ="` + IncidentId + `" class="RowMainBox" onclick="window.open('http://172.20.16.153/clouddemo/main.aspx?appid=d8f3bfda-8c93-f011-98bf-005056b52779&pagetype=entityrecord&etn=incident&id=f7adf52a-4b5a-42c2-bf9d-fd42fce5f4c6&newWindow=true&pagetype=entityrecord');">
-                                    <div class="RowCol1">
-                                        <div class="RowIco">
-                                        </div>
-                                    </div>
-                                    <div class="RowCol2">
-                                        <div class="RowRow1" style="padding-left:40px;">
-                                            <div id= "`+ TicketNumber + `"class ="TicketNumber"> ` + TicketNumber + ` </div>
-                                        </div>
-                                        <div class="RowRow2" style="padding-left:40px;">
-                                            <div class ="RowChathistory"> `+ title + ` </div>
-                                        </div>
-                                    </div>
-                                </div>`
-
-                        //==================
-                        //Check User Active
-                        //==================
-                        $(".ChatDivScrollVertical2-Ticket").append(strelement);
-
-                    }
+                if (count === 0) {
+                    $(".ChatDivScrollVertical2-Ticket").append('<div class="panelEmptyState">No CRM cases found</div>');
                 }
             }
             ///===============================
 
             function CreateListAlarmData(dtjson) {
-
-                //console.log('Create list alarm');
-
                 var myObj = JSON.parse(dtjson);
-
                 TableDataAlarm = "DataAlarm";
 
                 if (myObj[TableDataAlarm] == undefined) {
                     return;
                 }
 
-                goreload_alarmlist('ChatDivScrollVertical2-Consult-Scroll');
+                goreload_alarmlist('ChatDivScrollVertical2-Consult-scroll');
 
-                //alert("OK");
-                //console.log('Create list alarm 2');
-                //var datatype = String(Object.keys(myObj));
-                //console.log('1');
-                //console.log('1a');
-                //console.log(dtjson);
+                var headerHtml = '<div class="panelStickyHeader">' +
+                    '<span class="panelStickyTitle">Alarm List</span>' +
+                '</div>';
+                $(".ChatDivScrollVertical2-Consult").append(headerHtml);
 
-                //====================//
-                //add element CreateListAllTicketCRM//
-                //====================//
-                var q = 0;
-                const elem = `<div class="tab-bar">
-                                    <div class ="lblAlarmList" style="padding-top:10px;">Alarm List</div>
-                                </div>`
+                var rows = myObj.DataAlarm;
+                var rowCount = Object.keys(rows).length;
+                if (rowCount === 0) {
+                    $(".ChatDivScrollVertical2-Consult").append('<div class="panelEmptyState">No alarm messages</div>');
+                    return;
+                }
 
-                $(".ChatDivScrollVertical2-Consult").append(elem);
+                for (var i = 0; i < rowCount; i++) {
+                    var row = rows[i];
+                    if (row === undefined) continue;
 
-                for (var i = 0; i < (Object.keys(myObj.DataAlarm).length); i++) {
+                    var alPhoneNumber = String(row.chatId || "").trim();
+                    var alChatDate = String(row.chatDate || "").replace("T", " ");
+                    var alsenderName = String(row.senderName || "").trim();
+                    var safePhone = escapeHtml(alPhoneNumber);
 
-                    if (myObj.DataAlarm[i] !== undefined) {
-
-                        var alPhoneNumber = myObj.DataAlarm[i].chatId;
-                        var alChatDate = myObj.DataAlarm[i].chatDate;
-                        var alAgentId = myObj.DataAlarm[i].agentGet;
-                        var alsenderName = myObj.DataAlarm[i].senderName;
-
-                        alChatDate = alChatDate.replace("T", " ");
-
-                        // create CreateListAllTicketCRM//
-                        const strelement = `<div id ="` + alPhoneNumber + `" class="RowMainBox" onclick="GetActivePhoneNumberFromAlarm('` + alPhoneNumber + `');">
-                                    <div class="RowCol1">
-                                        <div class="RowIco">
-                                        </div>
-                                    </div>
-                                    <div class="RowCol2">
-                                        <div class="RowRow1" style="padding-left:40px;">
-                                            <div id= "`+ alPhoneNumber + `" class ="TicketNumber"> ` + alPhoneNumber + ` </div>
-                                        </div>
-                                        <div class="RowRow2" style="padding-left:40px;">
-                                            <div class ="RowChathistory"> `+ alChatDate + ` </div>
-                                        </div>
-                                        <div id= "senderName`+ alPhoneNumber + `" class = "hidesenderName" > ` + alsenderName + ` </div>
-                                    </div>
-                                </div>`
-
-                        //==================
-                        //Check User Active
-                        //==================
-                        $(".ChatDivScrollVertical2-Consult").append(strelement);
-
-                    }
+                    var strelement = '<div id="alarm_' + safePhone + '" class="RowMainBox" onclick="GetActivePhoneNumberFromAlarm(\'' + safePhone + '\');">' +
+                        '<div class="crmRowMain">' +
+                            '<div class="TicketNumber">' + safePhone + '</div>' +
+                            '<div class="RowChathistory" title="' + escapeHtml(alChatDate) + '">' + escapeHtml(alChatDate) + '</div>' +
+                            '<div id="senderName' + safePhone + '" class="hidesenderName">' + escapeHtml(alsenderName) + '</div>' +
+                        '</div>' +
+                    '</div>';
+                    $(".ChatDivScrollVertical2-Consult").append(strelement);
                 }
             }
 
@@ -6793,51 +6699,52 @@
             <div class="HeaderCol3">
                 <div class="hdrCol3-col1">
                     <div class="icoPending" title="Get Pending Chat" onclick="goGetPendingChat();">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                            <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                        </svg>
                     </div>
                 </div>
                 <div class="hdrCol3-col2">
-                    <div id="lblWbhookStatus" class="clsWebhook">
-                        Webhook
-                    </div>
+                    <div id="lblWbhookStatus" class="clsWebhook">Webhook: Checking</div>
                 </div>
                 <div class="hdrCol3-col3">
                     <div id="icoAlarmId" class="icoAlarm" title="Alarm Messages">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
                     </div>
-                    <div id="alarmnotif1" class="AlarmNotifHide" style="cursor:pointer;">
-                        0
-                    </div>
+                    <div id="alarmnotif1" class="AlarmNotifHide" style="cursor:pointer;">0</div>
                     <div id="mnuAlarmListId" class="mnuAlarmList">
                         <div id="AlamViewContent" class="alarmViewHide">
-                            <div id="ChatDivScrollVertical2-Consult-scroll" class="ChatDivScrollVertical2-Consult">
-                            </div>
+                            <div id="ChatDivScrollVertical2-Consult-scroll" class="ChatDivScrollVertical2-Consult"></div>
                         </div>
                     </div>
                 </div>
-
             </div>
             <div class="contentHistory">
                 <div class="tabRight">
-                    <button class="tablinks Tab4"
-                        style="text-align:center;font-size:14px;height:50px;font-weight:normal;"
-                        onclick="OpenTabRight(event, 'Ticket')">Ticket</button>
-                    <button class="tablinks Tab5"
-                        style="text-align:center;font-size:14px;height:50px;font-weight:normal;"
-                        onclick="OpenTabRight(event, 'Agent')">Agent</button>
-                    <!-- <button class="tablinks Tab6" style="text-align:center;font-size:14px;height:50px;font-weight:normal;" onclick="OpenTabRight(event, 'Consult')">Consult</button> -->
+                    <button class="tablinks Tab4" onclick="OpenTabRight(event, 'Ticket')">Ticket</button>
+                    <button class="tablinks Tab5" onclick="OpenTabRight(event, 'Agent')">Agent</button>
+                    <!-- <button class="tablinks Tab6" onclick="OpenTabRight(event, 'Consult')">Consult</button> -->
                 </div>
                 <div id="Ticket" class="tabcontentRight">
                     <div id="ChatDivScrollVertical-ticket-scroll" class="ChatDivScrollVertical-ticketChat">
                         <div id="ChatDivScrollVertical2-Ticket-Scroll" class="ChatDivScrollVertical2-Ticket">
+                            <div class="panelStickyHeader"><span class="panelStickyTitle">Cases History</span></div>
+                            <div class="panelEmptyState">Select a conversation to view CRM history</div>
                         </div>
                     </div>
                 </div>
                 <div id="Agent" class="tabcontentRight" style="display:none">
                     <div id="ChatDivScrollVertical-Agent-scroll" class="ChatDivScrollVertical-AgentChat">
                         <div id="ChatDivScrollVertical2-Agent-scroll" class="ChatDivScrollVertical2-Agent">
+                            <div class="panelEmptyState">No ready agents loaded</div>
                         </div>
                     </div>
                 </div>
-                <div id="Consult" class="tabcontentRight" style="display:none; background-color: #f0efef;">
+                <div id="Consult" class="tabcontentRight" style="display:none;">
                     <!-- <iframe id="svpchat" src="JClient.html" name="iframe_a" class="chatIframe" title="Iframe Example"></iframe> -->
                 </div>
             </div>
