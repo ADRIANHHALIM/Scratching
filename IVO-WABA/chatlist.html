@@ -629,8 +629,8 @@
 
                 $.getScript(serverip + "/hubs", function () {
 
-                    OpenTabRight(event, 'Ticket');
-                    OpenTab(event, 'New');
+                    OpenTabRight(null, 'Ticket');
+                    OpenTab(null, 'New');
                     document.getElementById("idStatusConnect").innerHTML = "Try Connecting";
                     document.getElementById("idStatusConnect").style.color = "#008000";
 
@@ -3733,18 +3733,25 @@
             for (i = 0; i < tabcontent.length; i++) {
                 tabcontent[i].style.display = "none";
             }
-            tablinks = document.getElementsByClassName("tablinks");
+            tablinks = document.querySelectorAll(".tab .tablinks");
             for (i = 0; i < tablinks.length; i++) {
                 tablinks[i].className = tablinks[i].className.replace(" active", "");
             }
 
             document.getElementById(ActiveName).style.display = "block";
-            evt.currentTarget.className += " active";
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.className += " active";
+            } else {
+                var targetBtn = document.querySelector(".tab button[onclick*=\"'" + ActiveName + "'\"]");
+                if (targetBtn) targetBtn.className += " active";
+            }
 
             TabActive = ActiveName;
 
-            var strRequestPhoneActive = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
-            RsendMessageJ(strRequestPhoneActive);
+            if (userid && $.connection && $.connection.hub && $.connection.hub.state === $.signalR.connectionState.connected) {
+                var strRequestPhoneActive = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
+                RsendMessageJ(strRequestPhoneActive);
+            }
 
         }
         function OpenTabRight(evt, ActiveName) {
@@ -3753,14 +3760,19 @@
             for (i = 0; i < tabcontent.length; i++) {
                 tabcontent[i].style.display = "none";
             }
-            tablinks = document.getElementsByClassName("tablinks");
+            tablinks = document.querySelectorAll(".tabRight .tablinks");
             for (i = 0; i < tablinks.length; i++) {
                 tablinks[i].className = tablinks[i].className.replace(" active", "");
             }
             document.getElementById(ActiveName).style.display = "block";
-            evt.currentTarget.className += " active";
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.className += " active";
+            } else {
+                var targetBtn = document.querySelector(".tabRight button[onclick*=\"'" + ActiveName + "'\"]");
+                if (targetBtn) targetBtn.className += " active";
+            }
 
-            TabActive = ActiveName;
+            TabActiveRight = ActiveName;
 
             if (ActiveName == "Agent") {
                 if (agentstatevalue == "Ready") {
