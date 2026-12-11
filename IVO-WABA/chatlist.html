@@ -3003,6 +3003,35 @@
         .RowAgentCheckYes { background-color: var(--text); border-color: var(--text); }
         .RowAgentCheckYes::after { content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px; border: solid var(--surface); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
         .panelEmptyState { padding: 24px 12px; text-align: center; font-size: 12px; color: var(--text-muted); }
+        /* Step 5: Create Ticket & History Modals UX */
+        .modal { padding: 28px 16px; background-color: rgba(17, 17, 17, 0.45); z-index: 300; }
+        .modal-content { width: min(760px, 100%); max-height: calc(100vh - 56px); height: auto; margin: 0 auto; padding: 0; background-color: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-popover); display: flex; flex-direction: column; overflow: hidden; }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); background-color: var(--surface); flex-shrink: 0; }
+        .modal-title { margin: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--text); }
+        .modal-header .close { float: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 20px; font-weight: 500; line-height: 1; cursor: pointer; }
+        .modal-header .close:hover, .modal-header .close:focus { background-color: var(--canvas); border-color: var(--border); color: var(--text); }
+        .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px; }
+        .ClsfrmCreateTicket { flex: 1 1 auto; min-height: 0; height: auto; overflow-y: auto; overflow-x: hidden; padding: 0; }
+        .contentFramec1 { padding: 0; width: 100%; height: auto; display: flex; flex-direction: column; }
+        .ticketFormGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; padding: 16px; }
+        .ticketField { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .ticketField--full { grid-column: 1 / -1; }
+        .ticketField label { font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--text); }
+        .contInput, .contInput2 { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 13px; }
+        .contInput:disabled { background-color: var(--canvas); color: var(--text-muted); cursor: not-allowed; }
+        .contInput:focus, .contInput2:focus, .contInput4:focus { border-color: var(--text); }
+        .contInput4 { width: 100%; min-height: 84px; height: auto; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 13px; resize: vertical; }
+        .policyInputGroup { display: flex; align-items: center; gap: 6px; }
+        .policyInputGroup .contInput { flex: 1 1 auto; min-width: 0; }
+        .policyLookupBtn { height: 36px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--canvas); color: var(--text); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+        .policyLookupBtn:hover { background-color: var(--surface); border-color: var(--text); }
+        .ticket-modal-footer { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); background-color: var(--surface); flex-shrink: 0; }
+        .ticketBtnCancel { height: 34px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background-color: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; }
+        .ticketBtnCancel:hover { background-color: var(--canvas); border-color: var(--text); }
+        .ticketBtnSubmit { height: 34px; padding: 0 16px; border: 1px solid var(--text); border-radius: var(--radius-sm); background-color: var(--text); color: var(--surface); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; }
+        .ticketBtnSubmit:hover { background-color: #27272A; border-color: #27272A; }
+        .ticketBtnSubmit:disabled { opacity: 0.6; cursor: wait; }
+        @media (max-width: 640px) { .ticketFormGrid { grid-template-columns: 1fr; } }
     </style>
     <script>
         function OpenContent(ContentName) {
@@ -3191,46 +3220,25 @@
 
             // When the user clicks the button, open the modal
             btn2.onclick = function () {
+                if (!activePhone || !String(activePhone).trim()) {
+                    OpenNotificationAlert("Select a conversation before ending chat.");
+                    return;
+                }
                 modal2.style.display = "block";
                 CreateFormChildCase();
 
                 var element = document.getElementById("C1_Agent_Name");
                 var element2 = document.getElementById("C1_Phone_Number");
 
-                if (typeof (element) != 'undefined' && element != null) {
-                    document.getElementById("C1_Agent_Name").value = userid;
-                    document.getElementById("C1_Agent_Name").disabled = true;
-
+                if (element) {
+                    element.value = userid || "";
+                    element.disabled = true;
                 }
 
-                if (typeof (element2) != 'undefined' && element2 != null) {
-
-                    var c1phone = activePhone;
-
-                    if (c1phone == undefined) {
-                        document.getElementById("C1_Phone_Number").value = "--";
-                    } else {
-                        document.getElementById("C1_Phone_Number").value = activePhone;
-                    }
-
-                    document.getElementById("C1_Phone_Number").disabled = true;
+                if (element2) {
+                    element2.value = String(activePhone).trim();
+                    element2.disabled = true;
                 }
-
-
-                var dropdowns = document.getElementsByClassName("dropdownc1-content");
-                var i;
-
-
-
-                for (i = 0; i < dropdowns.length; i++) {
-                    var openDropdown = dropdowns[i];
-                    if (openDropdown.classList.contains('showc1')) {
-                        //openDropdown.classList.remove('show');
-                        //alert('tess');
-                        //document.getElementById('myDropdown').innerHTML = "";
-                    }
-                }
-
             }
             // When the user clicks on <span> (x), close the modal
             span2.onclick = function () {
@@ -4309,35 +4317,34 @@
             }
 
             GetPolicyNumberIdv = function (phonenumber) {
-                //alert('tesss');
+                var targetPhone = String(phonenumber || activePhone || "").trim();
+                if (!targetPhone) {
+                    OpenNotificationAlert("No active phone number for policy lookup.");
+                    return;
+                }
                 $.ajax({
                     url: 'http://10.10.10.133/ivochat/dataService.asmx/GetPolicyNumberIndividu',
                     cache: false,
                     type: "POST",
-                    data: { phone: phonenumber },
+                    data: { phone: targetPhone },
                     dataType: 'json',
                     success: function (response) {
                         console.log(response);
                         var myObj = JSON.parse(JSON.stringify(response));
                         console.log(myObj.PolicyNumber);
-                        //alert('tesss2');
-                        //alert('tesss3' + myObj.PolicyNumber);
 
-                        if (myObj.PolicyNumber !== "") {
-                            //alert(myObj.PolicyNumber);
-                            var policynumber = myObj.PolicyNumber;
-
-                            document.getElementById("C1_NoPolicy").value = policynumber;
+                        if (myObj && myObj.PolicyNumber && myObj.PolicyNumber !== "") {
+                            document.getElementById("C1_NoPolicy").value = myObj.PolicyNumber;
                             document.getElementById("C1_NoPolicy").disabled = true;
-
+                            OpenNotificationAlert("Policy number found.");
                         } else {
-                            alert("Policy number not found.");
-                            var policynumber = "";
+                            OpenNotificationAlert("Policy number not found.");
                             document.getElementById("C1_NoPolicy").value = "";
                             document.getElementById("C1_NoPolicy").disabled = false;
                         }
-
-
+                    },
+                    error: function () {
+                        OpenNotificationAlert("Failed to lookup policy number.");
                     }
                 });
             }
@@ -4361,8 +4368,10 @@
                 updateTabBadges();
             }
 
-            goEndChat = function () {
+            var endChatSubmitting = false;
 
+            goEndChat = function () {
+                if (endChatSubmitting) return;
 
                 var phone = document.getElementById('C1_Phone_Number').value;
                 var agentname = document.getElementById('C1_Agent_Name').value;
@@ -4488,6 +4497,13 @@
 
                 phone = phone.trim();
 
+                endChatSubmitting = true;
+                var submitBtn = document.getElementById('btnSubmit');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Saving...';
+                }
+
                 $.ajax({
                     url: 'http://10.10.10.133/ivochat/dataService.asmx/SendEndChatToCase',
                     cache: false,
@@ -4526,9 +4542,12 @@
                         // Close the actual Create Ticket modal after successful Add Child.
                         var endModal = document.getElementById('CreateTicket');
                         if (endModal) endModal.style.display = 'none';
-                        document.getElementById('ActivePhoneNumberText').innerHTML = "";
-                        document.getElementById('ActiveSenderNameText').innerHTML = "";
-                        document.getElementById('ChatDivScrollVertical3-Transcript-scroll').innerHTML = "";
+                        activePhone = "";
+                        lastRenderedTranscriptPhone = "";
+                        document.getElementById('ActivePhoneNumberText').textContent = "";
+                        document.getElementById('ActiveSenderNameText').textContent = "";
+                        updateContactAvatar("", "");
+                        document.getElementById('ChatDivScrollVertical3-Transcript-scroll').innerHTML = '<div class="transcriptEmptyState">Select a conversation to view messages</div>';
                         document.getElementById('C1_Phone_Number').value = "";
                         document.getElementById('C1_Agent_Name').value = "";
                         document.getElementById('C1_Subject').value = "";
@@ -4549,23 +4568,27 @@
                         document.querySelector('#C1_sub4').value = "Select Claims related...";
                         document.querySelector('#C1_sub5').value = "Select System & IT related...";
 
-
-
-
                         document.getElementById('myDropdown').innerHTML = "";
-                        // Do not clear unrelated Queue Chat entries.
-                        //document.getElementById("myDropdown").classList.toggle("showc2");
 
                         var strRequestPhoneActive = "{\"RequestPanelClient\": [{\"AgentId\": \"" + userid.trim() + "\"}]}";
                         RsendMessageJ(strRequestPhoneActive);
 
                         goreload_Cases_History("ChatDivScrollVertical2-Ticket-Scroll");
+                        updateTabBadges();
 
                         OpenNotificationAlert('End Chat Successfully...');
                     },
                     error: function (xhr) {
                         console.error('End Chat request failed:', xhr.status, xhr.responseText);
                         OpenNotificationAlert('End Chat failed. Please retry.');
+                    },
+                    complete: function () {
+                        endChatSubmitting = false;
+                        var btnRef = document.getElementById('btnSubmit');
+                        if (btnRef) {
+                            btnRef.disabled = false;
+                            btnRef.textContent = 'Add Child';
+                        }
                     }
                 });
 
@@ -5690,350 +5713,262 @@
                 document.getElementById('frmCreateTicketWA').innerHTML = "";
 
                 const elem = `<div class="contentFramec1">
-                                <div class="contlabel">
-                                    Agent Name :
+                                <div class="ticketFormGrid">
+                                    <div class="ticketField">
+                                        <label for="C1_Agent_Name">Agent Name</label>
+                                        <input id="C1_Agent_Name" class="contInput" type="text" placeholder="--" />
+                                    </div>
+                                    <div class="ticketField">
+                                        <label for="C1_Phone_Number">Phone Number</label>
+                                        <input id="C1_Phone_Number" class="contInput" type="text" placeholder="--" />
+                                    </div>
+                                    <div class="ticketField">
+                                        <label for="C1_NoPolicy">No. Policy</label>
+                                        <div class="policyInputGroup">
+                                            <input id="C1_NoPolicy" class="contInput" type="text" placeholder="Press Enter or click Lookup..." />
+                                            <button type="button" id="btnLookupPolicy" class="policyLookupBtn" onclick="GetPolicyNumberIdv(activePhone);">Lookup</button>
+                                        </div>
+                                    </div>
+                                    <div class="ticketField">
+                                        <label for="C1_NoPeserta">No. Peserta</label>
+                                        <input id="C1_NoPeserta" class="contInput" type="text" placeholder="Nomor peserta" />
+                                    </div>
+                                    <div class="ticketField">
+                                        <label for="C1_fcr">Status Trx</label>
+                                        <select id="C1_fcr" class="contInput2">
+                                            <option value="" disabled selected>Select fcr...</option>
+                                            <option>FCR</option>
+                                            <option>NON FCR</option>
+                                        </select>
+                                    </div>
+                                    <div class="ticketField">
+                                        <label for="C1_customertype">Customer Type</label>
+                                        <select id="C1_customertype" class="contInput2" onchange="handleSelectChange(event)">
+                                            <option value="" disabled selected>Select customer type...</option>
+                                            <option>Individu</option>
+                                            <option>Corporate</option>
+                                        </select>
+                                    </div>
+                                    <div id="divTextCT1" class="ticketField ticketField--full" style="display:none;">
+                                        <label for="C1_casetypeidv">Customer Type Individu</label>
+                                        <div id="divValueCT1">
+                                            <select id="C1_casetypeidv" class="contInput2">
+                                                <option value="" disabled selected>Select customer type...</option>
+                                                <option>Konservasi</option>
+                                                <option>Pembatalan Polis</option>
+                                                <option>Informasi Klaim</option>
+                                                <option>Informasi Pembayaran</option>
+                                                <option>Withdrawal</option>
+                                                <option>Perubahan Polis</option>
+                                                <option>Status Pendebetan Polis</option>
+                                                <option>Customer Portal</option>
+                                                <option>Information Polis</option>
+                                                <option>Customer Prospect</option>
+                                                <option>IFWD Liberate</option>
+                                                <option>New Bisnis</option>
+                                                <option>FWD MAX</option>
+                                                <option>Head Office</option>
+                                                <option>Informasi Produk</option>
+                                                <option>Prosedur</option>
+                                                <option>Prospek</option>
+                                                <option>Lain-lain</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="divTextCT2" class="ticketField ticketField--full" style="display:none;">
+                                        <label for="C1_casetypecorp">Customer Type Corporate</label>
+                                        <div id="divValueCT2">
+                                            <select id="C1_casetypecorp" class="contInput2">
+                                                <option value="" disabled selected>Select customer type...</option>
+                                                <option>Benefit</option>
+                                                <option>Admission at Provider</option>
+                                                <option>Approval of Treatment</option>
+                                                <option>Discharge at Provider</option>
+                                                <option>Provider</option>
+                                                <option>Rejection in Provider</option>
+                                                <option>Claim Documents</option>
+                                                <option>Claim Pending</option>
+                                                <option>Claim Rejected</option>
+                                                <option>Claims Payment</option>
+                                                <option>Claims Procedure</option>
+                                                <option>Excess Claim</option>
+                                                <option>Wrong Bank Account</option>
+                                                <option>Wrong Claim Process</option>
+                                                <option>Wrong Claim Remarks/Not Clear</option>
+                                                <option>eFriend/Iconnect/FWDMAX</option>
+                                                <option>Membership</option>
+                                                <option>Others</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="Div_C1_dnd" class="ticketField">
+                                        <label for="C1_dnd">Category</label>
+                                        <select id="C1_dnd" class="contInput2" onchange="handleSelectChangeCategoryCaseType(event)">
+                                            <option value="" disabled selected>Select category...</option>
+                                            <option>Inquiry</option>
+                                            <option>Request</option>
+                                            <option>Complaint</option>
+                                        </select>
+                                    </div>
+                                    <div id="Div_Case_Type" class="ticketField" style="display:none;">
+                                        <label for="C1_case_type">Case Type</label>
+                                        <div id="Div_Case_Type_value">
+                                            <select id="C1_case_type" class="contInput2" style="display:none;" onchange="handleSelectChangeCaseType(event)">
+                                                <option value="" disabled selected>Select case type...</option>
+                                                <option>General Enquiry</option>
+                                                <option>NBUW</option>
+                                                <option>POS & Premium Management related</option>
+                                                <option>Claims related</option>
+                                                <option>System & IT related</option>
+                                                <option>Others</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="Div_Sub_Case_Type" class="ticketField ticketField--full" style="display:none;">
+                                        <label for="C1_sub1">Sub Case Type</label>
+                                        <div id="Div_Sub_Case_Type_Value">
+                                            <select id="C1_sub1" class="contInput2" style="display:none;">
+                                                <option value="" disabled selected>Select general enquiry...</option>
+                                                <option>E-commerce Information (produk, proses, dll)</option>
+                                                <option>Non-Ecommerce Information</option>
+                                                <option>Customer Prospect</option>
+                                                <option>Documents receive</option>
+                                                <option>Affiliate</option>
+                                                <option>Fund Fact Sheet</option>
+                                                <option>Head office/Sales Office/Branches</option>
+                                                <option>Kurs</option>
+                                                <option>Agent related</option>
+                                                <option>Explanation by Agent</option>
+                                                <option>Unit Price</option>
+                                                <option>Promotion/Program/Campaign</option>
+                                                <option>Interest rate</option>
+                                                <option>Loading rate</option>
+                                                <option>Wrong number</option>
+                                                <option>Policy Information</option>
+                                            </select>
+                                            <select id="C1_sub2" class="contInput2" style="display:none;">
+                                                <option value="" disabled selected>Select NBUW...</option>
+                                                <option>New business Process</option>
+                                                <option>Delivery New Policy</option>
+                                                <option>Delivery New Card</option>
+                                                <option>Delivery Policy Summary</option>
+                                                <option>SPAJ Status</option>
+                                                <option>Underwriting Process</option>
+                                                <option>Cancel New Business</option>
+                                                <option>Notification Information</option>
+                                                <option>MCU Result</option>
+                                                <option>Healthcard</option>
+                                                <option>Reprint New Policy</option>
+                                                <option>Welcome Call</option>
+                                                <option>Hold policy</option>
+                                            </select>
+                                            <select id="C1_sub3" class="contInput2" style="display:none;">
+                                                <option value="" disabled selected>Select POS & Premium Management related...</option>
+                                                <option>POS Procedure</option>
+                                                <option>POS Status</option>
+                                                <option>POS Document</option>
+                                                <option>Conservation (Surrender/freelook/Withdrawal) </option>
+                                                <option>Policy Debiting Status/Payment Cash Transfer (premium status) </option>
+                                                <option>POS & Collection Notification </option>
+                                                <option>APF</option>
+                                                <option>APL</option>
+                                                <option>Cash Loan</option>
+                                                <option>Cash Value</option>
+                                                <option>CPI</option>
+                                                <option>Customer Deposit</option>
+                                                <option>Deviden</option>
+                                                <option>Maturity</option>
+                                                <option>No Claim Bonus</option>
+                                                <option>LPT Information</option>
+                                                <option>Delivery SPT</option>
+                                                <option>Premium Holiday</option>
+                                                <option>Premium Increase/Decrease</option>
+                                                <option>Premium Reactivation</option>
+                                                <option>Redirection</option>
+                                                <option>Reduce Paid Up</option>
+                                                <option>Renewal Premium</option>
+                                                <option>Renewal Receipt</option>
+                                                <option>Retur Finance</option>
+                                                <option>Switching</option>
+                                                <option>Tahapan</option>
+                                                <option>Top Up</option>
+                                                <option>Alteration</option>
+                                                <option>Data Update (change of HP number, change of email address, change of correspondence address) </option>
+                                                <option>Refund of Premium (ROP) </option>
+                                                <option>Reinstatement</option>
+                                                <option>Reprint/Duplicate Policy</option>
+                                                <option>Missprocess POS</option>
+                                                <option>Funds Suspend</option>
+                                                <option>Payment method information</option>
+                                            </select>
+                                            <select id="C1_sub4" class="contInput2" style="display:none;">
+                                                <option value="" disabled selected>Select Claims related...</option>
+                                                <option>Claim Procedure</option>
+                                                <option>Claim Status</option>
+                                                <option>Claim Document</option>
+                                                <option>Approval Treatment</option>
+                                                <option>Exgratia</option>
+                                                <option>Discharge Treatment</option>
+                                                <option>Preadmision</option>
+                                                <option>Excess Claim</option>
+                                                <option>Rejection in Provider</option>
+                                                <option>Provider Information</option>
+                                                <option>Late Claim Payment</option>
+                                                <option>Late Claim Process</option>
+                                                <option>Claim Pending Submission</option>
+                                                <option>Claim Notification</option>
+                                                <option>Claim Rejection (Re-view) </option>
+                                            </select>
+                                            <select id="C1_sub5" class="contInput2" style="display:none;">
+                                                <option value="" disabled selected>Select System & IT related...</option>
+                                                <option>FWD MAX/E-services</option>
+                                                <option>PING</option>
+                                                <option>Omne</option>
+                                                <option>FWD Max Erorr (failed document upload/blank/not update) </option>
+                                                <option>Unable login</option>
+                                                <option>Cannot Open</option>
+                                                <option>Point not added</option>
+                                                <option>Health card not displayed</option>
+                                                <option>Email/HP Not update</option>
+                                                <option>Data not sync</option>
+                                                <option>Policy Not Merge</option>
+                                                <option>Membership (change of HP number, change of email address, change of correspondence address) </option>
+                                                <option>Post Migration Impact</option>
+                                                <option>Maintenance</option>
+                                                <option>Error system</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="ticketField ticketField--full">
+                                        <label for="C1_Subject">Subject</label>
+                                        <input id="C1_Subject" class="contInput" type="text" placeholder="Enter ticket subject" />
+                                    </div>
+                                    <div class="ticketField ticketField--full">
+                                        <label for="C1_Description">Description</label>
+                                        <textarea id="C1_Description" placeholder="Enter case notes..." class="contInput4"></textarea>
+                                    </div>
                                 </div>
-                                <div class="contlabel2">
-                                    <input id="C1_Agent_Name" class="contInput" type="text" placeholder="--" />
+                                <div class="ticket-modal-footer">
+                                    <button type="button" id="btnCancelTicket" class="ticketBtnCancel" onclick="document.getElementById('CreateTicket').style.display='none';">Cancel</button>
+                                    <button type="button" id="btnSubmit" class="ticketBtnSubmit">Add Child</button>
                                 </div>
-                                <div class="contlabel">
-                                    Phone Number :
-                                </div>
-                                <div class="contlabel2">
-                                    <input id="C1_Phone_Number" class="contInput" type="text" placeholder="--" />
-                                </div>
-                                <div class="contlabel" >
-                                    No. Policy :
-                                </div>
-                                <div class ="contlabel2">
-                                    <input id="C1_NoPolicy" class ="contInput" type="text" placeholder="Press Enter for search..." />
-                                </div>
-                                <div class ="contlabel" >
-                                    No. Peserta:
-                                </div>
-                                <div class ="contlabel2">
-                                    <input id="C1_NoPeserta" class ="contInput" type="text" placeholder="Nomor peserta" />
-                                </div>
-                                <div class ="contlabel" >
-                                    Status Trx :
-                                </div>
-                                <div class ="contlabel2">
-                                    <select id="C1_fcr" class ="contInput2">
-                                        <option value="" disabled selected>Select fcr...</option>
-                                        <option id="FCR">FCR</option>
-                                        <option id="NONFCR">NON FCR</option>
-                                    </select>
-                                </div>
-                                <div class ="contlabel" >
-                                    Customer Type:
-                                </div>
-                                <div class ="contlabel2">
-                                    <select id="C1_customertype" class ="contInput2" onchange="handleSelectChange(event)">
-                                        <option value="" disabled selected>Select customer type...</option>
-                                        <option id="New">Individu</option>
-                                        <option id="Appeal">Corporate</option>
-                                    </select>
-                                </div>
-                                <div id="divTextCT1" class ="contlabel" style="text-align:left;padding-left:0px;display:none;">
-                                    Customer Type Individu:
-                                </div>
-                                <div id="divValueCT1" class ="contlabel2" style="display:none">
-                                    <select id="C1_casetypeidv" class ="contInput2">
-                                        <option value="" disabled selected>Select customer type...</option>
-                                        <option id="Konservasi">Konservasi</option>
-                                        <option id="PembatalanPolis">Pembatalan Polis</option>
-                                        <option id="InformasiKlaim">Informasi Klaim</option>
-                                        <option id="InformasiPembayaran">Informasi Pembayaran</option>
-                                        <option id="Withdrawal">Withdrawal</option>
-                                        <option id="PerubahanPolis">Perubahan Polis</option>
-                                        <option id="StatusPendebetanPolis">Status Pendebetan Polis</option>
-                                        <option id="CustomerPortal">Customer Portal</option>
-                                        <option id="InformationPolis">Information Polis</option>
-                                        <option id="CustomerProspect">Customer Prospect</option>
-                                        <option id="IFWDLiberate">IFWD Liberate</option>
-                                        <option id="NewBisnis">New Bisnis</option>
-                                        <option id="FWDMAX">FWD MAX</option>
-                                        <option id="HeadOffice">Head Office</option>
-                                        <option id="InformasiProduk">Informasi Produk</option>
-                                        <option id="Prosedur">Prosedur</option>
-                                        <option id="Prospek">Prospek</option>
-                                        <option id="Lainlain">Lain-lain</option>
-                                    </select>
-                                </div>
-                                <div id="divTextCT2" class ="contlabel" style="text-align:left;padding-left:0px;display:none;">
-                                    Customer Type Corporate:
-                                </div>
-                                <div id="divValueCT2" class ="contlabel2"  style="display:none;">
-                                    <select id="C1_casetypecorp" class ="contInput2">
-                                        <option value="" disabled selected>Select customer type...</option>
-                                        <option id="Benefit">Benefit</option>
-                                        <option id="AdmissionatProvider">Admission at Provider</option>
-                                        <option id="ApprovalofTreatment">Approval of Treatment</option>
-                                        <option id="DischargeatProvider">Discharge at Provider</option>
-                                        <option id="Provider">Provider</option>
-                                        <option id="RejectioninProvider">Rejection in Provider</option>
-                                        <option id="ClaimDocuments">Claim Documents</option>
-                                        <option id="ClaimPending">Claim Pending</option>
-                                        <option id="ClaimRejected">Claim Rejected</option>
-                                        <option id="ClaimsPayment">Claims Payment</option>
-                                        <option id="ClaimsProcedure">Claims Procedure</option>
-                                        <option id="ExcessClaim">Excess Claim</option>
-                                        <option id="WrongBankAccount">Wrong Bank Account</option>
-                                        <option id="WrongClaimProcess">Wrong Claim Process</option>
-                                        <option id="WrongClaimRemarksNotClear">Wrong Claim Remarks/Not Clear</option>
-                                        <option id="eFriendIconnectFWDMAX">eFriend/Iconnect/FWDMAX</option>
-                                        <option id="Membership">Membership</option>
-                                        <option id="Others">Others</option>
-                                    </select>
-                                </div>
-                                <div id="Div_C1_dnd" class ="contlabel" >
-                                    Category:
-                                </div>
-                                <div class ="contlabel2">
-                                    <select id="C1_dnd" class ="contInput2" onchange="handleSelectChangeCategoryCaseType(event)">
-                                        <option value="" disabled selected>Select category...</option>
-                                        <option id="Inquiry">Inquiry</option>
-                                        <option id="Request">Request</option>
-                                        <option id="Complaint">Complaint</option>
-                                    </select>
-                                </div>
-                                <div id="Div_Case_Type" class ="contlabel" style="display:none;text-align:left;padding-left:0px;">
-                                    Case Type:
-                                </div>
-                                <div id="Div_Case_Type_value" class ="contlabel2" style="display:none;padding-left:0px;">
-                                    <select id="C1_case_type" class ="contInput2" style="display:none; calc(width:100% - 10px);" onchange="handleSelectChangeCaseType(event)">
-                                        <option value="" disabled selected>Select case type...</option>
-                                        <option id="General Enquiry">General Enquiry</option>
-                                        <option id="NBUW">NBUW</option>
-                                        <option id="POS & Premium Management related">POS & Premium Management related</option>
-                                        <option id="Claims related">Claims related</option>
-										<option id="System & IT related">System & IT related</option>
-                                        <option id="Others">Others</option>
-                                    </select>
-                                </div>
-                                <div id="Div_Sub_Case_Type" class ="contlabel" style="display:none;text-align:left;padding-left:0px;display:none;">
-                                    Sub Case Type:
-                                </div>
-                                <div id="Div_Sub_Case_Type_Value"  class ="contlabel2" style="display:none;padding-left:0px;">
-                                    <select id="C1_sub1" class ="contInput2"  style="display:none;width: calc(width:100% - 10px);">
-                                        <option value="" disabled selected>Select general enquiry...</option>
-                                        <option id="E-commerce Information (produk, proses, dll)">E-commerce Information (produk, proses, dll)</option>
-										<option id="Non-Ecommerce Information">Non-Ecommerce Information</option>
-										<option id="Customer Prospect">Customer Prospect</option>
-										<option id="Documents receive">Documents receive</option>
-										<option id="Affiliate">Affiliate</option>
-										<option id="Fund Fact Sheet">Fund Fact Sheet</option>
-										<option id="Head office/Sales Office/Branches">Head office/Sales Office/Branches</option>
-										<option id="Kurs">Kurs</option>
-										<option id="Agent related">Agent related</option>
-										<option id="Explanation by Agent">Explanation by Agent</option>
-										<option id="Unit Price">Unit Price</option>
-										<option id="Promotion/Program/Campaign">Promotion/Program/Campaign</option>
-										<option id="Interest rate">Interest rate</option>
-										<option id="Loading rate">Loading rate</option>
-										<option id="Wrong number">Wrong number</option>
-										<option id="Policy Information">Policy Information</option>
-                                    </select>
-                                    <select id="C1_sub2" class ="contInput2"  style="display:none;width:100%;">
-                                        <option value="" disabled selected>Select NBUW...</option>
-                                        <option id="New business Process">New business Process</option>
-										<option id="Delivery New Policy">Delivery New Policy</option>
-										<option id="Delivery New Card">Delivery New Card</option>
-										<option id="Delivery Policy Summary">Delivery Policy Summary</option>
-										<option id="SPAJ Status">SPAJ Status</option>
-										<option id="Underwriting Process">Underwriting Process</option>
-										<option id="Cancel New Business">Cancel New Business</option>
-										<option id="Notification Information">Notification Information</option>
-										<option id="MCU Result">MCU Result</option>
-										<option id="Healthcard">Healthcard</option>
-										<option id="Reprint New Policy">Reprint New Policy</option>
-										<option id="Welcome Call">Welcome Call</option>
-										<option id="Hold policy">Hold policy</option>
-                                    </select>
-                                    <select id="C1_sub3" class ="contInput2"  style="display:none;width:100%;">
-                                        <option value="" disabled selected>Select POS & Premium Management related...</option>
-										<option id="POS Procedure">POS Procedure</option>
-										<option id="POS Status">POS Status</option>
-										<option id="POS Document">POS Document</option>
-										<option id="Conservation (Surrender/freelook/Withdrawal)">Conservation (Surrender/freelook/Withdrawal) </option>
-										<option id="Policy Debiting Status/Payment Cash Transfer (premium status)">Policy Debiting Status/Payment Cash Transfer (premium status) </option>
-										<option id="POS & Collection Notification ">POS & Collection Notification </option>
-										<option id="APF">APF</option>
-										<option id="APL">APL</option>
-										<option id="Cash Loan">Cash Loan</option>
-										<option id="Cash Value">Cash Value</option>
-										<option id="CPI">CPI</option>
-										<option id="Customer Deposit">Customer Deposit</option>
-										<option id="Deviden">Deviden</option>
-										<option id="Maturity">Maturity</option>
-										<option id="No Claim Bonus">No Claim Bonus</option>
-										<option id="LPT Information">LPT Information</option>
-										<option id="Delivery SPT">Delivery SPT</option>
-										<option id="Premium Holiday">Premium Holiday</option>
-										<option id="Premium Increase/Decrease">Premium Increase/Decrease</option>
-										<option id="Premium Reactivation">Premium Reactivation</option>
-										<option id="Redirection">Redirection</option>
-										<option id="Reduce Paid Up">Reduce Paid Up</option>
-										<option id="Renewal Premium">Renewal Premium</option>
-										<option id="Renewal Receipt">Renewal Receipt</option>
-										<option id="Retur Finance">Retur Finance</option>
-										<option id="Switching">Switching</option>
-										<option id="Tahapan">Tahapan</option>
-										<option id="Top Up">Top Up</option>
-										<option id="Alteration">Alteration</option>
-										<option id="Data Update (change of HP number, change of email address, change of correspondence address)">Data Update (change of HP number, change of email address, change of correspondence address) </option>
-										<option id="Refund of Premium (ROP)">Refund of Premium (ROP) </option>
-										<option id="Reinstatement">Reinstatement</option>
-										<option id="Reprint/Duplicate Policy">Reprint/Duplicate Policy</option>
-										<option id="Missprocess POS">Missprocess POS</option>
-										<option id="Funds Suspend">Funds Suspend</option>
-										<option id="Payment method information">Payment method information</option>
-                                    </select>
-
-                                    <select id="C1_sub4" class ="contInput2"  style="display:none;width:100%;">
-                                        <option value="" disabled selected>Select Claims related...</option>
-										<option id="Claim Procedure">Claim Procedure</option>
-										<option id="Claim Status">Claim Status</option>
-										<option id="Claim Document">Claim Document</option>
-										<option id="Approval Treatment">Approval Treatment</option>
-										<option id="Exgratia">Exgratia</option>
-										<option id="Discharge Treatment">Discharge Treatment</option>
-										<option id="Preadmision">Preadmision</option>
-										<option id="Excess Claim">Excess Claim</option>
-										<option id="Rejection in Provider">Rejection in Provider</option>
-										<option id="Provider Information">Provider Information</option>
-										<option id="Late Claim Payment">Late Claim Payment</option>
-										<option id="Late Claim Process">Late Claim Process</option>
-										<option id="Claim Pending Submission">Claim Pending Submission</option>
-										<option id="Claim Notification">Claim Notification</option>
-										<option id="Claim Rejection (Re-view)">Claim Rejection (Re-view) </option>
-                                    </select>
-
-                                    <select id="C1_sub5" class ="contInput2"  style="display:none;width:100%;">
-
-                                        <option value="" disabled selected>Select System & IT related...</option>
-										<option id="FWD MAX/E-services">FWD MAX/E-services</option>
-										<option id="PING">PING</option>
-										<option id="Omne">Omne</option>
-										<option id="FWD Max Erorr (failed document upload/blank/not update)">FWD Max Erorr (failed document upload/blank/not update) </option>
-										<option id="Unable login">Unable login</option>
-										<option id="Cannot Open">Cannot Open</option>
-										<option id="Point not added">Point not added</option>
-										<option id="Health card not displayed">Health card not displayed</option>
-										<option id="Email/HP Not update">Email/HP Not update</option>
-										<option id="Data not sync">Data not sync</option>
-										<option id="Policy Not Merge">Policy Not Merge</option>
-										<option id="Membership (change of HP number, change of email address, change of correspondence address)">Membership (change of HP number, change of email address, change of correspondence address) </option>
-										<option id="Post Migration Impact">Post Migration Impact</option>
-										<option id="Maintenance">Maintenance</option>
-										<option id="Error system">Error system</option>
-
-                                    </select>
-                                </div>
-                                <div class="contlabel" >
-                                    Subject :
-                                </div>
-                                <div class="contlabel2">
-                                    <input id="C1_Subject" class="contInput" type="text" placeholder="--" />
-                                </div>
-                                <div class="contlabel" >
-                                    Description :
-                                </div>
-                                <div class="contlabel2">
-                                    <textarea id="C1_Description" placeholder="--" class="contInput4"></textarea>
-                                </div>
-                                <div class ="contlabel" style="text-align:right;color:rgb(105, 100, 100);">
-
-                                    <button id="btnSubmit" class="dropbtnc1" style="margin-right: 10px; margin-top: 60px; ">Add Child</button>
-
-                                </div>
-                            </div>`
+                            </div>`;
                 $(".ClsfrmCreateTicket").append(elem);
 
                 if (agentstatevalue == 'Ready') {
-
                     document.getElementById("myDropdown").classList.toggle("showc1");
 
                     document.getElementById("C1_NoPolicy").addEventListener("keypress", function (event) {
                         if (event.key === "Enter") {
-
+                            event.preventDefault();
                             GetPolicyNumberIdv(activePhone);
-
                         }
-                    })
-
+                    });
 
                     document.getElementById('btnSubmit').addEventListener('click', function () {
-
-                        console.log('check listen click');
                         goEndChat();
-                        // Modal is closed only after End Chat is confirmed by server.
-                        // Success notification is shown only after the server confirms completion.
-
-
-
                     });
-
-                    const select_C1_fcr = document.getElementById('C1_fcr');
-                    select_C1_fcr.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_fcr').style.color = "#808080";
-                    });
-
-                    const select_C1_customertype = document.getElementById('C1_customertype');
-                    select_C1_customertype.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_customertype').style.color = "#808080";
-                    });
-
-                    const select_C1_casetypeidv = document.getElementById('C1_casetypeidv');
-                    select_C1_casetypeidv.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_casetypeidv').style.color = "#808080";
-                    });
-
-                    const select_C1_casetypecorp = document.getElementById('C1_casetypecorp');
-                    select_C1_casetypecorp.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_casetypecorp').style.color = "#808080";
-                    });
-
-                    const select_C1_dnd = document.getElementById('C1_dnd');
-                    select_C1_dnd.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_dnd').style.color = "#808080";
-                    });
-
-                    const select_C1_case_type = document.getElementById('C1_case_type');
-                    select_C1_case_type.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_case_type').style.color = "#808080";
-                    });
-
-                    const select_C1_sub1 = document.getElementById('C1_sub1');
-                    select_C1_sub1.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_sub1').style.color = "#808080";
-                    });
-
-                    const select_C1_sub2 = document.getElementById('C1_sub2');
-                    select_C1_sub2.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_sub2').style.color = "#808080";
-                    });
-
-                    const select_C1_sub3 = document.getElementById('C1_sub3');
-                    select_C1_sub3.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_sub3').style.color = "#808080";
-                    });
-
-                    const select_C1_sub4 = document.getElementById('C1_sub4');
-                    select_C1_sub4.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_sub4').style.color = "#808080";
-                    });
-
-                    const select_C1_sub5 = document.getElementById('C1_sub5');
-                    select_C1_sub5.addEventListener('change', function handleChange(event) {
-                        document.getElementById('C1_sub5').style.color = "#808080";
-                    });
-
                 }
-
-
-
-
             }
         });
 
@@ -6302,129 +6237,37 @@
         });
 
         function handleSelectChange(event) {
-
-            var selectElement = event.target;
-
-            var value = selectElement.value;
-
-
-            if (value == "Individu") {
-
-                document.getElementById('divTextCT1').style.display = 'block';
-                document.getElementById('divValueCT1').style.display = 'block';
-                document.getElementById('divTextCT2').style.display = 'none';
-                document.getElementById('divValueCT2').style.display = 'none';
-
-            } else {
-                document.getElementById('divTextCT1').style.display = 'none';
-                document.getElementById('divValueCT1').style.display = 'none';
-                document.getElementById('divTextCT2').style.display = 'block';
-                document.getElementById('divValueCT2').style.display = 'block';
-            }
-
+            var value = event.target.value;
+            document.getElementById('divTextCT1').style.display = value == "Individu" ? 'flex' : 'none';
+            document.getElementById('divTextCT2').style.display = value == "Corporate" ? 'flex' : 'none';
         }
         function handleSelectChangeCategoryCaseType(event) {
-            var selectElement = event.target;
-
-            var value = selectElement.value;
-
-            if (value == "Inquiry") {
-
-                document.getElementById('Div_Case_Type').style.display = 'block';
-                document.getElementById('Div_Case_Type_value').style.display = 'block';
-                document.getElementById('C1_case_type').style.display = 'block';
-                document.getElementById('Div_Sub_Case_Type').style.display = 'none';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'none';
-                document.getElementById('C1_sub1').style.display = 'none';
-                document.getElementById('C1_sub2').style.display = 'none';
-                document.getElementById('C1_sub3').style.display = 'none';
-                document.getElementById('C1_sub4').style.display = 'none';
-                document.getElementById('C1_sub5').style.display = 'none';
-            } else {
-                C1_case_type
-                document.getElementById('Div_Case_Type').style.display = 'none';
-                document.getElementById('Div_Case_Type_value').style.display = 'none';
-                document.getElementById('C1_case_type').style.display = 'none';
-                document.getElementById('Div_Sub_Case_Type').style.display = 'none';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'none';
-                document.getElementById('C1_sub1').style.display = 'none';
-                document.getElementById('C1_sub2').style.display = 'none';
-                document.getElementById('C1_sub3').style.display = 'none';
-                document.getElementById('C1_sub4').style.display = 'none';
-                document.getElementById('C1_sub5').style.display = 'none';
-            }
-
+            var value = event.target.value;
+            var isInquiry = value == "Inquiry";
+            document.getElementById('Div_Case_Type').style.display = isInquiry ? 'flex' : 'none';
+            document.getElementById('C1_case_type').style.display = isInquiry ? 'block' : 'none';
+            document.getElementById('Div_Sub_Case_Type').style.display = 'none';
+            ['C1_sub1', 'C1_sub2', 'C1_sub3', 'C1_sub4', 'C1_sub5'].forEach(function (sid) {
+                var el = document.getElementById(sid);
+                if (el) el.style.display = 'none';
+            });
         }
 
         function handleSelectChangeCaseType(event) {
-
-            var selectElement = event.target;
-
-            var value = selectElement.value;
-
-
-            //alert(value);
-            //General Enquiry
-            //NBUW
-            //POS & Premium Management related
-            //Claims related
-            //System & IT related
-
-            if (value == "General Enquiry") {
-
-                document.getElementById('Div_Sub_Case_Type').style.display = 'block';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'block';
-                document.getElementById('C1_sub1').style.display = 'block';
-                document.getElementById('C1_sub2').style.display = 'none';
-                document.getElementById('C1_sub3').style.display = 'none';
-                document.getElementById('C1_sub4').style.display = 'none';
-                document.getElementById('C1_sub5').style.display = 'none';
-            }
-            if (value == "NBUW") {
-                document.getElementById('Div_Sub_Case_Type').style.display = 'block';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'block';
-                document.getElementById('C1_sub1').style.display = 'none';
-                document.getElementById('C1_sub2').style.display = 'block';
-                document.getElementById('C1_sub3').style.display = 'none';
-                document.getElementById('C1_sub4').style.display = 'none';
-                document.getElementById('C1_sub5').style.display = 'none';
-            }
-            if (value == "POS & Premium Management related") {
-                document.getElementById('Div_Sub_Case_Type').style.display = 'block';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'block';
-                document.getElementById('C1_sub1').style.display = 'none';
-                document.getElementById('C1_sub2').style.display = 'none';
-                document.getElementById('C1_sub3').style.display = 'block';
-                document.getElementById('C1_sub4').style.display = 'none';
-                document.getElementById('C1_sub5').style.display = 'none';
-            }
-            if (value == "Claims related") {
-                document.getElementById('Div_Sub_Case_Type').style.display = 'block';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'block';
-                document.getElementById('C1_sub1').style.display = 'none';
-                document.getElementById('C1_sub2').style.display = 'none';
-                document.getElementById('C1_sub3').style.display = 'none';
-                document.getElementById('C1_sub4').style.display = 'block';
-                document.getElementById('C1_sub5').style.display = 'none';
-            }
-            if (value == "System & IT related") {
-                document.getElementById('Div_Sub_Case_Type').style.display = 'block';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'block';
-                document.getElementById('C1_sub1').style.display = 'none';
-                document.getElementById('C1_sub2').style.display = 'none';
-                document.getElementById('C1_sub3').style.display = 'none';
-                document.getElementById('C1_sub4').style.display = 'none';
-                document.getElementById('C1_sub5').style.display = 'block';
-            }
-            if (value == "Others") {
-                document.getElementById('Div_Sub_Case_Type').style.display = 'none';
-                document.getElementById('Div_Sub_Case_Type_Value').style.display = 'none';
-                document.getElementById('C1_sub1').style.display = 'none';
-                document.getElementById('C1_sub2').style.display = 'none';
-                document.getElementById('C1_sub3').style.display = 'none';
-                document.getElementById('C1_sub4').style.display = 'none';
-                document.getElementById('C1_sub5').style.display = 'none';
-            }
+            var value = event.target.value;
+            var map = {
+                "General Enquiry": "C1_sub1",
+                "NBUW": "C1_sub2",
+                "POS & Premium Management related": "C1_sub3",
+                "Claims related": "C1_sub4",
+                "System & IT related": "C1_sub5"
+            };
+            var activeSubId = map[value] || null;
+            document.getElementById('Div_Sub_Case_Type').style.display = activeSubId ? 'flex' : 'none';
+            ['C1_sub1', 'C1_sub2', 'C1_sub3', 'C1_sub4', 'C1_sub5'].forEach(function (sid) {
+                var el = document.getElementById(sid);
+                if (el) el.style.display = sid === activeSubId ? 'block' : 'none';
+            });
         }
         function goload() {
             document.getElementById("p_container").innerHTML = "";
@@ -6757,18 +6600,23 @@
     </div>
     <div id="frmTicket" class="modal">
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <p style="padding-left:9px;color:#1E90FF">History Chat</p>
-            <!--  <iframe id="Historychat" src="frmChatSearch.html" name="iframe_b" class="historyIframe" title="Iframe history" scrolling="no"></iframe> -->
+            <div class="modal-header">
+                <h2 class="modal-title">History Chat</h2>
+                <span class="close" aria-label="Close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!--  <iframe id="Historychat" src="frmChatSearch.html" name="iframe_b" class="historyIframe" title="Iframe history" scrolling="no"></iframe> -->
+            </div>
         </div>
     </div>
 
     <div id="CreateTicket" class="modal">
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <p style="padding-left:9px;color:#1E90FF">Create Ticket</p>
-            <div id="frmCreateTicketWA" class="ClsfrmCreateTicket">
+            <div class="modal-header">
+                <h2 class="modal-title">Create Ticket</h2>
+                <span class="close" aria-label="Close">&times;</span>
             </div>
+            <div id="frmCreateTicketWA" class="ClsfrmCreateTicket"></div>
         </div>
     </div>
 
