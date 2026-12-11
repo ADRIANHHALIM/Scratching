@@ -2113,7 +2113,9 @@
             }
             function removeElement(id) {
                 var elem = document.getElementById(id);
-                return elem.parentNode.removeChild(elem);
+                if (elem && elem.parentNode) {
+                    return elem.parentNode.removeChild(elem);
+                }
             }
             function goreload_newchat(id) {
                 const myNode = document.getElementById(id);
@@ -2364,16 +2366,13 @@
                         var id = myObj.DataNewChat[i].id;
                         var chatId = myObj.DataNewChat[i].chatId;
                         var chatcount = myObj.DataNewChat[i].chatcount;
-                        var dbTime = myObj.DataNewChat[i].dbTime.replace("T", " ");
+                        var dbTime = String(myObj.DataNewChat[i].dbTime || "").replace("T", " ");
                         var agentGet = myObj.DataNewChat[i].agentGet;
                         var messageNumber = myObj.DataNewChat[i].messageNumber;
-                        var senderName = myObj.DataNewChat[i].senderName;
+                        var senderName = myObj.DataNewChat[i].senderName || "";
 
-                        if (myObj.DataNewChat[i].body.length > 30) {
-                            var body = myObj.DataNewChat[i].body.substring(0, 30) + "...";
-                        } else {
-                            var body = myObj.DataNewChat[i].body;
-                        }
+                        var rawBody = String(myObj.DataNewChat[i].body || "");
+                        var body = rawBody.length > 30 ? rawBody.substring(0, 30) + "..." : rawBody;
 
                         //Check If Number Active
                         var phoneActive = document.getElementById("ActivePhoneNumberText").innerHTML;
@@ -2426,27 +2425,13 @@
 
 
                         if (userid == agentGet) {
-                            var elementExists = document.getElementById(id);
+                            var newContainer = document.getElementById("ChatDivScrollVertical-newChat-scroll");
+                            var elementExists = newContainer && Array.prototype.some.call(newContainer.children, function (el) {
+                                return el.id === String(id);
+                            });
 
-                            //q = q + 1;
-
-
-                            if (elementExists == null) {
-                                var numberExists = document.getElementById(chatId);
-                                if (numberExists !== null) {
-                                    if (document.getElementById(id) !== null) {
-                                        //document.getElementById(id).style.display = "none";
-                                        removeElement(id.trim());
-                                    }
-
-                                }
+                            if (!elementExists) {
                                 $(".ChatDivScrollVertical-NewChat").append(strelement);
-
-                                //if (document.getElementById("ActivePhoneNumberText").innerHTML.trim() == "") {
-                                //    document.getElementById("ActivePhoneNumberText").innerHTML = myObj.DataNewChat[0].chatId;
-                                //    document.getElementById("ActiveSenderNameText").innerHTML = " ~ " + myObj.DataNewChat[0].senderName;
-                                //}
-
                             }
                         }
                     }
@@ -2504,16 +2489,15 @@
                         var id = myObj.DataQueueChat[i].id;
                         var chatId = myObj.DataQueueChat[i].chatId;
                         var chatcount = myObj.DataQueueChat[i].chatcount;
-                        var dbTime = myObj.DataQueueChat[i].dbTime.replace("T", " ");
+                        var rawDbTime = String(myObj.DataQueueChat[i].dbTime || "");
+                        var dbTime = rawDbTime.replace("T", " ");
                         var agentGet = myObj.DataQueueChat[i].agentGet;
                         var messageNumber = myObj.DataQueueChat[i].messageNumber;
-                        var senderName = myObj.DataQueueChat[i].senderName;
+                        var senderName = myObj.DataQueueChat[i].senderName || "";
+                        var queueSortKey = Date.parse(rawDbTime) || Number(messageNumber) || 0;
 
-                        if (myObj.DataQueueChat[i].body.length > 30) {
-                            var body = myObj.DataQueueChat[i].body.substring(0, 30) + "...";
-                        } else {
-                            var body = myObj.DataQueueChat[i].body;
-                        }
+                        var rawBody = String(myObj.DataQueueChat[i].body || "");
+                        var body = rawBody.length > 30 ? rawBody.substring(0, 30) + "..." : rawBody;
 
                         //Check If Number Active
                         var phoneActive = document.getElementById("ActivePhoneNumberText").innerHTML;
@@ -2525,7 +2509,7 @@
                         //}
 
                         // create list new chat//
-                        const strelement = `<div id= "` + id + `" onclick="GetActivePhoneNumber('` + id + `');" class="chatMainBoxQueueChat" data-percentage=` + dbTime + `>
+                        const strelement = `<div id= "` + id + `" onclick="GetActivePhoneNumber('` + id + `');" class="chatMainBoxQueueChat" data-percentage="` + queueSortKey + `">
                         <div id= "`+ chatId + `" class = "hideQueueChat" > ` + id + ` </div>
                         <div id= "phonenumber`+ i + `" class = "hidePhoneNumber" > ` + chatId + ` </div>
                         <div id= "senderName`+ i + `" class = "hidesenderName" > ` + senderName + ` </div>
@@ -2563,18 +2547,12 @@
                         //==================
 
                         if (userid == agentGet) {
-                            var elementExists = document.getElementById(id);
-                            if (elementExists == null) {
-                                var numberExists = document.getElementById(chatId);
-                                if (numberExists !== null) {
-                                    if (document.getElementById(id) !== null) {
-                                        // document.getElementById(id).style.display = "none";
-                                        //removeElement(id.trim());
-                                    }
-
-                                }
+                            var queueContainer = document.getElementById("ChatDivScrollVertical-QueueChat-scroll");
+                            var elementExists = queueContainer && Array.prototype.some.call(queueContainer.children, function (el) {
+                                return el.id === String(id);
+                            });
+                            if (!elementExists) {
                                 $(".ChatDivScrollVertical-QueueChat").append(strelement);
-
                             }
                         }
 
@@ -2641,7 +2619,7 @@
                     } else {
                         if (myObj.DataPendingChat[a] !== undefined) {
                             if (myObj.DataPendingChat[a].agentGet !== userid) {
-                                goreload_Pendingchat('ChatDivScrollVertical-PendingChat-scroll');
+                                goreload_pendingchat('ChatDivScrollVertical-PendingChat-scroll');
                                 if (document.getElementById(myObj.DataPendingChat[a].id) !== null) {
                                     document.getElementById(myObj.DataPendingChat[a].id).style.display = "none";
                                     removeElement(myObj.DataPendingChat[a].id);
@@ -2650,7 +2628,7 @@
                                 document.getElementById(idview.trim()).style.display = "block";
                             }
                         } else {
-                            goreload_Pendingchat('ChatDivScrollVertical-PendingChat-scroll');
+                            goreload_pendingchat('ChatDivScrollVertical-PendingChat-scroll');
                         }
                     }
                 }
@@ -2665,16 +2643,13 @@
                         var id = myObj.DataPendingChat[i].id;
                         var chatId = myObj.DataPendingChat[i].chatId;
                         var chatcount = myObj.DataPendingChat[i].chatcount;
-                        var dbTime = myObj.DataPendingChat[i].dbTime.replace("T", " ");
+                        var dbTime = String(myObj.DataPendingChat[i].dbTime || "").replace("T", " ");
                         var agentGet = myObj.DataPendingChat[i].agentGet;
                         var messageNumber = myObj.DataPendingChat[i].messageNumber;
-                        var senderName = myObj.DataPendingChat[i].senderName;
+                        var senderName = myObj.DataPendingChat[i].senderName || "";
 
-                        if (myObj.DataPendingChat[i].body.length > 30) {
-                            var body = myObj.DataPendingChat[i].body.substring(0, 30) + "...";
-                        } else {
-                            var body = myObj.DataPendingChat[i].body;
-                        }
+                        var rawBody = String(myObj.DataPendingChat[i].body || "");
+                        var body = rawBody.length > 30 ? rawBody.substring(0, 30) + "..." : rawBody;
 
 
                         // create list new chat//
@@ -2711,18 +2686,12 @@
                         //Check User Active
                         //==================
                         if (userid == agentGet) {
-                            var elementExists = document.getElementById(id);
-                            if (elementExists == null) {
-                                var numberExists = document.getElementById(chatId);
-                                if (numberExists !== null) {
-                                    if (document.getElementById(id) !== null) {
-                                        //document.getElementById(id).style.display = "none";
-                                        removeElement(id.trim());
-                                    }
-
-                                }
+                            var pendingContainer = document.getElementById("ChatDivScrollVertical-PendingChat-scroll");
+                            var elementExists = pendingContainer && Array.prototype.some.call(pendingContainer.children, function (el) {
+                                return el.id === String(id);
+                            });
+                            if (!elementExists) {
                                 $(".ChatDivScrollVertical-PendingChat").append(strelement);
-
                             }
                         }
                     }
@@ -2787,9 +2756,9 @@
 
                         var Id = myObj[TablePhone][i].id;
                         var chatId = myObj[TablePhone][i].chatid;
-                        var body = myObj[TablePhone][i].body;
+                        var body = myObj[TablePhone][i].body || "";
                         var chatState = myObj[TablePhone][i].chatState;
-                        var dbTime = myObj[TablePhone][i].dbTime.replace("T", " ");
+                        var dbTime = String(myObj[TablePhone][i].dbTime || "").replace("T", " ");
                         var vType = myObj[TablePhone][i].type;
                         var chatName = myObj[TablePhone][i].chatName;
                         var messageNumber = myObj[TablePhone][i].messageNumber;
