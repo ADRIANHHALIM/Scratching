@@ -394,11 +394,11 @@
             }
 
             // When the user clicks anywhere outside of the modal, close it
-            window.onclick = function (event) {
+            window.addEventListener('click', function (event) {
                 if (event.target == modal) {
                     modal.style.display = "none";
                 }
-            }
+            });
 
             //================================================================
             //popup form ticket
@@ -460,20 +460,19 @@
             }
 
             // When the user clicks anywhere outside of the modal, close it
-            window.onclick = function (event) {
+            window.addEventListener('click', function (event) {
                 if (event.target == modal2) {
                     modal2.style.display = "none";
                 }
-            }
+            });
             //================================================================
 
             var valarmViewHide = document.getElementById("mnuAlarmListId");
-            window.onclick = function (event) {
+            window.addEventListener('click', function (event) {
                 if (event.target == valarmViewHide) {
                     valarmViewHide.style.display = "none";
-
                 }
-            }
+            });
 
 
             var eleAlarm = document.getElementById('alarmnotif1');
@@ -2138,11 +2137,9 @@
             }
             function goreload_alarmlist(id) {
                 const myNode = document.getElementById(id);
-                if (!myNode == null) {
-                    //alert('kosongkan');
+                if (myNode !== null) {
                     myNode.innerHTML = '';
                 }
-
             }
             function goreload_Cases_History(id) {
                 const myNode = document.getElementById(id);
@@ -3115,20 +3112,15 @@
 
                 //console.log('Create list alarm');
 
-                //goreload_alarmlist('ChatDivScrollVertical2-Consult-Scroll');
-
-                //goreload_alarmlist('ChatDivScrollVertical2-Consult-Scroll');
-
-
                 var myObj = JSON.parse(dtjson);
 
                 TableDataAlarm = "DataAlarm";
 
-                //alert(dtjson);
-
                 if (myObj[TableDataAlarm] == undefined) {
                     return;
                 }
+
+                goreload_alarmlist('ChatDivScrollVertical2-Consult-Scroll');
 
                 //alert("OK");
                 //console.log('Create list alarm 2');
@@ -3784,7 +3776,7 @@
         }
 
 
-        window.onclick = function (event) {
+        window.addEventListener('click', function (event) {
 
             //document.getElementById("btnSubmit").addEventListener("click", function () {
             //PurePopup.alert({ title: "End Chat Successfully" });
@@ -3845,7 +3837,7 @@
 
             }
 
-        }
+        });
 
         function handleSelectChange(event) {
 
@@ -4217,10 +4209,10 @@
                     </div>
                 </div>
                 <div class="HeaderMidButton">
-                    <div id="btnAgentState" class="btnHeader4-Ready" onclick="SetAgentReady();">
+                    <div id="btnAgentReady" class="btnHeader4-Ready" onclick="SetAgentReady();">
                         Ready
                     </div>
-                    <div id="btnAgentState" class="btnHeader4-NotReady " onclick="SetAgentNotReady();">
+                    <div id="btnAgentNotReady" class="btnHeader4-NotReady " onclick="SetAgentNotReady();">
                         Not&nbsp;Ready
                     </div>
                     <div class="btnHeader2" onclick="goskipChat();">
@@ -4255,7 +4247,7 @@
                     </div>
                 </div>
                 <div class="BoxEnterTextCol1">
-                    <textarea id="ttSendChat" class="msgtextEnter" type="text" id="msgtext" name="msgChatText"
+                    <textarea id="ttSendChat" class="msgtextEnter" name="msgChatText"
                         placeholder="Type a message"></textarea>
                 </div>
                 <div class="BoxEnterTextCol2">
@@ -4323,8 +4315,6 @@
                 </div>
             </div>
         </div>
-
-    </div>
 
     </div>
     <div id="snackbar"></div>
